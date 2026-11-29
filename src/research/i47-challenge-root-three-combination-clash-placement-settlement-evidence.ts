@@ -6,18 +6,54 @@ import {
 } from '../calculation/structural-relations.js';
 import { deterministicContentHash } from '../interpretation/rule-registry.js';
 import type { ChallengeMechanism } from './i24-challenge-mechanism-composition.js';
-import type {
-  ChallengeRootThreeCombinationBureauFormationEvidenceItem,
-  ChallengeRootThreeCombinationBureauFormationEvidenceReport,
+import { buildResolvedI29ChallengeTargetIntrinsicRootEvidence } from './i29-challenge-target-intrinsic-root-evidence.js';
+import { buildResolvedI31ChallengeTargetRelationParticipationEvidence } from './i31-challenge-target-relation-participation-evidence.js';
+import { buildResolvedI35ChallengeTargetCombinationDependencyEvidence } from './i35-challenge-target-combination-dependency-evidence.js';
+import { buildI36ChallengeTargetCombinationTransformationPolicyMethodologyReview } from './i36-challenge-target-combination-transformation-policy-methodology-review.js';
+import { buildI37ChallengeTargetCombinationTransformationReference } from './i37-challenge-target-combination-transformation-reference.js';
+import { buildI38ChallengeTargetCombinationConditionApplicabilityMethodologyReview } from './i38-challenge-target-combination-condition-applicability-methodology-review.js';
+import { buildResolvedI39ChallengeTargetCombinationConditionEvidence } from './i39-challenge-target-combination-condition-evidence.js';
+import { buildI44ChallengeRootThreeCombinationEffectiveBureauQualificationMethodologyReview } from './i44-challenge-root-three-combination-effective-bureau-qualification-methodology-review.js';
+import {
+  buildI45ChallengeRootThreeCombinationBureauFormationEvidence,
+  type ChallengeRootThreeCombinationBureauFormationEvidenceItem,
+  type ChallengeRootThreeCombinationBureauFormationEvidenceReport,
 } from './i45-challenge-root-three-combination-bureau-formation-evidence.js';
-import type {
-  ChallengeRootThreeCombinationClashBreakDamageSettlementMethodologyReviewReport,
-  ThreeCombinationClashPlacementClass,
-  ThreeCombinationClashSettlementPolicyState,
+import {
+  buildI46ChallengeRootThreeCombinationClashBreakDamageSettlementMethodologyReview,
+  type ChallengeRootThreeCombinationClashBreakDamageSettlementMethodologyReviewReport,
+  type ThreeCombinationClashPlacementClass,
+  type ThreeCombinationClashSettlementPolicyState,
 } from './i46-challenge-root-three-combination-clash-break-damage-settlement-methodology-review.js';
 
 export const I47_CHALLENGE_ROOT_THREE_COMBINATION_CLASH_PLACEMENT_SETTLEMENT_EVIDENCE_VERSION =
   'myeonghwa-challenge-root-three-combination-clash-placement-settlement-evidence-v1';
+
+/** Evaluate the existing, challenge-root-scoped rule against one chart. */
+export function evaluateI47BureauClash(pillars: StructuralPillarInput, snapshotId?: string) {
+  const roots = buildResolvedI29ChallengeTargetIntrinsicRootEvidence(pillars, snapshotId);
+  const relations = buildResolvedI31ChallengeTargetRelationParticipationEvidence(pillars, roots);
+  const combinations = buildResolvedI35ChallengeTargetCombinationDependencyEvidence(pillars, roots, relations);
+  const references = buildI37ChallengeTargetCombinationTransformationReference(
+    combinations,
+    buildI36ChallengeTargetCombinationTransformationPolicyMethodologyReview(),
+  );
+  const conditions = buildResolvedI39ChallengeTargetCombinationConditionEvidence(
+    pillars,
+    combinations,
+    references,
+    buildI38ChallengeTargetCombinationConditionApplicabilityMethodologyReview(),
+  );
+  const formation = buildI45ChallengeRootThreeCombinationBureauFormationEvidence(
+    conditions,
+    buildI44ChallengeRootThreeCombinationEffectiveBureauQualificationMethodologyReview(),
+  );
+  const methodology = buildI46ChallengeRootThreeCombinationClashBreakDamageSettlementMethodologyReview();
+  const report = buildI47ChallengeRootThreeCombinationClashPlacementSettlementEvidence(
+    pillars, formation, methodology,
+  );
+  return { formation, methodology, report };
+}
 
 const PILLAR_ORDER = ['year', 'month', 'day', 'hour'] as const satisfies readonly PillarSlot[];
 const PILLAR_INDEX: Readonly<Record<PillarSlot, number>> = Object.freeze({

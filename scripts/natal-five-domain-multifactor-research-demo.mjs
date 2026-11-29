@@ -1,5 +1,6 @@
-import { writeFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import process from 'node:process';
 import { calculateCanonicalSajuSnapshot } from '../dist/calculation/calculation-engine.js';
 import { runInterpretation } from '../dist/interpretation/interpretation-engine.js';
@@ -15,6 +16,12 @@ import { buildWealthNatalMultifactorReport } from '../dist/preview/wealth-natal-
 import { buildBusinessNatalMultifactorReport } from '../dist/preview/business-natal-multifactor-report.js';
 import { buildRelationshipNatalMultifactorReport } from '../dist/preview/relationship-natal-multifactor-report.js';
 import { renderNatalFiveDomainMultifactorResearchHtml } from '../dist/preview/natal-five-domain-multifactor-reader.js';
+import { buildExpertNatalResearchAssessment } from '../dist/interpretation/expert-natal-research-assessment.js';
+import {
+  buildExpertNatalAdditionalResearchReading,
+  describeExpertNatalResearchAssessment,
+  describeExpertNatalDomainContext,
+} from '../dist/preview/expert-natal-research-reading.js';
 
 // Legacy [output.html] [YYYY-MM-DD] [HH:MM|unknown] keeps the original JSON
 // manifest. --read requires real birth input and prints the source-owned Korean
@@ -87,7 +94,21 @@ const reports = {
   business: buildBusinessNatalMultifactorReport(snapshot, d, registries.business),
   relationship: buildRelationshipNatalMultifactorReport(snapshot, e, registries.relationship),
 };
-const html = renderNatalFiveDomainMultifactorResearchHtml(snapshot, reports);
+const legacyComparisonBaseline = readingMode
+  ? JSON.parse(readFileSync(resolve(
+      dirname(fileURLToPath(import.meta.url)),
+      '../src/research/data/expert-natal-method-comparison-baseline-2026-11-29.json',
+    ), 'utf8'))
+  : undefined;
+const assessment = readingMode
+  ? buildExpertNatalResearchAssessment(snapshot, { now, legacyComparisonBaseline })
+  : undefined;
+const expertReading = assessment === undefined ? undefined : {
+  assessmentContext: assessment,
+  assessment: describeExpertNatalResearchAssessment(assessment),
+  additionalReading: buildExpertNatalAdditionalResearchReading(snapshot, now),
+};
+const html = renderNatalFiveDomainMultifactorResearchHtml(snapshot, reports, expertReading);
 const escapeHtml = value => String(value).replace(/[&<>"']/gu, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[char]);
@@ -123,6 +144,12 @@ if (!readingMode) {
     '입력: ' + inputDescription,
     '연구용 제한 해석 · 공식 서비스/판매 결과 아님',
   ];
+  const appendSections = sections => {
+    for (const { title, paragraphs } of sections) {
+      lines.push('', '━━ ' + title + ' ━━', ...paragraphs);
+    }
+  };
+  appendSections(expertReading.assessment);
   for (const [domain, report] of Object.entries(reports)) {
     lines.push('', '━━ ' + labels[domain] + ' ━━');
     if (report.sections.length === 0) {
@@ -135,11 +162,16 @@ if (!readingMode) {
         throw new TypeError('Cannot present an ungrounded natal interpretation as a reading.');
       }
       lines.push(section.headline, section.paragraph);
+      lines.push(...describeExpertNatalDomainContext(
+        expertReading.assessmentContext,
+        section.calculatedFactPaths ?? section.observedFactPaths,
+      ));
     }
     if (report.missing.length > 0) {
       lines.push('아직 충분하지 않은 근거: ' + report.missing.join(' / '));
     }
   }
+  appendSections(expertReading.additionalReading);
   lines.push('', '전체 HTML 결과: ' + output,
     '연구용 근거가 허용한 문장만 표시했습니다. 사건·성공·금액을 확정적으로 예측하지 않습니다.');
   process.stdout.write(lines.join('\n') + '\n');

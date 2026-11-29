@@ -1,0 +1,153 @@
+{
+  "total": 744,
+  "files": [
+    {
+      "file": "test/expert-natal-geju-judgment.test.ts",
+      "tests": 116
+    },
+    {
+      "file": "test/expert-natal-geju-use.test.ts",
+      "tests": 126
+    },
+    {
+      "file": "test/expert-natal-research-assessment.test.ts",
+      "tests": 48
+    },
+    {
+      "file": "test/expert-natal-strength-coverage.test.ts",
+      "tests": 104
+    },
+    {
+      "file": "test/expert-natal-strength-judgment.test.ts",
+      "tests": 77
+    },
+    {
+      "file": "test/general-natal-geju-branch-meeting-selection-effect-admission-review.test.ts",
+      "tests": 7
+    },
+    {
+      "file": "test/general-natal-geju-branch-meeting-source-evidence.test.ts",
+      "tests": 10
+    },
+    {
+      "file": "test/general-natal-geju-candidate-identity-admission-review.test.ts",
+      "tests": 9
+    },
+    {
+      "file": "test/general-natal-geju-candidate-source-frontier-integration.test.ts",
+      "tests": 2
+    },
+    {
+      "file": "test/general-natal-geju-candidate-source-frontier.test.ts",
+      "tests": 6
+    },
+    {
+      "file": "test/general-natal-geju-co-use-affinity-source-evidence.test.ts",
+      "tests": 9
+    },
+    {
+      "file": "test/general-natal-geju-conflict-resolution-matrix.test.ts",
+      "tests": 3
+    },
+    {
+      "file": "test/general-natal-geju-establishment-outcome-representation-review.test.ts",
+      "tests": 8
+    },
+    {
+      "file": "test/general-natal-geju-establishment-source-clause-admission-review.test.ts",
+      "tests": 8
+    },
+    {
+      "file": "test/general-natal-geju-mixed-outcome-application-review.test.ts",
+      "tests": 1
+    },
+    {
+      "file": "test/general-natal-geju-mixed-qi-transparency-source-boundary.test.ts",
+      "tests": 4
+    },
+    {
+      "file": "test/general-natal-geju-month-order-hidden-stem-selection-admission-review.test.ts",
+      "tests": 7
+    },
+    {
+      "file": "test/general-natal-geju-month-order-transparency-observation.test.ts",
+      "tests": 6
+    },
+    {
+      "file": "test/general-natal-geju-position-appropriateness-primitive-authority-review.test.ts",
+      "tests": 3
+    },
+    {
+      "file": "test/general-natal-geju-rescue-precedence-weighting-primitive-authority-review.test.ts",
+      "tests": 1
+    },
+    {
+      "file": "test/general-natal-geju-root-weight-classification-primitive-authority-review.test.ts",
+      "tests": 1
+    },
+    {
+      "file": "test/general-natal-geju-selection-signal-observation.test.ts",
+      "tests": 9
+    },
+    {
+      "file": "test/general-natal-geju-source-example-canonical-input-binding-review.test.ts",
+      "tests": 1
+    },
+    {
+      "file": "test/general-natal-geju-source-semantic-use-identity.test.ts",
+      "tests": 9
+    },
+    {
+      "file": "test/general-natal-geju-transparency-day-slot-admission-review.test.ts",
+      "tests": 7
+    },
+    {
+      "file": "test/general-natal-geju-transparency-slot-source-evidence.test.ts",
+      "tests": 7
+    },
+    {
+      "file": "test/general-natal-geju-xing-chong-po-hai-effect-primitive-authority-review.test.ts",
+      "tests": 1
+    },
+    {
+      "file": "test/general-natal-noncollapsing-yongxi-evidence.test.ts",
+      "tests": 3
+    },
+    {
+      "file": "test/general-natal-yongxi-multimethod-case-corpus.test.ts",
+      "tests": 3
+    },
+    {
+      "file": "test/i18c-root-class-evidence.test.ts",
+      "tests": 3
+    },
+    {
+      "file": "test/i18d-root-relation-review.test.ts",
+      "tests": 5
+    },
+    {
+      "file": "test/i19-post-relation-root-effect-review.test.ts",
+      "tests": 5
+    },
+    {
+      "file": "test/i47-challenge-root-three-combination-clash-placement-settlement-evidence.test.ts",
+      "tests": 5
+    },
+    {
+      "file": "test/i68-challenge-combination-support-channel-pair-local-clash-relative-force-comparative-evidence.test.ts",
+      "tests": 6
+    },
+    {
+      "file": "test/natal-bureau-support-restoration.test.ts",
+      "tests": 68
+    },
+    {
+      "file": "test/natal-clash-root-effect.test.ts",
+      "tests": 45
+    },
+    {
+      "file": "test/wealth-natal-multifactor-consumer-report.test.ts",
+      "tests": 11
+    }
+  ]
+}

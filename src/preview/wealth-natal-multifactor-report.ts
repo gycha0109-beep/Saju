@@ -451,27 +451,31 @@ export function buildWealthNatalMultifactorReport(
       registry.pack.status === 'research',
     'wrong chart, integrity or pack authority',
   );
-  const selection = buildReadingCompositionEvidence(snapshot, execution, registry, {
-    requestId: 'wealth-natal-multifactor-preview',
-    intent: { domain: 'wealth', temporalScope: 'natal' },
-  });
-  const selected = new Set(selection.evidence?.bundle.claims.map((c) => c.claimId) ?? []);
+  // This report's positions describe one canonical chart. Alternative
+  // scenarios may have different day masters, pillars and hidden stems.
+  const hasAlternativeCharts = snapshot.scenarios.length > 0;
   const claims = execution.claims.filter(
     (c) =>
+      !hasAlternativeCharts &&
       c.taxonomy.tier === 'T8' &&
       c.taxonomy.category === 'wealth' &&
       c.predicate === 'wealth_multifactor_structure' &&
       c.state === 'active' &&
       c.snapshotId === snapshot.snapshotId,
   );
-  // Select only registered Wealth T8 claims through the existing reading profile.
-  // Do not synthesize evidence for absent patterns or missing birth-hour cases.
-  guard(
-    selection.selection.coverageState !== 'unsupported_intent' &&
-      claims.every((c) => selected.has(c.claimId)) &&
-      (claims.length === 0 || selection.evidence !== undefined),
-    'Wealth meaning not selected by existing ReadingIntent/EvidenceSelector',
-  );
+  if (!hasAlternativeCharts) {
+    const selection = buildReadingCompositionEvidence(snapshot, execution, registry, {
+      requestId: 'wealth-natal-multifactor-preview',
+      intent: { domain: 'wealth', temporalScope: 'natal' },
+    });
+    const selected = new Set(selection.evidence?.bundle.claims.map((c) => c.claimId) ?? []);
+    guard(
+      selection.selection.coverageState !== 'unsupported_intent' &&
+        claims.every((c) => selected.has(c.claimId)) &&
+        (claims.length === 0 || selection.evidence !== undefined),
+      'Wealth meaning not selected by existing ReadingIntent/EvidenceSelector',
+    );
+  }
   // Render only T8 Claims emitted from resolved upstream facts. Hidden-stem
   // claims may be hour-independent; observed positions include resolved slots only.
   const result = claims
@@ -504,11 +508,14 @@ export function buildWealthNatalMultifactorReport(
       ? tensionOnly
       : contextOnly;
   const missing: string[] = [];
-  if (chosen.length === 0 || chosen[0]?.axis === 'context') {
+  if (hasAlternativeCharts) {
+    missing.push('출생시각에 따라 원국 구성이 달라져 가능한 명식들을 하나의 재물 풀이로 합칠 근거가 부족합니다.');
+  } else if (chosen.length === 0 || chosen[0]?.axis === 'context') {
     const sourceBoundReason = explainMissingWealthT8(snapshot, execution);
     if (sourceBoundReason) missing.push(sourceBoundReason);
   }
-  if (!core) missing.push('이 명식에서는 여러 십신 근거를 연결해 재물을 설명할 중심 조합이 확인되지 않았습니다.');
+  if (!hasAlternativeCharts && !core)
+    missing.push('이 명식에서는 여러 십신 근거를 연결해 재물을 설명할 중심 조합이 확인되지 않았습니다.');
   if (!core && chosen[0]?.axis === 'tension') {
     missing.push(
       '중심 종합 근거 없이 실제 확인된 긴장 관점만 부분적으로 보여줍니다. 실제 소득·재산·투자 결과로 확장하지 않습니다.',
@@ -526,7 +533,7 @@ export function buildWealthNatalMultifactorReport(
   }
   const missingSupportingAxes =
     2 - (core ? chosen.length - 1 : chosen.filter((s) => s.axis === 'tension').length);
-  if (missingSupportingAxes > 0)
+  if (!hasAlternativeCharts && missingSupportingAxes > 0)
     missing.push(`중심 결론과 구별되는 추가 구조 축 ${missingSupportingAxes}개 부족`);
   const state: Status =
     snapshot.completeness.birthTimeKnown && core !== undefined && chosen.length === 3

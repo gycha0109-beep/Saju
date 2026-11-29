@@ -13,6 +13,7 @@ import type {
   FiveElement,
   HeavenlyStem,
   PillarFact,
+  PillarSlot,
   StemInteractionSettlementFact,
 } from '../contracts/calculation.js';
 import type { ReadingRequest } from '../contracts/reading.js';
@@ -82,17 +83,35 @@ export const ANNUAL_STRUCTURAL_IMPACT_PRODUCER_POLICY_CONTENT_HASH =
     .update(JSON.stringify(canonicalize(ANNUAL_STRUCTURAL_IMPACT_PRODUCER_POLICY)))
     .digest('hex');
 
-export type AnnualTemporalStemLayer = 'annual' | 'dayun';
+export type AnnualTemporalStemLayer = 'annual' | 'dayun' | 'monthly';
 
 export interface AnnualTemporalStemSourceV1 {
   layer: AnnualTemporalStemLayer;
+  periodKey?: string;
   stem: HeavenlyStem;
   element: FiveElement;
+}
+
+export interface AnnualTemporalBranchSourceV1 {
+  layer: AnnualTemporalStemLayer;
+  periodKey?: string;
+  branch: EarthlyBranch;
+}
+
+export interface TemporalBranchQualifierResultV1 {
+  status: 'resolved' | 'ambiguous';
+  relationIds: readonly string[];
+  sixCombinationObservations: readonly AnnualTemporalSixCombinationObservationV1[];
+  sixClashObservations: readonly AnnualTemporalSixClashObservationV1[];
+  selfPunishmentObservations: readonly AnnualTemporalSelfPunishmentObservationV1[];
+  punishmentPairObservations: readonly AnnualTemporalPunishmentPairObservationV1[];
+  directedPunishmentPairObservations: readonly AnnualTemporalDirectedPunishmentPairObservationV1[];
 }
 
 export interface AnnualTemporalStemInfluenceV1 {
   influenceId: string;
   sourceLayer: AnnualTemporalStemLayer;
+  sourcePeriodKey?: string;
   sourceStem: HeavenlyStem;
   sourceElement: FiveElement;
   targetRole: 'controller' | 'controlled';
@@ -313,7 +332,7 @@ const SELF_PUNISHMENT_BRANCHES = new Set<EarthlyBranch>(['진', '오', '유', '�
 
 interface BranchLayerValue {
   key: string;
-  layer: 'annual' | 'dayun' | 'natal';
+  layer: AnnualTemporalStemLayer | 'natal';
   branch: EarthlyBranch;
 }
 
@@ -367,9 +386,11 @@ function temporalInfluencesForSettlement(
       const kind = directInfluenceKind(source.element, target.element);
       if (kind === undefined) continue;
       result.push({
-        influenceId:
-          `${kind}:${source.layer}:${source.stem}->${targetRole}:${target.stem}`,
+        influenceId: source.periodKey === undefined
+          ? `${kind}:${source.layer}:${source.stem}->${targetRole}:${target.stem}`
+          : `${kind}:${source.layer}:${source.periodKey}:${source.stem}->${targetRole}:${target.stem}`,
         sourceLayer: source.layer,
+        ...(source.periodKey === undefined ? {} : { sourcePeriodKey: source.periodKey }),
         sourceStem: source.stem,
         sourceElement: source.element,
         targetRole,
@@ -413,7 +434,7 @@ export function deriveAnnualTemporalSettlementOverlayV1(
     }
   }
   const canonicalSources = [...sources].sort((a, b) =>
-    `${a.layer}:${a.stem}`.localeCompare(`${b.layer}:${b.stem}`),
+    `${a.layer}:${a.periodKey ?? ''}:${a.stem}`.localeCompare(`${b.layer}:${b.periodKey ?? ''}:${b.stem}`),
   );
   const influences = temporalInfluencesForSettlement(settlement, canonicalSources);
 
@@ -513,16 +534,9 @@ function resolvedNatalBranches(
   return result;
 }
 
-function branchRelationIds(
-  natal: readonly BranchLayerValue[],
-  annualBranch: EarthlyBranch,
-  dayunBranch: EarthlyBranch,
+function branchRelationIdsForValues(
+  values: readonly BranchLayerValue[],
 ): readonly string[] {
-  const values: BranchLayerValue[] = [
-    ...natal,
-    { key: 'annual', layer: 'annual', branch: annualBranch },
-    { key: 'dayun', layer: 'dayun', branch: dayunBranch },
-  ];
   const result = new Set<string>();
 
   for (let i = 0; i < values.length; i += 1) {
@@ -560,14 +574,27 @@ function branchRelationIds(
   for (const group of BRANCH_THREE_COMBINATIONS) {
     if (!group.every((branch) => present.has(branch))) continue;
     const members = group as readonly EarthlyBranch[];
-    const temporalParticipates =
-      members.includes(annualBranch) || members.includes(dayunBranch);
+    const temporalParticipates = values.some((item) =>
+      item.layer !== 'natal' && members.includes(item.branch),
+    );
     if (temporalParticipates) {
       result.add(`three_combination:${group.join('-')}`);
     }
   }
 
   return [...result].sort();
+}
+
+function branchRelationIds(
+  natal: readonly BranchLayerValue[],
+  annualBranch: EarthlyBranch,
+  dayunBranch: EarthlyBranch,
+): readonly string[] {
+  return branchRelationIdsForValues([
+    ...natal,
+    { key: 'annual', layer: 'annual', branch: annualBranch },
+    { key: 'dayun', layer: 'dayun', branch: dayunBranch },
+  ]);
 }
 
 function isCanonicalZiMaoPunishmentPairRelationId(relationId: string): boolean {
@@ -766,6 +793,42 @@ function isolatedBranchQualifierObservations(
     };
   }
   return undefined;
+}
+
+export function deriveTemporalBranchRelationQualifiersV1(input: {
+  natalBranches: readonly { slot: PillarSlot; branch: EarthlyBranch }[];
+  temporalSources: readonly AnnualTemporalBranchSourceV1[];
+}): TemporalBranchQualifierResultV1 {
+  const values: BranchLayerValue[] = [
+    ...input.natalBranches.map((item) => ({
+      key: 'natal:' + item.slot,
+      layer: 'natal' as const,
+      branch: item.branch,
+    })),
+    ...input.temporalSources.map((item) => ({
+      key: item.layer + ':' + (item.periodKey ?? 'period'),
+      layer: item.layer,
+      branch: item.branch,
+    })),
+  ];
+  const relationIds = branchRelationIdsForValues(values);
+  const observations = isolatedBranchQualifierObservations(relationIds);
+  if (observations === undefined) {
+    return {
+      status: 'ambiguous',
+      relationIds,
+      sixCombinationObservations: [],
+      sixClashObservations: [],
+      selfPunishmentObservations: [],
+      punishmentPairObservations: [],
+      directedPunishmentPairObservations: [],
+    };
+  }
+  return {
+    status: 'resolved',
+    relationIds,
+    ...observations,
+  };
 }
 
 function unavailable(
