@@ -1,0 +1,6198 @@
+{
+  "count": 44,
+  "rows": [
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1940,
+          "month": 9,
+          "day": 15
+        },
+        "time": {
+          "known": true,
+          "hour": 0,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "경진",
+        "을유",
+        "신유",
+        "무자"
+      ],
+      "results": [
+        {
+          "pair": "YI_GENG",
+          "support": "withheld",
+          "paths": [],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "month",
+                "branch": "유",
+                "hiddenStems": [
+                  "신"
+                ]
+              },
+              {
+                "pillar": "day",
+                "branch": "유",
+                "hiddenStems": [
+                  "신"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:을:year",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_e5df504ab31a05c103da27fb"
+                ],
+                "participantKey": "month:stem:을"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "not_established",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:경",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:을",
+              "state": "damaged",
+              "path": "damaged",
+              "roots": [
+                "year"
+              ],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1940,
+          "month": 9,
+          "day": 15
+        },
+        "time": {
+          "known": true,
+          "hour": 8,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "경진",
+        "을유",
+        "신유",
+        "임진"
+      ],
+      "results": [
+        {
+          "pair": "YI_GENG",
+          "support": "withheld",
+          "paths": [],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "month",
+                "branch": "유",
+                "hiddenStems": [
+                  "신"
+                ]
+              },
+              {
+                "pillar": "day",
+                "branch": "유",
+                "hiddenStems": [
+                  "신"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:을:year",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_8d280253e915df577c0b1d90"
+                ],
+                "participantKey": "month:stem:을"
+              },
+              {
+                "slot": "hour",
+                "hiddenPathId": "hour:hidden_stem:을:hour",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_8d280253e915df577c0b1d90"
+                ],
+                "participantKey": "month:stem:을"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "not_established",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:경",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:을",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [
+                "year",
+                "hour"
+              ],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1940,
+          "month": 9,
+          "day": 15
+        },
+        "time": {
+          "known": true,
+          "hour": 12,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "경진",
+        "을유",
+        "신유",
+        "갑오"
+      ],
+      "results": [
+        {
+          "pair": "YI_GENG",
+          "support": "withheld",
+          "paths": [],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "month",
+                "branch": "유",
+                "hiddenStems": [
+                  "신"
+                ]
+              },
+              {
+                "pillar": "day",
+                "branch": "유",
+                "hiddenStems": [
+                  "신"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:을:year",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_d2f15581db29efb05bc4158c"
+                ],
+                "participantKey": "month:stem:을"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "not_established",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:경",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:을",
+              "state": "damaged",
+              "path": "damaged",
+              "roots": [
+                "year"
+              ],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1940,
+          "month": 9,
+          "day": 15
+        },
+        "time": {
+          "known": true,
+          "hour": 16,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "경진",
+        "을유",
+        "신유",
+        "병신"
+      ],
+      "results": [
+        {
+          "pair": "YI_GENG",
+          "support": "withheld",
+          "paths": [],
+          "pressure": [
+            "hour:visible_stem:병"
+          ],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "month",
+                "branch": "유",
+                "hiddenStems": [
+                  "신"
+                ]
+              },
+              {
+                "pillar": "day",
+                "branch": "유",
+                "hiddenStems": [
+                  "신"
+                ]
+              },
+              {
+                "pillar": "hour",
+                "branch": "신",
+                "hiddenStems": [
+                  "경"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [],
+            "unresolvedControlPathIds": [
+              "hour:visible_stem:병"
+            ],
+            "originalRoots": [
+              {
+                "slot": "hour",
+                "hiddenPathId": "hour:hidden_stem:경:hour",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_79410964421f6b6b9e50fdff"
+                ],
+                "participantKey": "year:stem:경"
+              },
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:을:year",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_79410964421f6b6b9e50fdff"
+                ],
+                "participantKey": "month:stem:을"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "not_established",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:경",
+              "state": "damaged",
+              "path": "damaged",
+              "roots": [
+                "hour"
+              ],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:을",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [
+                "year"
+              ],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1940,
+          "month": 9,
+          "day": 15
+        },
+        "time": {
+          "known": true,
+          "hour": 20,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "경진",
+        "을유",
+        "신유",
+        "무술"
+      ],
+      "results": [
+        {
+          "pair": "YI_GENG",
+          "support": "withheld",
+          "paths": [],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "month",
+                "branch": "유",
+                "hiddenStems": [
+                  "신"
+                ]
+              },
+              {
+                "pillar": "day",
+                "branch": "유",
+                "hiddenStems": [
+                  "신"
+                ]
+              },
+              {
+                "pillar": "hour",
+                "branch": "술",
+                "hiddenStems": [
+                  "신"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:을:year",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_d3c0fbd13f83cd625a304755"
+                ],
+                "participantKey": "month:stem:을"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "not_established",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:경",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:을",
+              "state": "damaged",
+              "path": "damaged",
+              "roots": [
+                "year"
+              ],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1940,
+          "month": 9,
+          "day": 25
+        },
+        "time": {
+          "known": true,
+          "hour": 0,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "경진",
+        "을유",
+        "신미",
+        "무자"
+      ],
+      "results": [
+        {
+          "pair": "YI_GENG",
+          "support": "withheld",
+          "paths": [],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "month",
+                "branch": "유",
+                "hiddenStems": [
+                  "신"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:을:year",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_79b27084c48f2527d88752b5"
+                ],
+                "participantKey": "month:stem:을"
+              },
+              {
+                "slot": "day",
+                "hiddenPathId": "day:hidden_stem:을:day",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_79b27084c48f2527d88752b5"
+                ],
+                "participantKey": "month:stem:을"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "not_established",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:경",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:을",
+              "state": "damaged",
+              "path": "damaged",
+              "roots": [
+                "year",
+                "day"
+              ],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1940,
+          "month": 9,
+          "day": 25
+        },
+        "time": {
+          "known": true,
+          "hour": 8,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "경진",
+        "을유",
+        "신미",
+        "임진"
+      ],
+      "results": [
+        {
+          "pair": "YI_GENG",
+          "support": "withheld",
+          "paths": [],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "month",
+                "branch": "유",
+                "hiddenStems": [
+                  "신"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:을:year",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_86d9a30cf04973cfd8479de4"
+                ],
+                "participantKey": "month:stem:을"
+              },
+              {
+                "slot": "day",
+                "hiddenPathId": "day:hidden_stem:을:day",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_86d9a30cf04973cfd8479de4"
+                ],
+                "participantKey": "month:stem:을"
+              },
+              {
+                "slot": "hour",
+                "hiddenPathId": "hour:hidden_stem:을:hour",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_86d9a30cf04973cfd8479de4"
+                ],
+                "participantKey": "month:stem:을"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "not_established",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:경",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:을",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [
+                "year",
+                "day",
+                "hour"
+              ],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1940,
+          "month": 9,
+          "day": 25
+        },
+        "time": {
+          "known": true,
+          "hour": 12,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "경진",
+        "을유",
+        "신미",
+        "갑오"
+      ],
+      "results": [
+        {
+          "pair": "YI_GENG",
+          "support": "withheld",
+          "paths": [],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "month",
+                "branch": "유",
+                "hiddenStems": [
+                  "신"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:을:year",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_5e014b4ff81347afd3edfbd0"
+                ],
+                "participantKey": "month:stem:을"
+              },
+              {
+                "slot": "day",
+                "hiddenPathId": "day:hidden_stem:을:day",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_5e014b4ff81347afd3edfbd0"
+                ],
+                "participantKey": "month:stem:을"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "not_established",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:경",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:을",
+              "state": "damaged",
+              "path": "damaged",
+              "roots": [
+                "year",
+                "day"
+              ],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1940,
+          "month": 9,
+          "day": 25
+        },
+        "time": {
+          "known": true,
+          "hour": 16,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "경진",
+        "을유",
+        "신미",
+        "병신"
+      ],
+      "results": [
+        {
+          "pair": "YI_GENG",
+          "support": "withheld",
+          "paths": [],
+          "pressure": [
+            "hour:visible_stem:병"
+          ],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "month",
+                "branch": "유",
+                "hiddenStems": [
+                  "신"
+                ]
+              },
+              {
+                "pillar": "hour",
+                "branch": "신",
+                "hiddenStems": [
+                  "경"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [],
+            "unresolvedControlPathIds": [
+              "hour:visible_stem:병"
+            ],
+            "originalRoots": [
+              {
+                "slot": "hour",
+                "hiddenPathId": "hour:hidden_stem:경:hour",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_77490853cacbf507ec2639c5"
+                ],
+                "participantKey": "year:stem:경"
+              },
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:을:year",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_77490853cacbf507ec2639c5"
+                ],
+                "participantKey": "month:stem:을"
+              },
+              {
+                "slot": "day",
+                "hiddenPathId": "day:hidden_stem:을:day",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_77490853cacbf507ec2639c5"
+                ],
+                "participantKey": "month:stem:을"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "not_established",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:경",
+              "state": "damaged",
+              "path": "damaged",
+              "roots": [
+                "hour"
+              ],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:을",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [
+                "year",
+                "day"
+              ],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1940,
+          "month": 9,
+          "day": 25
+        },
+        "time": {
+          "known": true,
+          "hour": 20,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "경진",
+        "을유",
+        "신미",
+        "무술"
+      ],
+      "results": [
+        {
+          "pair": "YI_GENG",
+          "support": "withheld",
+          "paths": [],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "month",
+                "branch": "유",
+                "hiddenStems": [
+                  "신"
+                ]
+              },
+              {
+                "pillar": "hour",
+                "branch": "술",
+                "hiddenStems": [
+                  "신"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:을:year",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_51a5b468ff515bd777a47ac5"
+                ],
+                "participantKey": "month:stem:을"
+              },
+              {
+                "slot": "day",
+                "hiddenPathId": "day:hidden_stem:을:day",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_51a5b468ff515bd777a47ac5"
+                ],
+                "participantKey": "month:stem:을"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "not_established",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:경",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:을",
+              "state": "damaged",
+              "path": "damaged",
+              "roots": [
+                "year",
+                "day"
+              ],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1940,
+          "month": 10,
+          "day": 5
+        },
+        "time": {
+          "known": true,
+          "hour": 0,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "경진",
+        "을유",
+        "신사",
+        "무자"
+      ],
+      "results": [
+        {
+          "pair": "YI_GENG",
+          "support": "withheld",
+          "paths": [],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "month",
+                "branch": "유",
+                "hiddenStems": [
+                  "신"
+                ]
+              },
+              {
+                "pillar": "day",
+                "branch": "사",
+                "hiddenStems": [
+                  "경"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "day",
+                "hiddenPathId": "day:hidden_stem:경:day",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_f790ef29197c69b9fff3c6a2"
+                ],
+                "participantKey": "year:stem:경"
+              },
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:을:year",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_f790ef29197c69b9fff3c6a2"
+                ],
+                "participantKey": "month:stem:을"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "not_established",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:경",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [
+                "day"
+              ],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:을",
+              "state": "damaged",
+              "path": "damaged",
+              "roots": [
+                "year"
+              ],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1940,
+          "month": 10,
+          "day": 5
+        },
+        "time": {
+          "known": true,
+          "hour": 8,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "경진",
+        "을유",
+        "신사",
+        "임진"
+      ],
+      "results": [
+        {
+          "pair": "YI_GENG",
+          "support": "withheld",
+          "paths": [],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "month",
+                "branch": "유",
+                "hiddenStems": [
+                  "신"
+                ]
+              },
+              {
+                "pillar": "day",
+                "branch": "사",
+                "hiddenStems": [
+                  "경"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "day",
+                "hiddenPathId": "day:hidden_stem:경:day",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_8a939e6b7e694fc3c111411d"
+                ],
+                "participantKey": "year:stem:경"
+              },
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:을:year",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_8a939e6b7e694fc3c111411d"
+                ],
+                "participantKey": "month:stem:을"
+              },
+              {
+                "slot": "hour",
+                "hiddenPathId": "hour:hidden_stem:을:hour",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_8a939e6b7e694fc3c111411d"
+                ],
+                "participantKey": "month:stem:을"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "not_established",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:경",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [
+                "day"
+              ],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:을",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [
+                "year",
+                "hour"
+              ],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1940,
+          "month": 10,
+          "day": 5
+        },
+        "time": {
+          "known": true,
+          "hour": 12,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "경진",
+        "을유",
+        "신사",
+        "갑오"
+      ],
+      "results": [
+        {
+          "pair": "YI_GENG",
+          "support": "withheld",
+          "paths": [],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "month",
+                "branch": "유",
+                "hiddenStems": [
+                  "신"
+                ]
+              },
+              {
+                "pillar": "day",
+                "branch": "사",
+                "hiddenStems": [
+                  "경"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "day",
+                "hiddenPathId": "day:hidden_stem:경:day",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_4c47754bcaec0e50888b9a75"
+                ],
+                "participantKey": "year:stem:경"
+              },
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:을:year",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_4c47754bcaec0e50888b9a75"
+                ],
+                "participantKey": "month:stem:을"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "not_established",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:경",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [
+                "day"
+              ],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:을",
+              "state": "damaged",
+              "path": "damaged",
+              "roots": [
+                "year"
+              ],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1940,
+          "month": 10,
+          "day": 5
+        },
+        "time": {
+          "known": true,
+          "hour": 16,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "경진",
+        "을유",
+        "신사",
+        "병신"
+      ],
+      "results": [
+        {
+          "pair": "YI_GENG",
+          "support": "withheld",
+          "paths": [],
+          "pressure": [
+            "hour:visible_stem:병"
+          ],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "month",
+                "branch": "유",
+                "hiddenStems": [
+                  "신"
+                ]
+              },
+              {
+                "pillar": "day",
+                "branch": "사",
+                "hiddenStems": [
+                  "경"
+                ]
+              },
+              {
+                "pillar": "hour",
+                "branch": "신",
+                "hiddenStems": [
+                  "경"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [],
+            "unresolvedControlPathIds": [
+              "hour:visible_stem:병"
+            ],
+            "originalRoots": [
+              {
+                "slot": "day",
+                "hiddenPathId": "day:hidden_stem:경:day",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_b440966450368f562994e7a4"
+                ],
+                "participantKey": "year:stem:경"
+              },
+              {
+                "slot": "hour",
+                "hiddenPathId": "hour:hidden_stem:경:hour",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_b440966450368f562994e7a4"
+                ],
+                "participantKey": "year:stem:경"
+              },
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:을:year",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_b440966450368f562994e7a4"
+                ],
+                "participantKey": "month:stem:을"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "not_established",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:경",
+              "state": "damaged",
+              "path": "damaged",
+              "roots": [
+                "day",
+                "hour"
+              ],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:을",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [
+                "year"
+              ],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1940,
+          "month": 10,
+          "day": 5
+        },
+        "time": {
+          "known": true,
+          "hour": 20,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "경진",
+        "을유",
+        "신사",
+        "무술"
+      ],
+      "results": [
+        {
+          "pair": "YI_GENG",
+          "support": "withheld",
+          "paths": [],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "month",
+                "branch": "유",
+                "hiddenStems": [
+                  "신"
+                ]
+              },
+              {
+                "pillar": "day",
+                "branch": "사",
+                "hiddenStems": [
+                  "경"
+                ]
+              },
+              {
+                "pillar": "hour",
+                "branch": "술",
+                "hiddenStems": [
+                  "신"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "day",
+                "hiddenPathId": "day:hidden_stem:경:day",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_39a44c4011ae58e360fb31f4"
+                ],
+                "participantKey": "year:stem:경"
+              },
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:을:year",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_39a44c4011ae58e360fb31f4"
+                ],
+                "participantKey": "month:stem:을"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "not_established",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:경",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [
+                "day"
+              ],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:을",
+              "state": "damaged",
+              "path": "damaged",
+              "roots": [
+                "year"
+              ],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1979,
+          "month": 10,
+          "day": 10
+        },
+        "time": {
+          "known": true,
+          "hour": 4,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "기미",
+        "갑술",
+        "경술",
+        "무인"
+      ],
+      "results": [
+        {
+          "pair": "JIA_JI",
+          "support": "independent_support_observed",
+          "paths": [
+            "hour:visible_stem:무"
+          ],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "year",
+                "branch": "미",
+                "hiddenStems": [
+                  "기"
+                ]
+              },
+              {
+                "pillar": "month",
+                "branch": "술",
+                "hiddenStems": [
+                  "무"
+                ]
+              },
+              {
+                "pillar": "day",
+                "branch": "술",
+                "hiddenStems": [
+                  "무"
+                ]
+              },
+              {
+                "pillar": "hour",
+                "branch": "인",
+                "hiddenStems": [
+                  "무"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [
+              "hour:visible_stem:무"
+            ],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:기:year",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_629e9be79800a8f42e11ba09"
+                ],
+                "participantKey": "year:stem:기"
+              },
+              {
+                "slot": "hour",
+                "hiddenPathId": "hour:hidden_stem:갑:hour",
+                "rootFunction": "active_in_pattern",
+                "claimIds": [
+                  "expert_geju_7ddc75bd5ca9ec7de9e56ad3",
+                  "expert_tongguan_629e9be79800a8f42e11ba09"
+                ],
+                "participantKey": "month:stem:갑"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "independent_visible_path_effective",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:기",
+              "state": "damaged",
+              "path": "damaged",
+              "roots": [
+                "year"
+              ],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:갑",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [
+                "hour"
+              ],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1979,
+          "month": 10,
+          "day": 11
+        },
+        "time": {
+          "known": true,
+          "hour": 0,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "기미",
+        "갑술",
+        "신해",
+        "무자"
+      ],
+      "results": [
+        {
+          "pair": "JIA_JI",
+          "support": "independent_support_observed",
+          "paths": [
+            "hour:visible_stem:무"
+          ],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "year",
+                "branch": "미",
+                "hiddenStems": [
+                  "기"
+                ]
+              },
+              {
+                "pillar": "month",
+                "branch": "술",
+                "hiddenStems": [
+                  "무"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [
+              "hour:visible_stem:무"
+            ],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:기:year",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_d79a6a2a43db444d5f3ff422"
+                ],
+                "participantKey": "year:stem:기"
+              },
+              {
+                "slot": "day",
+                "hiddenPathId": "day:hidden_stem:갑:day",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_d79a6a2a43db444d5f3ff422"
+                ],
+                "participantKey": "month:stem:갑"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "independent_visible_path_effective",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:기",
+              "state": "damaged",
+              "path": "damaged",
+              "roots": [
+                "year"
+              ],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:갑",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [
+                "day"
+              ],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1979,
+          "month": 10,
+          "day": 11
+        },
+        "time": {
+          "known": true,
+          "hour": 20,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "기미",
+        "갑술",
+        "신해",
+        "무술"
+      ],
+      "results": [
+        {
+          "pair": "JIA_JI",
+          "support": "independent_support_observed",
+          "paths": [
+            "hour:visible_stem:무"
+          ],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "year",
+                "branch": "미",
+                "hiddenStems": [
+                  "기"
+                ]
+              },
+              {
+                "pillar": "month",
+                "branch": "술",
+                "hiddenStems": [
+                  "무"
+                ]
+              },
+              {
+                "pillar": "hour",
+                "branch": "술",
+                "hiddenStems": [
+                  "무"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [
+              "hour:visible_stem:무"
+            ],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:기:year",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_a22e7952dee71f8be3aba93b"
+                ],
+                "participantKey": "year:stem:기"
+              },
+              {
+                "slot": "day",
+                "hiddenPathId": "day:hidden_stem:갑:day",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_a22e7952dee71f8be3aba93b"
+                ],
+                "participantKey": "month:stem:갑"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "independent_visible_path_effective",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:기",
+              "state": "damaged",
+              "path": "damaged",
+              "roots": [
+                "year"
+              ],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:갑",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [
+                "day"
+              ],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1979,
+          "month": 10,
+          "day": 12
+        },
+        "time": {
+          "known": true,
+          "hour": 16,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "기미",
+        "갑술",
+        "임자",
+        "무신"
+      ],
+      "results": [
+        {
+          "pair": "JIA_JI",
+          "support": "independent_support_observed",
+          "paths": [
+            "hour:visible_stem:무"
+          ],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "year",
+                "branch": "미",
+                "hiddenStems": [
+                  "기"
+                ]
+              },
+              {
+                "pillar": "month",
+                "branch": "술",
+                "hiddenStems": [
+                  "무"
+                ]
+              },
+              {
+                "pillar": "hour",
+                "branch": "신",
+                "hiddenStems": [
+                  "무"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [
+              "hour:visible_stem:무"
+            ],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:기:year",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_13beee320f3c13f1b58cdd41"
+                ],
+                "participantKey": "year:stem:기"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "independent_visible_path_effective",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:기",
+              "state": "damaged",
+              "path": "damaged",
+              "roots": [
+                "year"
+              ],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:갑",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1979,
+          "month": 10,
+          "day": 13
+        },
+        "time": {
+          "known": true,
+          "hour": 12,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "기미",
+        "갑술",
+        "계축",
+        "무오"
+      ],
+      "results": [
+        {
+          "pair": "JIA_JI",
+          "support": "withheld",
+          "paths": [],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "year",
+                "branch": "미",
+                "hiddenStems": [
+                  "기"
+                ]
+              },
+              {
+                "pillar": "month",
+                "branch": "술",
+                "hiddenStems": [
+                  "무"
+                ]
+              },
+              {
+                "pillar": "day",
+                "branch": "축",
+                "hiddenStems": [
+                  "기"
+                ]
+              },
+              {
+                "pillar": "hour",
+                "branch": "오",
+                "hiddenStems": [
+                  "기"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:기:year",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_b2a1daa42a6227b6d2ccb467"
+                ],
+                "participantKey": "year:stem:기"
+              },
+              {
+                "slot": "day",
+                "hiddenPathId": "day:hidden_stem:기:day",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_b2a1daa42a6227b6d2ccb467"
+                ],
+                "participantKey": "year:stem:기"
+              },
+              {
+                "slot": "hour",
+                "hiddenPathId": "hour:hidden_stem:기:hour",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_b2a1daa42a6227b6d2ccb467"
+                ],
+                "participantKey": "year:stem:기"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "not_established",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:기",
+              "state": "damaged",
+              "path": "damaged",
+              "roots": [
+                "year",
+                "day",
+                "hour"
+              ],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:갑",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1979,
+          "month": 10,
+          "day": 15
+        },
+        "time": {
+          "known": true,
+          "hour": 4,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "기미",
+        "갑술",
+        "을묘",
+        "무인"
+      ],
+      "results": [
+        {
+          "pair": "JIA_JI",
+          "support": "withheld",
+          "paths": [
+            "hour:visible_stem:무"
+          ],
+          "pressure": [
+            "day:visible_stem:을"
+          ],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "year",
+                "branch": "미",
+                "hiddenStems": [
+                  "기"
+                ]
+              },
+              {
+                "pillar": "month",
+                "branch": "술",
+                "hiddenStems": [
+                  "무"
+                ]
+              },
+              {
+                "pillar": "hour",
+                "branch": "인",
+                "hiddenStems": [
+                  "무"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [
+              "hour:visible_stem:무"
+            ],
+            "unresolvedControlPathIds": [
+              "day:visible_stem:을"
+            ],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:기:year",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_4177bea153addc707bb07887"
+                ],
+                "participantKey": "year:stem:기"
+              },
+              {
+                "slot": "hour",
+                "hiddenPathId": "hour:hidden_stem:갑:hour",
+                "rootFunction": "active_in_pattern",
+                "claimIds": [
+                  "expert_geju_523f3c8c04f5561162e1abcb",
+                  "expert_tongguan_4177bea153addc707bb07887"
+                ],
+                "participantKey": "month:stem:갑"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "independent_visible_path_effective",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:기",
+              "state": "damaged",
+              "path": "damaged",
+              "roots": [
+                "year"
+              ],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:갑",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [
+                "hour"
+              ],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1979,
+          "month": 10,
+          "day": 16
+        },
+        "time": {
+          "known": true,
+          "hour": 0,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "기미",
+        "갑술",
+        "병진",
+        "무자"
+      ],
+      "results": [
+        {
+          "pair": "JIA_JI",
+          "support": "withheld",
+          "paths": [],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "year",
+                "branch": "미",
+                "hiddenStems": [
+                  "기"
+                ]
+              },
+              {
+                "pillar": "month",
+                "branch": "술",
+                "hiddenStems": [
+                  "무"
+                ]
+              },
+              {
+                "pillar": "day",
+                "branch": "진",
+                "hiddenStems": [
+                  "무"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:기:year",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_4acee4fe50b501df0314601d"
+                ],
+                "participantKey": "year:stem:기"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "not_established",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:기",
+              "state": "damaged",
+              "path": "damaged",
+              "roots": [
+                "year"
+              ],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:갑",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1979,
+          "month": 10,
+          "day": 16
+        },
+        "time": {
+          "known": true,
+          "hour": 20,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "기미",
+        "갑술",
+        "병진",
+        "무술"
+      ],
+      "results": [
+        {
+          "pair": "JIA_JI",
+          "support": "withheld",
+          "paths": [],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "year",
+                "branch": "미",
+                "hiddenStems": [
+                  "기"
+                ]
+              },
+              {
+                "pillar": "month",
+                "branch": "술",
+                "hiddenStems": [
+                  "무"
+                ]
+              },
+              {
+                "pillar": "day",
+                "branch": "진",
+                "hiddenStems": [
+                  "무"
+                ]
+              },
+              {
+                "pillar": "hour",
+                "branch": "술",
+                "hiddenStems": [
+                  "무"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:기:year",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_28a3cb9bd70b7d4e1a3afcb8"
+                ],
+                "participantKey": "year:stem:기"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "not_established",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:기",
+              "state": "damaged",
+              "path": "damaged",
+              "roots": [
+                "year"
+              ],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:갑",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1979,
+          "month": 10,
+          "day": 17
+        },
+        "time": {
+          "known": true,
+          "hour": 16,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "기미",
+        "갑술",
+        "정사",
+        "무신"
+      ],
+      "results": [
+        {
+          "pair": "JIA_JI",
+          "support": "independent_support_observed",
+          "paths": [
+            "hour:visible_stem:무"
+          ],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "year",
+                "branch": "미",
+                "hiddenStems": [
+                  "기"
+                ]
+              },
+              {
+                "pillar": "month",
+                "branch": "술",
+                "hiddenStems": [
+                  "무"
+                ]
+              },
+              {
+                "pillar": "day",
+                "branch": "사",
+                "hiddenStems": [
+                  "무"
+                ]
+              },
+              {
+                "pillar": "hour",
+                "branch": "신",
+                "hiddenStems": [
+                  "무"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [
+              "hour:visible_stem:무"
+            ],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:기:year",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_a3fd9723cb9f2c4aea21a2c6"
+                ],
+                "participantKey": "year:stem:기"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "independent_visible_path_effective",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:기",
+              "state": "damaged",
+              "path": "damaged",
+              "roots": [
+                "year"
+              ],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:갑",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1907,
+          "month": 2,
+          "day": 5
+        },
+        "time": {
+          "known": true,
+          "hour": 14,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "정미",
+        "임인",
+        "을유",
+        "계미"
+      ],
+      "results": [
+        {
+          "pair": "DING_REN",
+          "support": "independent_support_observed",
+          "paths": [
+            "day:visible_stem:을"
+          ],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "year",
+                "branch": "미",
+                "hiddenStems": [
+                  "을"
+                ]
+              },
+              {
+                "pillar": "month",
+                "branch": "인",
+                "hiddenStems": [
+                  "갑"
+                ]
+              },
+              {
+                "pillar": "hour",
+                "branch": "미",
+                "hiddenStems": [
+                  "을"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [
+              "day:visible_stem:을"
+            ],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:정:year",
+                "rootFunction": "active_in_pattern",
+                "claimIds": [
+                  "expert_geju_416aa9406acd87a7e4a3bdfe",
+                  "expert_tongguan_f785f39eb81791e3a24cc5ac"
+                ],
+                "participantKey": "year:stem:정"
+              },
+              {
+                "slot": "hour",
+                "hiddenPathId": "hour:hidden_stem:정:hour",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_f785f39eb81791e3a24cc5ac"
+                ],
+                "participantKey": "year:stem:정"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "independent_visible_path_effective",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:정",
+              "state": "damaged",
+              "path": "damaged",
+              "roots": [
+                "year",
+                "hour"
+              ],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:임",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1907,
+          "month": 2,
+          "day": 5
+        },
+        "time": {
+          "known": true,
+          "hour": 16,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "정미",
+        "임인",
+        "을유",
+        "갑신"
+      ],
+      "results": [
+        {
+          "pair": "DING_REN",
+          "support": "independent_support_observed",
+          "paths": [
+            "day:visible_stem:을"
+          ],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "year",
+                "branch": "미",
+                "hiddenStems": [
+                  "을"
+                ]
+              },
+              {
+                "pillar": "month",
+                "branch": "인",
+                "hiddenStems": [
+                  "갑"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [
+              "day:visible_stem:을"
+            ],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:정:year",
+                "rootFunction": "active_in_pattern",
+                "claimIds": [
+                  "expert_geju_435f1b26a5df55df4b2ee832",
+                  "expert_tongguan_d07658f674340759654a5eaf"
+                ],
+                "participantKey": "year:stem:정"
+              },
+              {
+                "slot": "hour",
+                "hiddenPathId": "hour:hidden_stem:임:hour",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_d07658f674340759654a5eaf"
+                ],
+                "participantKey": "month:stem:임"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "independent_visible_path_effective",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:정",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [
+                "year"
+              ],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:임",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [
+                "hour"
+              ],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1907,
+          "month": 2,
+          "day": 5
+        },
+        "time": {
+          "known": true,
+          "hour": 18,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "정미",
+        "임인",
+        "을유",
+        "을유"
+      ],
+      "results": [
+        {
+          "pair": "DING_REN",
+          "support": "independent_support_observed",
+          "paths": [
+            "day:visible_stem:을",
+            "hour:visible_stem:을"
+          ],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "year",
+                "branch": "미",
+                "hiddenStems": [
+                  "을"
+                ]
+              },
+              {
+                "pillar": "month",
+                "branch": "인",
+                "hiddenStems": [
+                  "갑"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [
+              "day:visible_stem:을",
+              "hour:visible_stem:을"
+            ],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:정:year",
+                "rootFunction": "active_in_pattern",
+                "claimIds": [
+                  "expert_geju_eeffad6728e15f6cd381086b",
+                  "expert_tongguan_60a44a47ccbb9af0b7fe431a"
+                ],
+                "participantKey": "year:stem:정"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "independent_visible_path_effective",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:정",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [
+                "year"
+              ],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:임",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1907,
+          "month": 2,
+          "day": 5
+        },
+        "time": {
+          "known": true,
+          "hour": 20,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "정미",
+        "임인",
+        "을유",
+        "병술"
+      ],
+      "results": [
+        {
+          "pair": "DING_REN",
+          "support": "independent_support_observed",
+          "paths": [
+            "day:visible_stem:을"
+          ],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "year",
+                "branch": "미",
+                "hiddenStems": [
+                  "을"
+                ]
+              },
+              {
+                "pillar": "month",
+                "branch": "인",
+                "hiddenStems": [
+                  "갑"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [
+              "day:visible_stem:을"
+            ],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:정:year",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_f61c681c4441868c0c283e99"
+                ],
+                "participantKey": "year:stem:정"
+              },
+              {
+                "slot": "hour",
+                "hiddenPathId": "hour:hidden_stem:정:hour",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_f61c681c4441868c0c283e99"
+                ],
+                "participantKey": "year:stem:정"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "independent_visible_path_effective",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:정",
+              "state": "damaged",
+              "path": "damaged",
+              "roots": [
+                "year",
+                "hour"
+              ],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:임",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1907,
+          "month": 2,
+          "day": 6
+        },
+        "time": {
+          "known": true,
+          "hour": 12,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "정미",
+        "임인",
+        "병술",
+        "갑오"
+      ],
+      "results": [
+        {
+          "pair": "DING_REN",
+          "support": "withheld",
+          "paths": [],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "year",
+                "branch": "미",
+                "hiddenStems": [
+                  "을"
+                ]
+              },
+              {
+                "pillar": "month",
+                "branch": "인",
+                "hiddenStems": [
+                  "갑"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:정:year",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_e9a6da1e31106e5a501900ba"
+                ],
+                "participantKey": "year:stem:정"
+              },
+              {
+                "slot": "day",
+                "hiddenPathId": "day:hidden_stem:정:day",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_e9a6da1e31106e5a501900ba"
+                ],
+                "participantKey": "year:stem:정"
+              },
+              {
+                "slot": "hour",
+                "hiddenPathId": "hour:hidden_stem:정:hour",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_e9a6da1e31106e5a501900ba"
+                ],
+                "participantKey": "year:stem:정"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "not_established",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:정",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [
+                "year",
+                "day",
+                "hour"
+              ],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:임",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1907,
+          "month": 2,
+          "day": 6
+        },
+        "time": {
+          "known": true,
+          "hour": 14,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "정미",
+        "임인",
+        "병술",
+        "을미"
+      ],
+      "results": [
+        {
+          "pair": "DING_REN",
+          "support": "independent_support_observed",
+          "paths": [
+            "hour:visible_stem:을"
+          ],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "year",
+                "branch": "미",
+                "hiddenStems": [
+                  "을"
+                ]
+              },
+              {
+                "pillar": "month",
+                "branch": "인",
+                "hiddenStems": [
+                  "갑"
+                ]
+              },
+              {
+                "pillar": "hour",
+                "branch": "미",
+                "hiddenStems": [
+                  "을"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [
+              "hour:visible_stem:을"
+            ],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:정:year",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_963d3f4c0a851c3fae5640e7"
+                ],
+                "participantKey": "year:stem:정"
+              },
+              {
+                "slot": "day",
+                "hiddenPathId": "day:hidden_stem:정:day",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_963d3f4c0a851c3fae5640e7"
+                ],
+                "participantKey": "year:stem:정"
+              },
+              {
+                "slot": "hour",
+                "hiddenPathId": "hour:hidden_stem:정:hour",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_963d3f4c0a851c3fae5640e7"
+                ],
+                "participantKey": "year:stem:정"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "independent_visible_path_effective",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:정",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [
+                "year",
+                "day",
+                "hour"
+              ],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:임",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1907,
+          "month": 2,
+          "day": 8
+        },
+        "time": {
+          "known": true,
+          "hour": 4,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "정미",
+        "임인",
+        "무자",
+        "갑인"
+      ],
+      "results": [
+        {
+          "pair": "DING_REN",
+          "support": "independent_support_observed",
+          "paths": [
+            "hour:visible_stem:갑"
+          ],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "year",
+                "branch": "미",
+                "hiddenStems": [
+                  "을"
+                ]
+              },
+              {
+                "pillar": "month",
+                "branch": "인",
+                "hiddenStems": [
+                  "갑"
+                ]
+              },
+              {
+                "pillar": "hour",
+                "branch": "인",
+                "hiddenStems": [
+                  "갑"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [
+              "hour:visible_stem:갑"
+            ],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:정:year",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_f8e3221d309c7707f35912e1"
+                ],
+                "participantKey": "year:stem:정"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "independent_visible_path_effective",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:정",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [
+                "year"
+              ],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:임",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1907,
+          "month": 2,
+          "day": 8
+        },
+        "time": {
+          "known": true,
+          "hour": 6,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "정미",
+        "임인",
+        "무자",
+        "을묘"
+      ],
+      "results": [
+        {
+          "pair": "DING_REN",
+          "support": "independent_support_observed",
+          "paths": [
+            "hour:visible_stem:을"
+          ],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "year",
+                "branch": "미",
+                "hiddenStems": [
+                  "을"
+                ]
+              },
+              {
+                "pillar": "month",
+                "branch": "인",
+                "hiddenStems": [
+                  "갑"
+                ]
+              },
+              {
+                "pillar": "hour",
+                "branch": "묘",
+                "hiddenStems": [
+                  "을"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [
+              "hour:visible_stem:을"
+            ],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:정:year",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_96994fd549f6240f50211529"
+                ],
+                "participantKey": "year:stem:정"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "independent_visible_path_effective",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:정",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [
+                "year"
+              ],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:임",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1907,
+          "month": 2,
+          "day": 9
+        },
+        "time": {
+          "known": true,
+          "hour": 0,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "정미",
+        "임인",
+        "기축",
+        "갑자"
+      ],
+      "results": [
+        {
+          "pair": "DING_REN",
+          "support": "withheld",
+          "paths": [],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "year",
+                "branch": "미",
+                "hiddenStems": [
+                  "을"
+                ]
+              },
+              {
+                "pillar": "month",
+                "branch": "인",
+                "hiddenStems": [
+                  "갑"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:정:year",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_3b33815b19736ec4b3925933"
+                ],
+                "participantKey": "year:stem:정"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "not_established",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:정",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [
+                "year"
+              ],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:임",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1907,
+          "month": 2,
+          "day": 9
+        },
+        "time": {
+          "known": true,
+          "hour": 2,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "정미",
+        "임인",
+        "기축",
+        "을축"
+      ],
+      "results": [
+        {
+          "pair": "DING_REN",
+          "support": "withheld",
+          "paths": [],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "year",
+                "branch": "미",
+                "hiddenStems": [
+                  "을"
+                ]
+              },
+              {
+                "pillar": "month",
+                "branch": "인",
+                "hiddenStems": [
+                  "갑"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:정:year",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_10eda2efdde6ec89f39999f5"
+                ],
+                "participantKey": "year:stem:정"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "not_established",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:정",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [
+                "year"
+              ],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:임",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1907,
+          "month": 2,
+          "day": 9
+        },
+        "time": {
+          "known": true,
+          "hour": 20,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "정미",
+        "임인",
+        "기축",
+        "갑술"
+      ],
+      "results": [
+        {
+          "pair": "DING_REN",
+          "support": "withheld",
+          "paths": [],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "year",
+                "branch": "미",
+                "hiddenStems": [
+                  "을"
+                ]
+              },
+              {
+                "pillar": "month",
+                "branch": "인",
+                "hiddenStems": [
+                  "갑"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:정:year",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_15990e27717b4c7ffea31e29"
+                ],
+                "participantKey": "year:stem:정"
+              },
+              {
+                "slot": "hour",
+                "hiddenPathId": "hour:hidden_stem:정:hour",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_15990e27717b4c7ffea31e29"
+                ],
+                "participantKey": "year:stem:정"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "not_established",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:정",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [
+                "year",
+                "hour"
+              ],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:임",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1907,
+          "month": 2,
+          "day": 9
+        },
+        "time": {
+          "known": true,
+          "hour": 22,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "정미",
+        "임인",
+        "기축",
+        "을해"
+      ],
+      "results": [
+        {
+          "pair": "DING_REN",
+          "support": "withheld",
+          "paths": [],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "year",
+                "branch": "미",
+                "hiddenStems": [
+                  "을"
+                ]
+              },
+              {
+                "pillar": "month",
+                "branch": "인",
+                "hiddenStems": [
+                  "갑"
+                ]
+              },
+              {
+                "pillar": "hour",
+                "branch": "해",
+                "hiddenStems": [
+                  "갑"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:정:year",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_aee7612e8c264e5fcb19b3ae"
+                ],
+                "participantKey": "year:stem:정"
+              },
+              {
+                "slot": "hour",
+                "hiddenPathId": "hour:hidden_stem:임:hour",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_aee7612e8c264e5fcb19b3ae"
+                ],
+                "participantKey": "month:stem:임"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "not_established",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:정",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [
+                "year"
+              ],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:임",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [
+                "hour"
+              ],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1907,
+          "month": 2,
+          "day": 13
+        },
+        "time": {
+          "known": true,
+          "hour": 4,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "정미",
+        "임인",
+        "계사",
+        "갑인"
+      ],
+      "results": [
+        {
+          "pair": "DING_REN",
+          "support": "independent_support_observed",
+          "paths": [
+            "hour:visible_stem:갑"
+          ],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "year",
+                "branch": "미",
+                "hiddenStems": [
+                  "을"
+                ]
+              },
+              {
+                "pillar": "month",
+                "branch": "인",
+                "hiddenStems": [
+                  "갑"
+                ]
+              },
+              {
+                "pillar": "hour",
+                "branch": "인",
+                "hiddenStems": [
+                  "갑"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [
+              "hour:visible_stem:갑"
+            ],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:정:year",
+                "rootFunction": "active_in_pattern",
+                "claimIds": [
+                  "expert_geju_ae1cb6d4f92c2f7bf75ce37d",
+                  "expert_tongguan_3c050b3ac45dd7ce65f1d3e2"
+                ],
+                "participantKey": "year:stem:정"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "independent_visible_path_effective",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:정",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [
+                "year"
+              ],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:임",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1907,
+          "month": 2,
+          "day": 13
+        },
+        "time": {
+          "known": true,
+          "hour": 6,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "정미",
+        "임인",
+        "계사",
+        "을묘"
+      ],
+      "results": [
+        {
+          "pair": "DING_REN",
+          "support": "independent_support_observed",
+          "paths": [
+            "hour:visible_stem:을"
+          ],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "year",
+                "branch": "미",
+                "hiddenStems": [
+                  "을"
+                ]
+              },
+              {
+                "pillar": "month",
+                "branch": "인",
+                "hiddenStems": [
+                  "갑"
+                ]
+              },
+              {
+                "pillar": "hour",
+                "branch": "묘",
+                "hiddenStems": [
+                  "을"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [
+              "hour:visible_stem:을"
+            ],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:정:year",
+                "rootFunction": "active_in_pattern",
+                "claimIds": [
+                  "expert_geju_610dc5ab08caf476889e14ef",
+                  "expert_tongguan_bbc5cfe9096bef56529f4665"
+                ],
+                "participantKey": "year:stem:정"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "independent_visible_path_effective",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:정",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [
+                "year"
+              ],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:임",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1907,
+          "month": 2,
+          "day": 14
+        },
+        "time": {
+          "known": true,
+          "hour": 0,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "정미",
+        "임인",
+        "갑오",
+        "갑자"
+      ],
+      "results": [
+        {
+          "pair": "DING_REN",
+          "support": "independent_support_observed",
+          "paths": [
+            "day:visible_stem:갑",
+            "hour:visible_stem:갑"
+          ],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "year",
+                "branch": "미",
+                "hiddenStems": [
+                  "을"
+                ]
+              },
+              {
+                "pillar": "month",
+                "branch": "인",
+                "hiddenStems": [
+                  "갑"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [
+              "day:visible_stem:갑",
+              "hour:visible_stem:갑"
+            ],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:정:year",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_87728185917c7ed5922b818f"
+                ],
+                "participantKey": "year:stem:정"
+              },
+              {
+                "slot": "day",
+                "hiddenPathId": "day:hidden_stem:정:day",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_87728185917c7ed5922b818f"
+                ],
+                "participantKey": "year:stem:정"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "independent_visible_path_effective",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:정",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [
+                "year",
+                "day"
+              ],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:임",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1907,
+          "month": 2,
+          "day": 14
+        },
+        "time": {
+          "known": true,
+          "hour": 2,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "정미",
+        "임인",
+        "갑오",
+        "을축"
+      ],
+      "results": [
+        {
+          "pair": "DING_REN",
+          "support": "independent_support_observed",
+          "paths": [
+            "day:visible_stem:갑"
+          ],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "year",
+                "branch": "미",
+                "hiddenStems": [
+                  "을"
+                ]
+              },
+              {
+                "pillar": "month",
+                "branch": "인",
+                "hiddenStems": [
+                  "갑"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [
+              "day:visible_stem:갑"
+            ],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:정:year",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_c2513402dee522a5d39a5c7a"
+                ],
+                "participantKey": "year:stem:정"
+              },
+              {
+                "slot": "day",
+                "hiddenPathId": "day:hidden_stem:정:day",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_c2513402dee522a5d39a5c7a"
+                ],
+                "participantKey": "year:stem:정"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "independent_visible_path_effective",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:정",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [
+                "year",
+                "day"
+              ],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:임",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1907,
+          "month": 2,
+          "day": 14
+        },
+        "time": {
+          "known": true,
+          "hour": 4,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "정미",
+        "임인",
+        "갑오",
+        "병인"
+      ],
+      "results": [
+        {
+          "pair": "DING_REN",
+          "support": "independent_support_observed",
+          "paths": [
+            "day:visible_stem:갑"
+          ],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "year",
+                "branch": "미",
+                "hiddenStems": [
+                  "을"
+                ]
+              },
+              {
+                "pillar": "month",
+                "branch": "인",
+                "hiddenStems": [
+                  "갑"
+                ]
+              },
+              {
+                "pillar": "hour",
+                "branch": "인",
+                "hiddenStems": [
+                  "갑"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [
+              "day:visible_stem:갑"
+            ],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:정:year",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_ae7cfccd688180da7ca7d697"
+                ],
+                "participantKey": "year:stem:정"
+              },
+              {
+                "slot": "day",
+                "hiddenPathId": "day:hidden_stem:정:day",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_ae7cfccd688180da7ca7d697"
+                ],
+                "participantKey": "year:stem:정"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "independent_visible_path_effective",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:정",
+              "state": "damaged",
+              "path": "damaged",
+              "roots": [
+                "year",
+                "day"
+              ],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:임",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1907,
+          "month": 2,
+          "day": 14
+        },
+        "time": {
+          "known": true,
+          "hour": 8,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "정미",
+        "임인",
+        "갑오",
+        "무진"
+      ],
+      "results": [
+        {
+          "pair": "DING_REN",
+          "support": "independent_support_observed",
+          "paths": [
+            "day:visible_stem:갑"
+          ],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "year",
+                "branch": "미",
+                "hiddenStems": [
+                  "을"
+                ]
+              },
+              {
+                "pillar": "month",
+                "branch": "인",
+                "hiddenStems": [
+                  "갑"
+                ]
+              },
+              {
+                "pillar": "hour",
+                "branch": "진",
+                "hiddenStems": [
+                  "을"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [
+              "day:visible_stem:갑"
+            ],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:정:year",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_e5e6f7034bd775fae132290f"
+                ],
+                "participantKey": "year:stem:정"
+              },
+              {
+                "slot": "day",
+                "hiddenPathId": "day:hidden_stem:정:day",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_e5e6f7034bd775fae132290f"
+                ],
+                "participantKey": "year:stem:정"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "independent_visible_path_effective",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:정",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [
+                "year",
+                "day"
+              ],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:임",
+              "state": "withheld",
+              "path": "conditional",
+              "roots": [],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1907,
+          "month": 2,
+          "day": 14
+        },
+        "time": {
+          "known": true,
+          "hour": 10,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "정미",
+        "임인",
+        "갑오",
+        "기사"
+      ],
+      "results": [
+        {
+          "pair": "DING_REN",
+          "support": "withheld",
+          "paths": [],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "year",
+                "branch": "미",
+                "hiddenStems": [
+                  "을"
+                ]
+              },
+              {
+                "pillar": "month",
+                "branch": "인",
+                "hiddenStems": [
+                  "갑"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:정:year",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_0874493fc0a3d7165bd7f13d"
+                ],
+                "participantKey": "year:stem:정"
+              },
+              {
+                "slot": "day",
+                "hiddenPathId": "day:hidden_stem:정:day",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_0874493fc0a3d7165bd7f13d"
+                ],
+                "participantKey": "year:stem:정"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "not_established",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:정",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [
+                "year",
+                "day"
+              ],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:임",
+              "state": "withheld",
+              "path": "conditional",
+              "roots": [],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1907,
+          "month": 2,
+          "day": 14
+        },
+        "time": {
+          "known": true,
+          "hour": 18,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "정미",
+        "임인",
+        "갑오",
+        "계유"
+      ],
+      "results": [
+        {
+          "pair": "DING_REN",
+          "support": "independent_support_observed",
+          "paths": [
+            "day:visible_stem:갑"
+          ],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "year",
+                "branch": "미",
+                "hiddenStems": [
+                  "을"
+                ]
+              },
+              {
+                "pillar": "month",
+                "branch": "인",
+                "hiddenStems": [
+                  "갑"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [
+              "day:visible_stem:갑"
+            ],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:정:year",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_9c149003bcc3d384468075f5"
+                ],
+                "participantKey": "year:stem:정"
+              },
+              {
+                "slot": "day",
+                "hiddenPathId": "day:hidden_stem:정:day",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_9c149003bcc3d384468075f5"
+                ],
+                "participantKey": "year:stem:정"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "independent_visible_path_effective",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:정",
+              "state": "damaged",
+              "path": "damaged",
+              "roots": [
+                "year",
+                "day"
+              ],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:임",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "positive": [
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1979,
+          "month": 10,
+          "day": 10
+        },
+        "time": {
+          "known": true,
+          "hour": 4,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "기미",
+        "갑술",
+        "경술",
+        "무인"
+      ],
+      "results": [
+        {
+          "pair": "JIA_JI",
+          "support": "independent_support_observed",
+          "paths": [
+            "hour:visible_stem:무"
+          ],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "year",
+                "branch": "미",
+                "hiddenStems": [
+                  "기"
+                ]
+              },
+              {
+                "pillar": "month",
+                "branch": "술",
+                "hiddenStems": [
+                  "무"
+                ]
+              },
+              {
+                "pillar": "day",
+                "branch": "술",
+                "hiddenStems": [
+                  "무"
+                ]
+              },
+              {
+                "pillar": "hour",
+                "branch": "인",
+                "hiddenStems": [
+                  "무"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [
+              "hour:visible_stem:무"
+            ],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:기:year",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_629e9be79800a8f42e11ba09"
+                ],
+                "participantKey": "year:stem:기"
+              },
+              {
+                "slot": "hour",
+                "hiddenPathId": "hour:hidden_stem:갑:hour",
+                "rootFunction": "active_in_pattern",
+                "claimIds": [
+                  "expert_geju_7ddc75bd5ca9ec7de9e56ad3",
+                  "expert_tongguan_629e9be79800a8f42e11ba09"
+                ],
+                "participantKey": "month:stem:갑"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "independent_visible_path_effective",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:기",
+              "state": "damaged",
+              "path": "damaged",
+              "roots": [
+                "year"
+              ],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:갑",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [
+                "hour"
+              ],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1979,
+          "month": 10,
+          "day": 11
+        },
+        "time": {
+          "known": true,
+          "hour": 0,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "기미",
+        "갑술",
+        "신해",
+        "무자"
+      ],
+      "results": [
+        {
+          "pair": "JIA_JI",
+          "support": "independent_support_observed",
+          "paths": [
+            "hour:visible_stem:무"
+          ],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "year",
+                "branch": "미",
+                "hiddenStems": [
+                  "기"
+                ]
+              },
+              {
+                "pillar": "month",
+                "branch": "술",
+                "hiddenStems": [
+                  "무"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [
+              "hour:visible_stem:무"
+            ],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:기:year",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_d79a6a2a43db444d5f3ff422"
+                ],
+                "participantKey": "year:stem:기"
+              },
+              {
+                "slot": "day",
+                "hiddenPathId": "day:hidden_stem:갑:day",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_d79a6a2a43db444d5f3ff422"
+                ],
+                "participantKey": "month:stem:갑"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "independent_visible_path_effective",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:기",
+              "state": "damaged",
+              "path": "damaged",
+              "roots": [
+                "year"
+              ],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:갑",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [
+                "day"
+              ],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1979,
+          "month": 10,
+          "day": 11
+        },
+        "time": {
+          "known": true,
+          "hour": 20,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "기미",
+        "갑술",
+        "신해",
+        "무술"
+      ],
+      "results": [
+        {
+          "pair": "JIA_JI",
+          "support": "independent_support_observed",
+          "paths": [
+            "hour:visible_stem:무"
+          ],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "year",
+                "branch": "미",
+                "hiddenStems": [
+                  "기"
+                ]
+              },
+              {
+                "pillar": "month",
+                "branch": "술",
+                "hiddenStems": [
+                  "무"
+                ]
+              },
+              {
+                "pillar": "hour",
+                "branch": "술",
+                "hiddenStems": [
+                  "무"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [
+              "hour:visible_stem:무"
+            ],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:기:year",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_a22e7952dee71f8be3aba93b"
+                ],
+                "participantKey": "year:stem:기"
+              },
+              {
+                "slot": "day",
+                "hiddenPathId": "day:hidden_stem:갑:day",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_a22e7952dee71f8be3aba93b"
+                ],
+                "participantKey": "month:stem:갑"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "independent_visible_path_effective",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:기",
+              "state": "damaged",
+              "path": "damaged",
+              "roots": [
+                "year"
+              ],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:갑",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [
+                "day"
+              ],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1979,
+          "month": 10,
+          "day": 12
+        },
+        "time": {
+          "known": true,
+          "hour": 16,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "기미",
+        "갑술",
+        "임자",
+        "무신"
+      ],
+      "results": [
+        {
+          "pair": "JIA_JI",
+          "support": "independent_support_observed",
+          "paths": [
+            "hour:visible_stem:무"
+          ],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "year",
+                "branch": "미",
+                "hiddenStems": [
+                  "기"
+                ]
+              },
+              {
+                "pillar": "month",
+                "branch": "술",
+                "hiddenStems": [
+                  "무"
+                ]
+              },
+              {
+                "pillar": "hour",
+                "branch": "신",
+                "hiddenStems": [
+                  "무"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [
+              "hour:visible_stem:무"
+            ],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:기:year",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_13beee320f3c13f1b58cdd41"
+                ],
+                "participantKey": "year:stem:기"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "independent_visible_path_effective",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:기",
+              "state": "damaged",
+              "path": "damaged",
+              "roots": [
+                "year"
+              ],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:갑",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1979,
+          "month": 10,
+          "day": 17
+        },
+        "time": {
+          "known": true,
+          "hour": 16,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "기미",
+        "갑술",
+        "정사",
+        "무신"
+      ],
+      "results": [
+        {
+          "pair": "JIA_JI",
+          "support": "independent_support_observed",
+          "paths": [
+            "hour:visible_stem:무"
+          ],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "year",
+                "branch": "미",
+                "hiddenStems": [
+                  "기"
+                ]
+              },
+              {
+                "pillar": "month",
+                "branch": "술",
+                "hiddenStems": [
+                  "무"
+                ]
+              },
+              {
+                "pillar": "day",
+                "branch": "사",
+                "hiddenStems": [
+                  "무"
+                ]
+              },
+              {
+                "pillar": "hour",
+                "branch": "신",
+                "hiddenStems": [
+                  "무"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [
+              "hour:visible_stem:무"
+            ],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:기:year",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_a3fd9723cb9f2c4aea21a2c6"
+                ],
+                "participantKey": "year:stem:기"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "independent_visible_path_effective",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:기",
+              "state": "damaged",
+              "path": "damaged",
+              "roots": [
+                "year"
+              ],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:갑",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1907,
+          "month": 2,
+          "day": 5
+        },
+        "time": {
+          "known": true,
+          "hour": 14,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "정미",
+        "임인",
+        "을유",
+        "계미"
+      ],
+      "results": [
+        {
+          "pair": "DING_REN",
+          "support": "independent_support_observed",
+          "paths": [
+            "day:visible_stem:을"
+          ],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "year",
+                "branch": "미",
+                "hiddenStems": [
+                  "을"
+                ]
+              },
+              {
+                "pillar": "month",
+                "branch": "인",
+                "hiddenStems": [
+                  "갑"
+                ]
+              },
+              {
+                "pillar": "hour",
+                "branch": "미",
+                "hiddenStems": [
+                  "을"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [
+              "day:visible_stem:을"
+            ],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:정:year",
+                "rootFunction": "active_in_pattern",
+                "claimIds": [
+                  "expert_geju_416aa9406acd87a7e4a3bdfe",
+                  "expert_tongguan_f785f39eb81791e3a24cc5ac"
+                ],
+                "participantKey": "year:stem:정"
+              },
+              {
+                "slot": "hour",
+                "hiddenPathId": "hour:hidden_stem:정:hour",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_f785f39eb81791e3a24cc5ac"
+                ],
+                "participantKey": "year:stem:정"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "independent_visible_path_effective",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:정",
+              "state": "damaged",
+              "path": "damaged",
+              "roots": [
+                "year",
+                "hour"
+              ],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:임",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1907,
+          "month": 2,
+          "day": 5
+        },
+        "time": {
+          "known": true,
+          "hour": 16,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "정미",
+        "임인",
+        "을유",
+        "갑신"
+      ],
+      "results": [
+        {
+          "pair": "DING_REN",
+          "support": "independent_support_observed",
+          "paths": [
+            "day:visible_stem:을"
+          ],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "year",
+                "branch": "미",
+                "hiddenStems": [
+                  "을"
+                ]
+              },
+              {
+                "pillar": "month",
+                "branch": "인",
+                "hiddenStems": [
+                  "갑"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [
+              "day:visible_stem:을"
+            ],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:정:year",
+                "rootFunction": "active_in_pattern",
+                "claimIds": [
+                  "expert_geju_435f1b26a5df55df4b2ee832",
+                  "expert_tongguan_d07658f674340759654a5eaf"
+                ],
+                "participantKey": "year:stem:정"
+              },
+              {
+                "slot": "hour",
+                "hiddenPathId": "hour:hidden_stem:임:hour",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_d07658f674340759654a5eaf"
+                ],
+                "participantKey": "month:stem:임"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "independent_visible_path_effective",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:정",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [
+                "year"
+              ],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:임",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [
+                "hour"
+              ],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1907,
+          "month": 2,
+          "day": 5
+        },
+        "time": {
+          "known": true,
+          "hour": 18,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "정미",
+        "임인",
+        "을유",
+        "을유"
+      ],
+      "results": [
+        {
+          "pair": "DING_REN",
+          "support": "independent_support_observed",
+          "paths": [
+            "day:visible_stem:을",
+            "hour:visible_stem:을"
+          ],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "year",
+                "branch": "미",
+                "hiddenStems": [
+                  "을"
+                ]
+              },
+              {
+                "pillar": "month",
+                "branch": "인",
+                "hiddenStems": [
+                  "갑"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [
+              "day:visible_stem:을",
+              "hour:visible_stem:을"
+            ],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:정:year",
+                "rootFunction": "active_in_pattern",
+                "claimIds": [
+                  "expert_geju_eeffad6728e15f6cd381086b",
+                  "expert_tongguan_60a44a47ccbb9af0b7fe431a"
+                ],
+                "participantKey": "year:stem:정"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "independent_visible_path_effective",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:정",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [
+                "year"
+              ],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:임",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1907,
+          "month": 2,
+          "day": 5
+        },
+        "time": {
+          "known": true,
+          "hour": 20,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "정미",
+        "임인",
+        "을유",
+        "병술"
+      ],
+      "results": [
+        {
+          "pair": "DING_REN",
+          "support": "independent_support_observed",
+          "paths": [
+            "day:visible_stem:을"
+          ],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "year",
+                "branch": "미",
+                "hiddenStems": [
+                  "을"
+                ]
+              },
+              {
+                "pillar": "month",
+                "branch": "인",
+                "hiddenStems": [
+                  "갑"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [
+              "day:visible_stem:을"
+            ],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:정:year",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_f61c681c4441868c0c283e99"
+                ],
+                "participantKey": "year:stem:정"
+              },
+              {
+                "slot": "hour",
+                "hiddenPathId": "hour:hidden_stem:정:hour",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_f61c681c4441868c0c283e99"
+                ],
+                "participantKey": "year:stem:정"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "independent_visible_path_effective",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:정",
+              "state": "damaged",
+              "path": "damaged",
+              "roots": [
+                "year",
+                "hour"
+              ],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:임",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1907,
+          "month": 2,
+          "day": 6
+        },
+        "time": {
+          "known": true,
+          "hour": 14,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "정미",
+        "임인",
+        "병술",
+        "을미"
+      ],
+      "results": [
+        {
+          "pair": "DING_REN",
+          "support": "independent_support_observed",
+          "paths": [
+            "hour:visible_stem:을"
+          ],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "year",
+                "branch": "미",
+                "hiddenStems": [
+                  "을"
+                ]
+              },
+              {
+                "pillar": "month",
+                "branch": "인",
+                "hiddenStems": [
+                  "갑"
+                ]
+              },
+              {
+                "pillar": "hour",
+                "branch": "미",
+                "hiddenStems": [
+                  "을"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [
+              "hour:visible_stem:을"
+            ],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:정:year",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_963d3f4c0a851c3fae5640e7"
+                ],
+                "participantKey": "year:stem:정"
+              },
+              {
+                "slot": "day",
+                "hiddenPathId": "day:hidden_stem:정:day",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_963d3f4c0a851c3fae5640e7"
+                ],
+                "participantKey": "year:stem:정"
+              },
+              {
+                "slot": "hour",
+                "hiddenPathId": "hour:hidden_stem:정:hour",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_963d3f4c0a851c3fae5640e7"
+                ],
+                "participantKey": "year:stem:정"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "independent_visible_path_effective",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:정",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [
+                "year",
+                "day",
+                "hour"
+              ],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:임",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1907,
+          "month": 2,
+          "day": 8
+        },
+        "time": {
+          "known": true,
+          "hour": 4,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "정미",
+        "임인",
+        "무자",
+        "갑인"
+      ],
+      "results": [
+        {
+          "pair": "DING_REN",
+          "support": "independent_support_observed",
+          "paths": [
+            "hour:visible_stem:갑"
+          ],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "year",
+                "branch": "미",
+                "hiddenStems": [
+                  "을"
+                ]
+              },
+              {
+                "pillar": "month",
+                "branch": "인",
+                "hiddenStems": [
+                  "갑"
+                ]
+              },
+              {
+                "pillar": "hour",
+                "branch": "인",
+                "hiddenStems": [
+                  "갑"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [
+              "hour:visible_stem:갑"
+            ],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:정:year",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_f8e3221d309c7707f35912e1"
+                ],
+                "participantKey": "year:stem:정"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "independent_visible_path_effective",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:정",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [
+                "year"
+              ],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:임",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1907,
+          "month": 2,
+          "day": 8
+        },
+        "time": {
+          "known": true,
+          "hour": 6,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "정미",
+        "임인",
+        "무자",
+        "을묘"
+      ],
+      "results": [
+        {
+          "pair": "DING_REN",
+          "support": "independent_support_observed",
+          "paths": [
+            "hour:visible_stem:을"
+          ],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "year",
+                "branch": "미",
+                "hiddenStems": [
+                  "을"
+                ]
+              },
+              {
+                "pillar": "month",
+                "branch": "인",
+                "hiddenStems": [
+                  "갑"
+                ]
+              },
+              {
+                "pillar": "hour",
+                "branch": "묘",
+                "hiddenStems": [
+                  "을"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [
+              "hour:visible_stem:을"
+            ],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:정:year",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_96994fd549f6240f50211529"
+                ],
+                "participantKey": "year:stem:정"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "independent_visible_path_effective",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:정",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [
+                "year"
+              ],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:임",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1907,
+          "month": 2,
+          "day": 13
+        },
+        "time": {
+          "known": true,
+          "hour": 4,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "정미",
+        "임인",
+        "계사",
+        "갑인"
+      ],
+      "results": [
+        {
+          "pair": "DING_REN",
+          "support": "independent_support_observed",
+          "paths": [
+            "hour:visible_stem:갑"
+          ],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "year",
+                "branch": "미",
+                "hiddenStems": [
+                  "을"
+                ]
+              },
+              {
+                "pillar": "month",
+                "branch": "인",
+                "hiddenStems": [
+                  "갑"
+                ]
+              },
+              {
+                "pillar": "hour",
+                "branch": "인",
+                "hiddenStems": [
+                  "갑"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [
+              "hour:visible_stem:갑"
+            ],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:정:year",
+                "rootFunction": "active_in_pattern",
+                "claimIds": [
+                  "expert_geju_ae1cb6d4f92c2f7bf75ce37d",
+                  "expert_tongguan_3c050b3ac45dd7ce65f1d3e2"
+                ],
+                "participantKey": "year:stem:정"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "independent_visible_path_effective",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:정",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [
+                "year"
+              ],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:임",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1907,
+          "month": 2,
+          "day": 13
+        },
+        "time": {
+          "known": true,
+          "hour": 6,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "정미",
+        "임인",
+        "계사",
+        "을묘"
+      ],
+      "results": [
+        {
+          "pair": "DING_REN",
+          "support": "independent_support_observed",
+          "paths": [
+            "hour:visible_stem:을"
+          ],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "year",
+                "branch": "미",
+                "hiddenStems": [
+                  "을"
+                ]
+              },
+              {
+                "pillar": "month",
+                "branch": "인",
+                "hiddenStems": [
+                  "갑"
+                ]
+              },
+              {
+                "pillar": "hour",
+                "branch": "묘",
+                "hiddenStems": [
+                  "을"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [
+              "hour:visible_stem:을"
+            ],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:정:year",
+                "rootFunction": "active_in_pattern",
+                "claimIds": [
+                  "expert_geju_610dc5ab08caf476889e14ef",
+                  "expert_tongguan_bbc5cfe9096bef56529f4665"
+                ],
+                "participantKey": "year:stem:정"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "independent_visible_path_effective",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:정",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [
+                "year"
+              ],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:임",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1907,
+          "month": 2,
+          "day": 14
+        },
+        "time": {
+          "known": true,
+          "hour": 0,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "정미",
+        "임인",
+        "갑오",
+        "갑자"
+      ],
+      "results": [
+        {
+          "pair": "DING_REN",
+          "support": "independent_support_observed",
+          "paths": [
+            "day:visible_stem:갑",
+            "hour:visible_stem:갑"
+          ],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "year",
+                "branch": "미",
+                "hiddenStems": [
+                  "을"
+                ]
+              },
+              {
+                "pillar": "month",
+                "branch": "인",
+                "hiddenStems": [
+                  "갑"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [
+              "day:visible_stem:갑",
+              "hour:visible_stem:갑"
+            ],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:정:year",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_87728185917c7ed5922b818f"
+                ],
+                "participantKey": "year:stem:정"
+              },
+              {
+                "slot": "day",
+                "hiddenPathId": "day:hidden_stem:정:day",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_87728185917c7ed5922b818f"
+                ],
+                "participantKey": "year:stem:정"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "independent_visible_path_effective",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:정",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [
+                "year",
+                "day"
+              ],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:임",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1907,
+          "month": 2,
+          "day": 14
+        },
+        "time": {
+          "known": true,
+          "hour": 2,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "정미",
+        "임인",
+        "갑오",
+        "을축"
+      ],
+      "results": [
+        {
+          "pair": "DING_REN",
+          "support": "independent_support_observed",
+          "paths": [
+            "day:visible_stem:갑"
+          ],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "year",
+                "branch": "미",
+                "hiddenStems": [
+                  "을"
+                ]
+              },
+              {
+                "pillar": "month",
+                "branch": "인",
+                "hiddenStems": [
+                  "갑"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [
+              "day:visible_stem:갑"
+            ],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:정:year",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_c2513402dee522a5d39a5c7a"
+                ],
+                "participantKey": "year:stem:정"
+              },
+              {
+                "slot": "day",
+                "hiddenPathId": "day:hidden_stem:정:day",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_c2513402dee522a5d39a5c7a"
+                ],
+                "participantKey": "year:stem:정"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "independent_visible_path_effective",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:정",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [
+                "year",
+                "day"
+              ],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:임",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1907,
+          "month": 2,
+          "day": 14
+        },
+        "time": {
+          "known": true,
+          "hour": 4,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "정미",
+        "임인",
+        "갑오",
+        "병인"
+      ],
+      "results": [
+        {
+          "pair": "DING_REN",
+          "support": "independent_support_observed",
+          "paths": [
+            "day:visible_stem:갑"
+          ],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "year",
+                "branch": "미",
+                "hiddenStems": [
+                  "을"
+                ]
+              },
+              {
+                "pillar": "month",
+                "branch": "인",
+                "hiddenStems": [
+                  "갑"
+                ]
+              },
+              {
+                "pillar": "hour",
+                "branch": "인",
+                "hiddenStems": [
+                  "갑"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [
+              "day:visible_stem:갑"
+            ],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:정:year",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_ae7cfccd688180da7ca7d697"
+                ],
+                "participantKey": "year:stem:정"
+              },
+              {
+                "slot": "day",
+                "hiddenPathId": "day:hidden_stem:정:day",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_ae7cfccd688180da7ca7d697"
+                ],
+                "participantKey": "year:stem:정"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "independent_visible_path_effective",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:정",
+              "state": "damaged",
+              "path": "damaged",
+              "roots": [
+                "year",
+                "day"
+              ],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:임",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1907,
+          "month": 2,
+          "day": 14
+        },
+        "time": {
+          "known": true,
+          "hour": 8,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "정미",
+        "임인",
+        "갑오",
+        "무진"
+      ],
+      "results": [
+        {
+          "pair": "DING_REN",
+          "support": "independent_support_observed",
+          "paths": [
+            "day:visible_stem:갑"
+          ],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "year",
+                "branch": "미",
+                "hiddenStems": [
+                  "을"
+                ]
+              },
+              {
+                "pillar": "month",
+                "branch": "인",
+                "hiddenStems": [
+                  "갑"
+                ]
+              },
+              {
+                "pillar": "hour",
+                "branch": "진",
+                "hiddenStems": [
+                  "을"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [
+              "day:visible_stem:갑"
+            ],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:정:year",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_e5e6f7034bd775fae132290f"
+                ],
+                "participantKey": "year:stem:정"
+              },
+              {
+                "slot": "day",
+                "hiddenPathId": "day:hidden_stem:정:day",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_e5e6f7034bd775fae132290f"
+                ],
+                "participantKey": "year:stem:정"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "independent_visible_path_effective",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:정",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [
+                "year",
+                "day"
+              ],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:임",
+              "state": "withheld",
+              "path": "conditional",
+              "roots": [],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "b": {
+        "calendarType": "solar",
+        "date": {
+          "year": 1907,
+          "month": 2,
+          "day": 14
+        },
+        "time": {
+          "known": true,
+          "hour": 18,
+          "minute": 30
+        },
+        "sexForTraditionalCalculation": "male"
+      },
+      "pillars": [
+        "정미",
+        "임인",
+        "갑오",
+        "계유"
+      ],
+      "results": [
+        {
+          "pair": "DING_REN",
+          "support": "independent_support_observed",
+          "paths": [
+            "day:visible_stem:갑"
+          ],
+          "pressure": [],
+          "conditions": {
+            "seasonalSupport": true,
+            "rootMembership": [
+              {
+                "pillar": "year",
+                "branch": "미",
+                "hiddenStems": [
+                  "을"
+                ]
+              },
+              {
+                "pillar": "month",
+                "branch": "인",
+                "hiddenStems": [
+                  "갑"
+                ]
+              }
+            ],
+            "independentSupportPathIds": [
+              "day:visible_stem:갑"
+            ],
+            "unresolvedControlPathIds": [],
+            "originalRoots": [
+              {
+                "slot": "year",
+                "hiddenPathId": "year:hidden_stem:정:year",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_9c149003bcc3d384468075f5"
+                ],
+                "participantKey": "year:stem:정"
+              },
+              {
+                "slot": "day",
+                "hiddenPathId": "day:hidden_stem:정:day",
+                "rootFunction": "membership_only",
+                "claimIds": [
+                  "expert_tongguan_9c149003bcc3d384468075f5"
+                ],
+                "participantKey": "year:stem:정"
+              }
+            ],
+            "competition": "none",
+            "actualBranchAssistance": "independent_visible_path_effective",
+            "transformationSufficiency": "withheld"
+          },
+          "participants": [
+            {
+              "key": "year:stem:정",
+              "state": "damaged",
+              "path": "damaged",
+              "roots": [
+                "year",
+                "day"
+              ],
+              "alternate": []
+            },
+            {
+              "key": "month:stem:임",
+              "state": "limited",
+              "path": "conditional",
+              "roots": [],
+              "alternate": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

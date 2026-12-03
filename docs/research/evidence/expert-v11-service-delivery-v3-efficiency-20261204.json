@@ -1,0 +1,4549 @@
+{
+  "runtimeCommit": "8325bc1be0d8e5a867b118d24aaa84bef7a8710e",
+  "baseline": {
+    "profiles": [
+      {
+        "stage": "subject-prepared",
+        "ms": 35601.4126,
+        "rss": 1044107264,
+        "heap": 869208208,
+        "external": 2784065,
+        "maxRSSKiB": 1145252
+      },
+      {
+        "stage": "target-prepared",
+        "ms": 35601.5983,
+        "rss": 1044111360,
+        "heap": 869310312,
+        "external": 2784105,
+        "maxRSSKiB": 1145252
+      },
+      {
+        "stage": "interpreted",
+        "ms": 48297.4884,
+        "rss": 1356148736,
+        "heap": 1131169856,
+        "external": 2815580,
+        "maxRSSKiB": 2090648
+      },
+      {
+        "stage": "native-graph-start",
+        "ms": 48297.6673,
+        "rss": 1356148736,
+        "heap": 1131175624,
+        "external": 2815580,
+        "maxRSSKiB": 2090648
+      },
+      {
+        "stage": "native-graph-built",
+        "ms": 51987.4292,
+        "rss": 2594205696,
+        "heap": 2363151096,
+        "external": 2815580,
+        "maxRSSKiB": 2533468
+      },
+      {
+        "stage": "archive-serialized",
+        "ms": 65760.1284,
+        "rss": 3386937344,
+        "heap": 2233563728,
+        "external": 922815229,
+        "maxRSSKiB": 3309024
+      },
+      {
+        "stage": "archive-encoded",
+        "ms": 65760.9632,
+        "rss": 3386941440,
+        "heap": 2233612192,
+        "external": 922815229,
+        "maxRSSKiB": 3309024
+      },
+      {
+        "stage": "evidence-projected",
+        "ms": 66473.127,
+        "rss": 3366252544,
+        "heap": 2188591152,
+        "external": 922815229,
+        "maxRSSKiB": 3309024
+      },
+      {
+        "stage": "archive-decoded",
+        "ms": 76683.09,
+        "rss": 4729049088,
+        "heap": 3527367200,
+        "external": 937488233,
+        "maxRSSKiB": 4685004
+      },
+      {
+        "stage": "period-projection-verified",
+        "ms": 85305.2008,
+        "rss": 4847976448,
+        "heap": 3656084400,
+        "external": 937488233,
+        "maxRSSKiB": 4838008
+      },
+      {
+        "stage": "logical-packets-built",
+        "ms": 93098.551,
+        "rss": 5018185728,
+        "heap": 3788301688,
+        "external": 937488233,
+        "maxRSSKiB": 5076248
+      },
+      {
+        "stage": "physical-packets-built",
+        "ms": 104368.698,
+        "rss": 4889055232,
+        "heap": 3614708128,
+        "external": 946696715,
+        "maxRSSKiB": 5158608
+      },
+      {
+        "stage": "receipt-signed",
+        "ms": 109935.0737,
+        "rss": 5419569152,
+        "heap": 4170317880,
+        "external": 926967323,
+        "maxRSSKiB": 5897520
+      },
+      {
+        "stage": "verification-start",
+        "ms": 115749.5557,
+        "rss": 5419622400,
+        "heap": 4176157776,
+        "external": 926967259,
+        "maxRSSKiB": 5897544
+      },
+      {
+        "stage": "archive-decoded",
+        "ms": 126138.0377,
+        "rss": 5393022976,
+        "heap": 3607969456,
+        "external": 956193205,
+        "maxRSSKiB": 5897544
+      },
+      {
+        "stage": "period-projection-verified",
+        "ms": 134762.8379,
+        "rss": 5414756352,
+        "heap": 3689427824,
+        "external": 956193205,
+        "maxRSSKiB": 5897544
+      },
+      {
+        "stage": "logical-packets-built",
+        "ms": 142799.4128,
+        "rss": 5418172416,
+        "heap": 3721068808,
+        "external": 956193205,
+        "maxRSSKiB": 5897544
+      },
+      {
+        "stage": "physical-packets-built",
+        "ms": 152522.0689,
+        "rss": 5318533120,
+        "heap": 3576666816,
+        "external": 930033298,
+        "maxRSSKiB": 5897544
+      },
+      {
+        "stage": "verification-rebuilt",
+        "ms": 152522.2134,
+        "rss": 5318533120,
+        "heap": 3576671048,
+        "external": 930033298,
+        "maxRSSKiB": 5897544
+      },
+      {
+        "stage": "archive-decoded",
+        "ms": 163900.1549,
+        "rss": 5436444672,
+        "heap": 3611991272,
+        "external": 958261767,
+        "maxRSSKiB": 5897544
+      },
+      {
+        "stage": "verified-reader-open",
+        "ms": 163901.8062,
+        "rss": 5436461056,
+        "heap": 3612280880,
+        "external": 958261767,
+        "maxRSSKiB": 5897544
+      },
+      {
+        "stage": "verification-start",
+        "ms": 182926.603,
+        "rss": 5976612864,
+        "heap": 4753292328,
+        "external": 942886743,
+        "maxRSSKiB": 6441380
+      },
+      {
+        "stage": "archive-decoded",
+        "ms": 195613.9788,
+        "rss": 8162402304,
+        "heap": 6883764728,
+        "external": 954124535,
+        "maxRSSKiB": 7984940
+      },
+      {
+        "stage": "period-projection-verified",
+        "ms": 203925.0583,
+        "rss": 8310321152,
+        "heap": 7017384696,
+        "external": 954124535,
+        "maxRSSKiB": 8220276
+      },
+      {
+        "stage": "logical-packets-built",
+        "ms": 211685.4958,
+        "rss": 8292458496,
+        "heap": 6960804576,
+        "external": 954124535,
+        "maxRSSKiB": 8379868
+      },
+      {
+        "stage": "physical-packets-built",
+        "ms": 222987.5739,
+        "rss": 8237207552,
+        "heap": 6884969328,
+        "external": 935962597,
+        "maxRSSKiB": 8506144
+      },
+      {
+        "stage": "verification-rebuilt",
+        "ms": 222987.6993,
+        "rss": 8237211648,
+        "heap": 6884975008,
+        "external": 935962597,
+        "maxRSSKiB": 8506144
+      },
+      {
+        "stage": "archive-decoded",
+        "ms": 237206.4625,
+        "rss": 8782819328,
+        "heap": 6830269712,
+        "external": 935391309,
+        "maxRSSKiB": 8766436
+      },
+      {
+        "stage": "verified-reader-open",
+        "ms": 237208.1431,
+        "rss": 8782819328,
+        "heap": 6830553248,
+        "external": 935391309,
+        "maxRSSKiB": 8766436
+      },
+      {
+        "stage": "native-graph-start",
+        "ms": 237209.9773,
+        "rss": 8782819328,
+        "heap": 6831209336,
+        "external": 935391309,
+        "maxRSSKiB": 8766436
+      },
+      {
+        "stage": "native-graph-built",
+        "ms": 237210.2024,
+        "rss": 8782819328,
+        "heap": 6831229816,
+        "external": 935391309,
+        "maxRSSKiB": 8766436
+      },
+      {
+        "stage": "archive-serialized",
+        "ms": 237210.3358,
+        "rss": 8782827520,
+        "heap": 6831263120,
+        "external": 935391309,
+        "maxRSSKiB": 8766436
+      },
+      {
+        "stage": "archive-decoded",
+        "ms": 237217.8041,
+        "rss": 8782843904,
+        "heap": 6832633192,
+        "external": 935391373,
+        "maxRSSKiB": 8766436
+      }
+    ],
+    "generated": {
+      "prepareMs": 35009.2142,
+      "interpretMs": 12695.931199999999,
+      "archiveMs": 18175.657399999996,
+      "deliveryMs": 43462.10109999999,
+      "logicalPacketCount": 927,
+      "elapsedMs": 109424.4449,
+      "archiveBytes": 920004639,
+      "packets": 1592,
+      "rssKiB": 5897520
+    },
+    "pass": {
+      "n": 12,
+      "scope": "selected",
+      "pair": false,
+      "known": true,
+      "commit": "7c2c64d5c105d065dfcd5a539930b5f37fbcb950",
+      "chapters": 1,
+      "linkedSections": 7,
+      "approvals": [
+        {
+          "chapterId": "wealth.invest",
+          "approval": "bounded",
+          "limit": "?ъ꽦 ?쒖뼱쨌?먯썝 ?좎?쨌媛뺥솕쨌?뚮났쨌?쒖빟???쒖젙?⑸땲?? ?좏슚 蹂댁셿 ?묒슜怨?洹??먯껜 ?먯긽??誘명솗蹂??묒꽦 踰붿쐞???좊낫?⑸땲?? ?ъ옄 ?깃낵쨌?섏씡瑜졖룸ℓ留?寃곗젙? ?먮떒?섏? ?딆뒿?덈떎."
+        }
+      ],
+      "periods": [
+        {
+          "role": "subject",
+          "scenarios": 1,
+          "frames": 24,
+          "fullCoverage": true,
+          "parents": 53,
+          "first": "1986-01-31T15:00:00.000Z",
+          "last": "1987-01-31T15:00:00.000Z"
+        }
+      ],
+      "prepareMs": 35009.2142,
+      "interpretMs": 12695.931199999999,
+      "archiveMs": 18175.657399999996,
+      "deliveryMs": 43462.10109999999,
+      "logicalPacketCount": 927,
+      "verifiedMs": 53802.65550000001,
+      "replayMs": 5.367800000007264,
+      "archiveBytes": 920004639,
+      "compressedBytes": 62218511,
+      "packets": 1592,
+      "totalPacketBytes": 101861311,
+      "maxPacketBytes": 131064,
+      "selectedReads": 37,
+      "fieldStats": {
+        "packets": 5,
+        "maxBytes": 7764
+      },
+      "diskReplay": false,
+      "peakRssKiB": 8766436,
+      "officialIssueAuthorized": false,
+      "maySell": false
+    }
+  },
+  "initialStored": {
+    "profiles": [
+      {
+        "stage": "subject-prepared",
+        "ms": 35103.874,
+        "rss": 1029464064,
+        "heap": 855918104,
+        "external": 2784065,
+        "maxRSSKiB": 1131272
+      },
+      {
+        "stage": "target-prepared",
+        "ms": 35104.0678,
+        "rss": 1029468160,
+        "heap": 855957928,
+        "external": 2784105,
+        "maxRSSKiB": 1131272
+      },
+      {
+        "stage": "interpreted",
+        "ms": 48492.2288,
+        "rss": 1342431232,
+        "heap": 1117819736,
+        "external": 2815580,
+        "maxRSSKiB": 2077096
+      },
+      {
+        "stage": "stored-first-part",
+        "ms": 50207.9191,
+        "rss": 1536016384,
+        "heap": 1305515672,
+        "external": 4204795,
+        "maxRSSKiB": 2077096
+      },
+      {
+        "stage": "stored-archive-written",
+        "ms": 66564.4989,
+        "rss": 1599631360,
+        "heap": 1308889128,
+        "external": 60214087,
+        "maxRSSKiB": 2077096
+      },
+      {
+        "stage": "archive-encoded",
+        "ms": 66566.827,
+        "rss": 1599774720,
+        "heap": 1309465064,
+        "external": 60279623,
+        "maxRSSKiB": 2077096
+      },
+      {
+        "stage": "evidence-projected",
+        "ms": 67311.0832,
+        "rss": 1596174336,
+        "heap": 1348620600,
+        "external": 59183572,
+        "maxRSSKiB": 2077096
+      },
+      {
+        "stage": "period-projection-verified",
+        "ms": 93783.2839,
+        "rss": 1728909312,
+        "heap": 1323915688,
+        "external": 31479588,
+        "maxRSSKiB": 2077096
+      },
+      {
+        "stage": "logical-packets-built",
+        "ms": 107322.4817,
+        "rss": 1409318912,
+        "heap": 322882824,
+        "external": 19519261,
+        "maxRSSKiB": 2077096
+      },
+      {
+        "stage": "physical-packets-built",
+        "ms": 107328.4183,
+        "rss": 1409609728,
+        "heap": 325239536,
+        "external": 19689338,
+        "maxRSSKiB": 2077096
+      },
+      {
+        "stage": "receipt-signed",
+        "ms": 111058.347,
+        "rss": 2003628032,
+        "heap": 922592608,
+        "external": 16166480,
+        "maxRSSKiB": 2561588
+      },
+      {
+        "stage": "stored-delivery-sealed",
+        "ms": 114499.4423,
+        "rss": 2416939008,
+        "heap": 886725608,
+        "external": 429410614,
+        "maxRSSKiB": 3005320
+      },
+      {
+        "stage": "stored-persistence-3441ms",
+        "ms": 114499.5522,
+        "rss": 2416939008,
+        "heap": 886728040,
+        "external": 429410614,
+        "maxRSSKiB": 3005320
+      },
+      {
+        "stage": "verification-start",
+        "ms": 118455.8286,
+        "rss": 1956769792,
+        "heap": 872538920,
+        "external": 2810631,
+        "maxRSSKiB": 3005320
+      },
+      {
+        "stage": "period-projection-verified",
+        "ms": 145131.1469,
+        "rss": 1719738368,
+        "heap": 1328481592,
+        "external": 29177923,
+        "maxRSSKiB": 3005320
+      },
+      {
+        "stage": "logical-packets-built",
+        "ms": 159007.7241,
+        "rss": 1392308224,
+        "heap": 265828088,
+        "external": 29092140,
+        "maxRSSKiB": 3005320
+      },
+      {
+        "stage": "physical-packets-built",
+        "ms": 159016.0818,
+        "rss": 1392308224,
+        "heap": 268743416,
+        "external": 29092140,
+        "maxRSSKiB": 3005320
+      },
+      {
+        "stage": "verification-rebuilt",
+        "ms": 159016.1893,
+        "rss": 1392308224,
+        "heap": 268746904,
+        "external": 29092140,
+        "maxRSSKiB": 3005320
+      },
+      {
+        "stage": "verified-reader-open",
+        "ms": 159023.3729,
+        "rss": 1392308224,
+        "heap": 269787512,
+        "external": 29092140,
+        "maxRSSKiB": 3005320
+      },
+      {
+        "stage": "native-graph-start",
+        "ms": 168315.0913,
+        "rss": 1439215616,
+        "heap": 934711032,
+        "external": 38521336,
+        "maxRSSKiB": 3005320
+      },
+      {
+        "stage": "native-graph-built",
+        "ms": 168316.0463,
+        "rss": 1439215616,
+        "heap": 934777248,
+        "external": 38521336,
+        "maxRSSKiB": 3005320
+      },
+      {
+        "stage": "archive-serialized",
+        "ms": 168316.2178,
+        "rss": 1439215616,
+        "heap": 934815552,
+        "external": 38521336,
+        "maxRSSKiB": 3005320
+      },
+      {
+        "stage": "archive-decoded",
+        "ms": 168345.3257,
+        "rss": 1439215616,
+        "heap": 937120616,
+        "external": 38521400,
+        "maxRSSKiB": 3005320
+      },
+      {
+        "stage": "verification-start",
+        "ms": 172150.2304,
+        "rss": 2041257984,
+        "heap": 1570031128,
+        "external": 27716650,
+        "maxRSSKiB": 3005320
+      }
+    ],
+    "generated": {
+      "prepareMs": 34542.723099999996,
+      "interpretMs": 13388.210200000001,
+      "archiveMs": 18819.004600000007,
+      "deliveryMs": 47188.458499999986,
+      "logicalPacketCount": 927,
+      "elapsedMs": 114010.2048,
+      "archiveBytes": 920004639,
+      "packets": 1592,
+      "rssKiB": 3005320
+    },
+    "pass": {
+      "n": 12,
+      "scope": "selected",
+      "pair": false,
+      "known": true,
+      "stored": true,
+      "commit": "ed65cd317a3061b6561915b9751997e6e937ccfb",
+      "chapters": 1,
+      "linkedSections": 7,
+      "approvals": [
+        {
+          "chapterId": "wealth.invest",
+          "approval": "bounded",
+          "limit": "?ъ꽦 ?쒖뼱쨌?먯썝 ?좎?쨌媛뺥솕쨌?뚮났쨌?쒖빟???쒖젙?⑸땲?? ?좏슚 蹂댁셿 ?묒슜怨?洹??먯껜 ?먯긽??誘명솗蹂??묒꽦 踰붿쐞???좊낫?⑸땲?? ?ъ옄 ?깃낵쨌?섏씡瑜졖룸ℓ留?寃곗젙? ?먮떒?섏? ?딆뒿?덈떎."
+        }
+      ],
+      "periods": [
+        {
+          "role": "subject",
+          "scenarios": 1,
+          "frames": 24,
+          "fullCoverage": true,
+          "parents": 53,
+          "first": "1986-01-31T15:00:00.000Z",
+          "last": "1987-01-31T15:00:00.000Z"
+        }
+      ],
+      "prepareMs": 34542.723099999996,
+      "interpretMs": 13388.210200000001,
+      "archiveMs": 18819.004600000007,
+      "deliveryMs": 47188.458499999986,
+      "logicalPacketCount": 927,
+      "verifiedMs": 44317.62300000002,
+      "replayMs": 45.139899999980116,
+      "archiveBytes": 920004639,
+      "compressedBytes": 62218511,
+      "packets": 1592,
+      "totalPacketBytes": 101861311,
+      "maxPacketBytes": 131064,
+      "selectedReads": 37,
+      "fieldStats": {
+        "packets": 5,
+        "maxBytes": 7764,
+        "elapsedMs": 70.65840000001481
+      },
+      "diskReplay": true,
+      "diskReplayMs": 5681.205600000016,
+      "peakRssKiB": 3005320,
+      "officialIssueAuthorized": false,
+      "maySell": false
+    }
+  },
+  "initial36": {
+    "profiles": [
+      {
+        "stage": "subject-prepared",
+        "ms": 87221.0925,
+        "rss": 1183764480,
+        "heap": 739355248,
+        "external": 2784065,
+        "maxRSSKiB": 1472820
+      },
+      {
+        "stage": "target-prepared",
+        "ms": 87222.1644,
+        "rss": 1183772672,
+        "heap": 739395072,
+        "external": 2784105,
+        "maxRSSKiB": 1472820
+      },
+      {
+        "stage": "interpreted",
+        "ms": 121658.8468,
+        "rss": 1354231808,
+        "heap": 1170090952,
+        "external": 2815580,
+        "maxRSSKiB": 2160132
+      },
+      {
+        "stage": "stored-first-part",
+        "ms": 124494.7753,
+        "rss": 1721462784,
+        "heap": 1530203952,
+        "external": 4219706,
+        "maxRSSKiB": 2160132
+      },
+      {
+        "stage": "stored-archive-written",
+        "ms": 149529.1623,
+        "rss": 1561116672,
+        "heap": 706410368,
+        "external": 41038210,
+        "maxRSSKiB": 2160132
+      },
+      {
+        "stage": "archive-encoded",
+        "ms": 149531.9458,
+        "rss": 1561767936,
+        "heap": 707353336,
+        "external": 41038210,
+        "maxRSSKiB": 2160132
+      },
+      {
+        "stage": "evidence-projected",
+        "ms": 151435.7849,
+        "rss": 1558454272,
+        "heap": 702955024,
+        "external": 38602620,
+        "maxRSSKiB": 2160132
+      },
+      {
+        "stage": "period-projection-verified",
+        "ms": 198941.2983,
+        "rss": 1664860160,
+        "heap": 818611696,
+        "external": 26400539,
+        "maxRSSKiB": 2160132
+      },
+      {
+        "stage": "logical-packets-built",
+        "ms": 218052.5246,
+        "rss": 1550426112,
+        "heap": 403408112,
+        "external": 36949516,
+        "maxRSSKiB": 2160132
+      },
+      {
+        "stage": "physical-packets-built",
+        "ms": 218062.1571,
+        "rss": 1550442496,
+        "heap": 408099472,
+        "external": 37224134,
+        "maxRSSKiB": 2160132
+      },
+      {
+        "stage": "receipt-signed",
+        "ms": 224628.1909,
+        "rss": 1546743808,
+        "heap": 414474096,
+        "external": 34006912,
+        "maxRSSKiB": 2160132
+      },
+      {
+        "stage": "source-stored-first-part",
+        "ms": 225808.5568,
+        "rss": 1712893952,
+        "heap": 606650944,
+        "external": 35429900,
+        "maxRSSKiB": 2160132
+      },
+      {
+        "stage": "source-stored-archive-written",
+        "ms": 238601.833,
+        "rss": 1755996160,
+        "heap": 570481456,
+        "external": 83136349,
+        "maxRSSKiB": 2160132
+      },
+      {
+        "stage": "stored-delivery-sealed",
+        "ms": 238603.8556,
+        "rss": 1756065792,
+        "heap": 571023200,
+        "external": 83136349,
+        "maxRSSKiB": 2160132
+      },
+      {
+        "stage": "stored-persistence-13976ms",
+        "ms": 238603.9401,
+        "rss": 1756065792,
+        "heap": 571025656,
+        "external": 83136349,
+        "maxRSSKiB": 2160132
+      }
+    ],
+    "generated": {
+      "prepareMs": 86027.01229999999,
+      "interpretMs": 34436.688500000004,
+      "archiveMs": 29776.939000000013,
+      "deliveryMs": 87168.24970000003,
+      "logicalPacketCount": 1752,
+      "elapsedMs": 237523.14560000002,
+      "archiveBytes": 1438285675,
+      "packets": 3328,
+      "rssKiB": 2160132
+    },
+    "pass": null,
+    "classification": "generation succeeded; later replay assertion failed due to concurrent Git HEAD change; not a passed final test"
+  },
+  "sourceStorage12": {
+    "raw": 521603224,
+    "compressed": 36469321,
+    "parts": 498
+  },
+  "periods": [
+    {
+      "months": 1,
+      "pair": false,
+      "known": true,
+      "passed": true,
+      "measurements": {
+        "profiles": [
+          {
+            "stage": "subject-prepared",
+            "ms": 3983.5313,
+            "rss": 284221440,
+            "heap": 81352440,
+            "external": 2916287,
+            "maxRSSKiB": 302000
+          },
+          {
+            "stage": "target-prepared",
+            "ms": 3988.3771,
+            "rss": 284229632,
+            "heap": 81391824,
+            "external": 2916327,
+            "maxRSSKiB": 302000
+          },
+          {
+            "stage": "interpreted",
+            "ms": 5121.3334,
+            "rss": 288743424,
+            "heap": 75191080,
+            "external": 2947802,
+            "maxRSSKiB": 349860
+          },
+          {
+            "stage": "stored-first-part",
+            "ms": 5314.8227,
+            "rss": 307605504,
+            "heap": 113350128,
+            "external": 4105009,
+            "maxRSSKiB": 349860
+          },
+          {
+            "stage": "stored-archive-written",
+            "ms": 7046.7213,
+            "rss": 319369216,
+            "heap": 115781328,
+            "external": 11626223,
+            "maxRSSKiB": 349860
+          },
+          {
+            "stage": "archive-encoded",
+            "ms": 7048.1735,
+            "rss": 319406080,
+            "heap": 115856200,
+            "external": 11626223,
+            "maxRSSKiB": 349860
+          },
+          {
+            "stage": "evidence-projected",
+            "ms": 7182.6533,
+            "rss": 311721984,
+            "heap": 97303344,
+            "external": 11626223,
+            "maxRSSKiB": 349860
+          },
+          {
+            "stage": "period-projection-verified",
+            "ms": 10439.0871,
+            "rss": 558903296,
+            "heap": 357889688,
+            "external": 23244984,
+            "maxRSSKiB": 551492
+          },
+          {
+            "stage": "logical-packets-built",
+            "ms": 11893.546,
+            "rss": 633581568,
+            "heap": 435490392,
+            "external": 28529479,
+            "maxRSSKiB": 650260
+          },
+          {
+            "stage": "physical-packets-built",
+            "ms": 11898.3783,
+            "rss": 633712640,
+            "heap": 435975872,
+            "external": 28529479,
+            "maxRSSKiB": 650260
+          },
+          {
+            "stage": "receipt-signed",
+            "ms": 12367.0634,
+            "rss": 604164096,
+            "heap": 407846680,
+            "external": 22830717,
+            "maxRSSKiB": 650260
+          },
+          {
+            "stage": "source-stored-first-part",
+            "ms": 12439.4155,
+            "rss": 621309952,
+            "heap": 433831520,
+            "external": 24105906,
+            "maxRSSKiB": 650260
+          },
+          {
+            "stage": "source-stored-archive-written",
+            "ms": 13258.8101,
+            "rss": 616050688,
+            "heap": 418363752,
+            "external": 36419999,
+            "maxRSSKiB": 650260
+          },
+          {
+            "stage": "stored-delivery-sealed",
+            "ms": 13263.1104,
+            "rss": 616050688,
+            "heap": 418405376,
+            "external": 36419999,
+            "maxRSSKiB": 650260
+          },
+          {
+            "stage": "stored-persistence-894ms",
+            "ms": 13263.4712,
+            "rss": 616050688,
+            "heap": 418408216,
+            "external": 36419999,
+            "maxRSSKiB": 650260
+          },
+          {
+            "stage": "verification-start",
+            "ms": 13935.8946,
+            "rss": 617840640,
+            "heap": 424970648,
+            "external": 25911213,
+            "maxRSSKiB": 650260
+          },
+          {
+            "stage": "period-projection-verified",
+            "ms": 16808.7527,
+            "rss": 621076480,
+            "heap": 417148456,
+            "external": 34309373,
+            "maxRSSKiB": 650920
+          },
+          {
+            "stage": "logical-packets-built",
+            "ms": 18349.6789,
+            "rss": 655187968,
+            "heap": 472066832,
+            "external": 23482675,
+            "maxRSSKiB": 676528
+          },
+          {
+            "stage": "physical-packets-built",
+            "ms": 18356.2191,
+            "rss": 655192064,
+            "heap": 472664008,
+            "external": 23482675,
+            "maxRSSKiB": 676528
+          },
+          {
+            "stage": "verification-rebuilt",
+            "ms": 18356.513,
+            "rss": 655196160,
+            "heap": 472668896,
+            "external": 23482675,
+            "maxRSSKiB": 676528
+          },
+          {
+            "stage": "verified-reader-open",
+            "ms": 18359.5511,
+            "rss": 655220736,
+            "heap": 473008448,
+            "external": 23482675,
+            "maxRSSKiB": 676528
+          },
+          {
+            "stage": "verification-start",
+            "ms": 21050.5455,
+            "rss": 593977344,
+            "heap": 335019568,
+            "external": 32521034,
+            "maxRSSKiB": 722388
+          },
+          {
+            "stage": "period-projection-verified",
+            "ms": 23997.3228,
+            "rss": 679534592,
+            "heap": 433093728,
+            "external": 29382020,
+            "maxRSSKiB": 722388
+          },
+          {
+            "stage": "verification-start",
+            "ms": 24490.8479,
+            "rss": 679862272,
+            "heap": 465482384,
+            "external": 23391731,
+            "maxRSSKiB": 722388
+          }
+        ],
+        "generated": {
+          "prepareMs": 3259.984,
+          "interpretMs": 1133.2019999999998,
+          "archiveMs": 2060.9429,
+          "deliveryMs": 6080.837100000001,
+          "logicalPacketCount": 208,
+          "elapsedMs": 12617.084599999998,
+          "archiveBytes": 88888023,
+          "packets": 283,
+          "rssKiB": 650260
+        },
+        "pass": {
+          "n": 1,
+          "scope": "selected",
+          "pair": false,
+          "known": true,
+          "stored": true,
+          "commit": "8325bc1be0d8e5a867b118d24aaa84bef7a8710e",
+          "chapters": 1,
+          "linkedSections": 7,
+          "approvals": [
+            {
+              "chapterId": "wealth.invest",
+              "approval": "bounded",
+              "limit": "재성 제어·자원 유지·강화·회복·제약에 한정합니다. 유효 보완 작용과 근 자체 손상의 미확보 양성 범위는 유보합니다. 투자 성과·수익률·매매 결정은 판단하지 않습니다."
+            }
+          ],
+          "periods": [
+            {
+              "role": "subject",
+              "scenarios": 1,
+              "frames": 2,
+              "fullCoverage": true,
+              "parents": 9,
+              "first": "1986-01-31T15:00:00.000Z",
+              "last": "1986-02-28T15:00:00.000Z"
+            }
+          ],
+          "prepareMs": 3259.984,
+          "interpretMs": 1133.2019999999998,
+          "archiveMs": 2060.9429,
+          "deliveryMs": 6080.837100000001,
+          "logicalPacketCount": 208,
+          "verifiedMs": 4910.3904999999995,
+          "replayMs": 49.34820000000036,
+          "archiveBytes": 88888023,
+          "compressedBytes": 6551570,
+          "packets": 283,
+          "totalPacketBytes": 11796836,
+          "maxPacketBytes": 131070,
+          "selectedReads": 33,
+          "fieldStats": {
+            "packets": 99,
+            "maxBytes": 122908,
+            "elapsedMs": 1070.022399999998,
+            "kind": "claim-field",
+            "path": [
+              "value",
+              "temporal"
+            ]
+          },
+          "diskReplay": true,
+          "diskReplayMs": 668.6267999999982,
+          "peakRssKiB": 722388,
+          "officialIssueAuthorized": false,
+          "maySell": false
+        }
+      },
+      "guard": {
+        "months": 1,
+        "scope": "selected",
+        "pair": "single",
+        "birth": "known",
+        "pid": 24296,
+        "exitCode": null,
+        "guard": null,
+        "sampledPeakRssMiB": 681,
+        "elapsedSeconds": 27.3849442,
+        "log": "C:\\Users\\M\\Documents\\Saju-Expert-V11-Delivery-Technical-20261203\\.cache\\service-v3\\efficiency-1-selected-single-known.log",
+        "stderr": "C:\\Users\\M\\Documents\\Saju-Expert-V11-Delivery-Technical-20261203\\.cache\\service-v3\\efficiency-1-selected-single-known.stderr.log"
+      },
+      "error": "",
+      "classification": "known single selected"
+    },
+    {
+      "months": 3,
+      "pair": false,
+      "known": true,
+      "passed": true,
+      "measurements": {
+        "profiles": [
+          {
+            "stage": "subject-prepared",
+            "ms": 9531.421,
+            "rss": 351473664,
+            "heap": 170929120,
+            "external": 2785215,
+            "maxRSSKiB": 388696
+          },
+          {
+            "stage": "target-prepared",
+            "ms": 9532.5728,
+            "rss": 351490048,
+            "heap": 170969088,
+            "external": 2785255,
+            "maxRSSKiB": 388696
+          },
+          {
+            "stage": "interpreted",
+            "ms": 12255.5196,
+            "rss": 401965056,
+            "heap": 249995632,
+            "external": 2816730,
+            "maxRSSKiB": 546488
+          },
+          {
+            "stage": "stored-first-part",
+            "ms": 12662.49,
+            "rss": 444452864,
+            "heap": 280657704,
+            "external": 4111739,
+            "maxRSSKiB": 546488
+          },
+          {
+            "stage": "stored-archive-written",
+            "ms": 16057.9386,
+            "rss": 460472320,
+            "heap": 247574432,
+            "external": 16095186,
+            "maxRSSKiB": 546488
+          },
+          {
+            "stage": "archive-encoded",
+            "ms": 16059.9686,
+            "rss": 460480512,
+            "heap": 247709784,
+            "external": 16095186,
+            "maxRSSKiB": 546488
+          },
+          {
+            "stage": "evidence-projected",
+            "ms": 16319.3309,
+            "rss": 459730944,
+            "heap": 277770800,
+            "external": 16095186,
+            "maxRSSKiB": 546488
+          },
+          {
+            "stage": "period-projection-verified",
+            "ms": 22652.0745,
+            "rss": 672661504,
+            "heap": 251558872,
+            "external": 8849892,
+            "maxRSSKiB": 798952
+          },
+          {
+            "stage": "logical-packets-built",
+            "ms": 26059.4773,
+            "rss": 723279872,
+            "heap": 325164360,
+            "external": 20782756,
+            "maxRSSKiB": 798952
+          },
+          {
+            "stage": "physical-packets-built",
+            "ms": 26064.0099,
+            "rss": 723279872,
+            "heap": 325875056,
+            "external": 20883139,
+            "maxRSSKiB": 798952
+          },
+          {
+            "stage": "receipt-signed",
+            "ms": 27142.596,
+            "rss": 715526144,
+            "heap": 342475792,
+            "external": 15487862,
+            "maxRSSKiB": 798952
+          },
+          {
+            "stage": "source-stored-first-part",
+            "ms": 27278.8849,
+            "rss": 706392064,
+            "heap": 281441280,
+            "external": 16764068,
+            "maxRSSKiB": 798952
+          },
+          {
+            "stage": "source-stored-archive-written",
+            "ms": 29216.8382,
+            "rss": 707870720,
+            "heap": 266416224,
+            "external": 23348080,
+            "maxRSSKiB": 798952
+          },
+          {
+            "stage": "stored-delivery-sealed",
+            "ms": 29219.7589,
+            "rss": 707878912,
+            "heap": 266492240,
+            "external": 23413616,
+            "maxRSSKiB": 798952
+          },
+          {
+            "stage": "stored-persistence-2076ms",
+            "ms": 29220.0584,
+            "rss": 707878912,
+            "heap": 266494840,
+            "external": 23413616,
+            "maxRSSKiB": 798952
+          },
+          {
+            "stage": "verification-start",
+            "ms": 30360.2355,
+            "rss": 715120640,
+            "heap": 294229448,
+            "external": 22107742,
+            "maxRSSKiB": 798952
+          },
+          {
+            "stage": "period-projection-verified",
+            "ms": 36298.3497,
+            "rss": 813486080,
+            "heap": 613359504,
+            "external": 25878534,
+            "maxRSSKiB": 798952
+          },
+          {
+            "stage": "logical-packets-built",
+            "ms": 39604.3312,
+            "rss": 662347776,
+            "heap": 149799576,
+            "external": 18447120,
+            "maxRSSKiB": 802784
+          },
+          {
+            "stage": "physical-packets-built",
+            "ms": 39611.1581,
+            "rss": 662355968,
+            "heap": 150716416,
+            "external": 18447120,
+            "maxRSSKiB": 802784
+          },
+          {
+            "stage": "verification-rebuilt",
+            "ms": 39611.4364,
+            "rss": 662355968,
+            "heap": 150720776,
+            "external": 18447120,
+            "maxRSSKiB": 802784
+          },
+          {
+            "stage": "verified-reader-open",
+            "ms": 39616.4028,
+            "rss": 662364160,
+            "heap": 151193944,
+            "external": 18447120,
+            "maxRSSKiB": 802784
+          },
+          {
+            "stage": "verification-start",
+            "ms": 42814.0719,
+            "rss": 680955904,
+            "heap": 334670856,
+            "external": 23498656,
+            "maxRSSKiB": 802784
+          }
+        ],
+        "generated": {
+          "prepareMs": 8879.217,
+          "interpretMs": 2727.637700000001,
+          "archiveMs": 4058.8882999999987,
+          "deliveryMs": 12900.7471,
+          "logicalPacketCount": 299,
+          "elapsedMs": 28648.326599999997,
+          "archiveBytes": 189031655,
+          "packets": 468,
+          "rssKiB": 798952
+        },
+        "pass": {
+          "n": 3,
+          "scope": "selected",
+          "pair": false,
+          "known": true,
+          "stored": true,
+          "commit": "8325bc1be0d8e5a867b118d24aaa84bef7a8710e",
+          "chapters": 1,
+          "linkedSections": 7,
+          "approvals": [
+            {
+              "chapterId": "wealth.invest",
+              "approval": "bounded",
+              "limit": "재성 제어·자원 유지·강화·회복·제약에 한정합니다. 유효 보완 작용과 근 자체 손상의 미확보 양성 범위는 유보합니다. 투자 성과·수익률·매매 결정은 판단하지 않습니다."
+            }
+          ],
+          "periods": [
+            {
+              "role": "subject",
+              "scenarios": 1,
+              "frames": 6,
+              "fullCoverage": true,
+              "parents": 17,
+              "first": "1986-01-31T15:00:00.000Z",
+              "last": "1986-04-30T15:00:00.000Z"
+            }
+          ],
+          "prepareMs": 8879.217,
+          "interpretMs": 2727.637700000001,
+          "archiveMs": 4058.8882999999987,
+          "deliveryMs": 12900.7471,
+          "logicalPacketCount": 299,
+          "verifiedMs": 10238.6731,
+          "replayMs": 49.54739999999583,
+          "archiveBytes": 189031655,
+          "compressedBytes": 13370504,
+          "packets": 468,
+          "totalPacketBytes": 21528255,
+          "maxPacketBytes": 131063,
+          "selectedReads": 35,
+          "fieldStats": {
+            "packets": 5,
+            "maxBytes": 7472,
+            "elapsedMs": 121.76030000000173,
+            "kind": "claim-field",
+            "path": []
+          },
+          "diskReplay": true,
+          "diskReplayMs": 738.466800000002,
+          "peakRssKiB": 802784,
+          "officialIssueAuthorized": false,
+          "maySell": false
+        }
+      },
+      "guard": {
+        "months": 3,
+        "scope": "selected",
+        "pair": "single",
+        "birth": "known",
+        "pid": 25064,
+        "exitCode": null,
+        "guard": null,
+        "sampledPeakRssMiB": 749,
+        "elapsedSeconds": 44.4822674,
+        "log": "C:\\Users\\M\\Documents\\Saju-Expert-V11-Delivery-Technical-20261203\\.cache\\service-v3\\efficiency-3-selected-single-known.log",
+        "stderr": "C:\\Users\\M\\Documents\\Saju-Expert-V11-Delivery-Technical-20261203\\.cache\\service-v3\\efficiency-3-selected-single-known.stderr.log"
+      },
+      "error": "",
+      "classification": "known single selected"
+    },
+    {
+      "months": 6,
+      "pair": false,
+      "known": true,
+      "passed": true,
+      "measurements": {
+        "profiles": [
+          {
+            "stage": "subject-prepared",
+            "ms": 19899.4401,
+            "rss": 635039744,
+            "heap": 316193464,
+            "external": 2785215,
+            "maxRSSKiB": 725920
+          },
+          {
+            "stage": "target-prepared",
+            "ms": 19904.2507,
+            "rss": 635043840,
+            "heap": 316233432,
+            "external": 2785255,
+            "maxRSSKiB": 725920
+          },
+          {
+            "stage": "interpreted",
+            "ms": 26399.7183,
+            "rss": 633143296,
+            "heap": 445758840,
+            "external": 2816730,
+            "maxRSSKiB": 1000064
+          },
+          {
+            "stage": "stored-first-part",
+            "ms": 27322.1356,
+            "rss": 722444288,
+            "heap": 552400088,
+            "external": 4111890,
+            "maxRSSKiB": 1000064
+          },
+          {
+            "stage": "stored-archive-written",
+            "ms": 35390.4459,
+            "rss": 771940352,
+            "heap": 579883288,
+            "external": 37255432,
+            "maxRSSKiB": 1000064
+          },
+          {
+            "stage": "archive-encoded",
+            "ms": 35392.915,
+            "rss": 771960832,
+            "heap": 580165472,
+            "external": 37255432,
+            "maxRSSKiB": 1000064
+          },
+          {
+            "stage": "evidence-projected",
+            "ms": 35826.2104,
+            "rss": 750825472,
+            "heap": 534867472,
+            "external": 29296586,
+            "maxRSSKiB": 1000064
+          },
+          {
+            "stage": "period-projection-verified",
+            "ms": 48918.492,
+            "rss": 926224384,
+            "heap": 512340776,
+            "external": 14953926,
+            "maxRSSKiB": 1043436
+          },
+          {
+            "stage": "logical-packets-built",
+            "ms": 56638.2935,
+            "rss": 865583104,
+            "heap": 229705888,
+            "external": 23900058,
+            "maxRSSKiB": 1107868
+          },
+          {
+            "stage": "physical-packets-built",
+            "ms": 56642.8918,
+            "rss": 865804288,
+            "heap": 230981336,
+            "external": 23969752,
+            "maxRSSKiB": 1107868
+          },
+          {
+            "stage": "receipt-signed",
+            "ms": 59142.3186,
+            "rss": 869761024,
+            "heap": 264852200,
+            "external": 20525084,
+            "maxRSSKiB": 1107868
+          },
+          {
+            "stage": "source-stored-first-part",
+            "ms": 59504.4948,
+            "rss": 866131968,
+            "heap": 217650520,
+            "external": 21736202,
+            "maxRSSKiB": 1107868
+          },
+          {
+            "stage": "source-stored-archive-written",
+            "ms": 64208.7164,
+            "rss": 896282624,
+            "heap": 249174592,
+            "external": 42512216,
+            "maxRSSKiB": 1107868
+          },
+          {
+            "stage": "stored-delivery-sealed",
+            "ms": 64215.5545,
+            "rss": 896286720,
+            "heap": 249332944,
+            "external": 42512216,
+            "maxRSSKiB": 1107868
+          },
+          {
+            "stage": "stored-persistence-5052ms",
+            "ms": 64215.8385,
+            "rss": 896286720,
+            "heap": 249335544,
+            "external": 42512216,
+            "maxRSSKiB": 1107868
+          },
+          {
+            "stage": "verification-start",
+            "ms": 66924.7274,
+            "rss": 915652608,
+            "heap": 299126112,
+            "external": 35731228,
+            "maxRSSKiB": 1107868
+          },
+          {
+            "stage": "period-projection-verified",
+            "ms": 80582.3481,
+            "rss": 963887104,
+            "heap": 608729168,
+            "external": 16054851,
+            "maxRSSKiB": 1107868
+          },
+          {
+            "stage": "logical-packets-built",
+            "ms": 88425.3814,
+            "rss": 1006067712,
+            "heap": 693954552,
+            "external": 30456968,
+            "maxRSSKiB": 1175036
+          },
+          {
+            "stage": "physical-packets-built",
+            "ms": 88431.0856,
+            "rss": 1006067712,
+            "heap": 695467408,
+            "external": 30456968,
+            "maxRSSKiB": 1175036
+          },
+          {
+            "stage": "verification-rebuilt",
+            "ms": 88431.3712,
+            "rss": 1006067712,
+            "heap": 695471336,
+            "external": 30456968,
+            "maxRSSKiB": 1175036
+          },
+          {
+            "stage": "verified-reader-open",
+            "ms": 88437.599,
+            "rss": 1006084096,
+            "heap": 696159768,
+            "external": 30456968,
+            "maxRSSKiB": 1175036
+          },
+          {
+            "stage": "verification-start",
+            "ms": 95689.9543,
+            "rss": 868724736,
+            "heap": 466218976,
+            "external": 49606216,
+            "maxRSSKiB": 1175036
+          }
+        ],
+        "generated": {
+          "prepareMs": 19119.6041,
+          "interpretMs": 6497.6299,
+          "archiveMs": 9428.319200000002,
+          "deliveryMs": 28385.454999999998,
+          "logicalPacketCount": 512,
+          "elapsedMs": 63509.5337,
+          "archiveBytes": 433411631,
+          "packets": 850,
+          "rssKiB": 1107868
+        },
+        "pass": {
+          "n": 6,
+          "scope": "selected",
+          "pair": false,
+          "known": true,
+          "stored": true,
+          "commit": "8325bc1be0d8e5a867b118d24aaa84bef7a8710e",
+          "chapters": 1,
+          "linkedSections": 7,
+          "approvals": [
+            {
+              "chapterId": "wealth.invest",
+              "approval": "bounded",
+              "limit": "재성 제어·자원 유지·강화·회복·제약에 한정합니다. 유효 보완 작용과 근 자체 손상의 미확보 양성 범위는 유보합니다. 투자 성과·수익률·매매 결정은 판단하지 않습니다."
+            }
+          ],
+          "periods": [
+            {
+              "role": "subject",
+              "scenarios": 1,
+              "frames": 12,
+              "fullCoverage": true,
+              "parents": 29,
+              "first": "1986-01-31T15:00:00.000Z",
+              "last": "1986-07-31T15:00:00.000Z"
+            }
+          ],
+          "prepareMs": 19119.6041,
+          "interpretMs": 6497.6299,
+          "archiveMs": 9428.319200000002,
+          "deliveryMs": 28385.454999999998,
+          "logicalPacketCount": 512,
+          "verifiedMs": 24067.407499999994,
+          "replayMs": 51.640400000003865,
+          "archiveBytes": 433411631,
+          "compressedBytes": 29664983,
+          "packets": 850,
+          "totalPacketBytes": 48793481,
+          "maxPacketBytes": 131063,
+          "selectedReads": 35,
+          "fieldStats": {
+            "packets": 5,
+            "maxBytes": 7632,
+            "elapsedMs": 94.46820000000298,
+            "kind": "claim-field",
+            "path": []
+          },
+          "diskReplay": true,
+          "diskReplayMs": 610.4963999999891,
+          "peakRssKiB": 1175036,
+          "officialIssueAuthorized": false,
+          "maySell": false
+        }
+      },
+      "guard": {
+        "months": 6,
+        "scope": "selected",
+        "pair": "single",
+        "birth": "known",
+        "pid": 14272,
+        "exitCode": null,
+        "guard": null,
+        "sampledPeakRssMiB": 1094,
+        "elapsedSeconds": 99.6123326,
+        "log": "C:\\Users\\M\\Documents\\Saju-Expert-V11-Delivery-Technical-20261203\\.cache\\service-v3\\efficiency-6-selected-single-known.log",
+        "stderr": "C:\\Users\\M\\Documents\\Saju-Expert-V11-Delivery-Technical-20261203\\.cache\\service-v3\\efficiency-6-selected-single-known.stderr.log"
+      },
+      "error": "",
+      "classification": "known single selected"
+    },
+    {
+      "months": 12,
+      "pair": false,
+      "known": true,
+      "passed": true,
+      "measurements": {
+        "profiles": [
+          {
+            "stage": "subject-prepared",
+            "ms": 36632.2448,
+            "rss": 1044631552,
+            "heap": 869292584,
+            "external": 2785215,
+            "maxRSSKiB": 1145972
+          },
+          {
+            "stage": "target-prepared",
+            "ms": 36637.2335,
+            "rss": 1044635648,
+            "heap": 869332552,
+            "external": 2785255,
+            "maxRSSKiB": 1145972
+          },
+          {
+            "stage": "interpreted",
+            "ms": 49993.0512,
+            "rss": 1356132352,
+            "heap": 1131254632,
+            "external": 2816730,
+            "maxRSSKiB": 2090640
+          },
+          {
+            "stage": "stored-first-part",
+            "ms": 51671.2009,
+            "rss": 1549922304,
+            "heap": 1318890288,
+            "external": 4205945,
+            "maxRSSKiB": 2090640
+          },
+          {
+            "stage": "stored-archive-written",
+            "ms": 67638.2229,
+            "rss": 1613533184,
+            "heap": 1322295760,
+            "external": 60215237,
+            "maxRSSKiB": 2090640
+          },
+          {
+            "stage": "archive-encoded",
+            "ms": 67643.657,
+            "rss": 1613672448,
+            "heap": 1322871840,
+            "external": 60280773,
+            "maxRSSKiB": 2090640
+          },
+          {
+            "stage": "evidence-projected",
+            "ms": 68364.941,
+            "rss": 1609801728,
+            "heap": 1362042296,
+            "external": 59184722,
+            "maxRSSKiB": 2090640
+          },
+          {
+            "stage": "period-projection-verified",
+            "ms": 95720.5748,
+            "rss": 1739010048,
+            "heap": 1318075136,
+            "external": 31480738,
+            "maxRSSKiB": 2090640
+          },
+          {
+            "stage": "logical-packets-built",
+            "ms": 109473.9895,
+            "rss": 1498607616,
+            "heap": 519152912,
+            "external": 31267882,
+            "maxRSSKiB": 2090640
+          },
+          {
+            "stage": "physical-packets-built",
+            "ms": 109489.1661,
+            "rss": 1498738688,
+            "heap": 521511112,
+            "external": 31437959,
+            "maxRSSKiB": 2090640
+          },
+          {
+            "stage": "receipt-signed",
+            "ms": 114232.2798,
+            "rss": 1493913600,
+            "heap": 538884872,
+            "external": 25677093,
+            "maxRSSKiB": 2090640
+          },
+          {
+            "stage": "source-stored-first-part",
+            "ms": 115073.4158,
+            "rss": 1620815872,
+            "heap": 639359208,
+            "external": 26888901,
+            "maxRSSKiB": 2090640
+          },
+          {
+            "stage": "source-stored-archive-written",
+            "ms": 124066.2276,
+            "rss": 1652232192,
+            "heap": 664939656,
+            "external": 70862427,
+            "maxRSSKiB": 2090640
+          },
+          {
+            "stage": "stored-delivery-sealed",
+            "ms": 124070.3366,
+            "rss": 1652318208,
+            "heap": 665265840,
+            "external": 70927963,
+            "maxRSSKiB": 2090640
+          },
+          {
+            "stage": "stored-persistence-9834ms",
+            "ms": 124070.654,
+            "rss": 1652318208,
+            "heap": 665268440,
+            "external": 70927963,
+            "maxRSSKiB": 2090640
+          },
+          {
+            "stage": "verification-start",
+            "ms": 129208.5368,
+            "rss": 1636352000,
+            "heap": 628712856,
+            "external": 58317941,
+            "maxRSSKiB": 2090640
+          },
+          {
+            "stage": "period-projection-verified",
+            "ms": 156195.8822,
+            "rss": 1740054528,
+            "heap": 1319730664,
+            "external": 31480738,
+            "maxRSSKiB": 2090640
+          },
+          {
+            "stage": "logical-packets-built",
+            "ms": 170890.8046,
+            "rss": 1442447360,
+            "heap": 541364456,
+            "external": 25474810,
+            "maxRSSKiB": 2090640
+          },
+          {
+            "stage": "physical-packets-built",
+            "ms": 170899.3769,
+            "rss": 1442455552,
+            "heap": 544210760,
+            "external": 25474810,
+            "maxRSSKiB": 2090640
+          },
+          {
+            "stage": "verification-rebuilt",
+            "ms": 170899.6811,
+            "rss": 1442455552,
+            "heap": 544215120,
+            "external": 25474810,
+            "maxRSSKiB": 2090640
+          },
+          {
+            "stage": "verified-reader-open",
+            "ms": 170907.0232,
+            "rss": 1442455552,
+            "heap": 545274992,
+            "external": 25474810,
+            "maxRSSKiB": 2090640
+          },
+          {
+            "stage": "verification-start",
+            "ms": 184984.5507,
+            "rss": 1464266752,
+            "heap": 989049264,
+            "external": 39993030,
+            "maxRSSKiB": 2090640
+          }
+        ],
+        "generated": {
+          "prepareMs": 35934.1187,
+          "interpretMs": 13360.6077,
+          "archiveMs": 18370.960600000006,
+          "deliveryMs": 55701.65579999999,
+          "logicalPacketCount": 927,
+          "elapsedMs": 123444.8377,
+          "archiveBytes": 920004639,
+          "packets": 1592,
+          "rssKiB": 2090640
+        },
+        "pass": {
+          "n": 12,
+          "scope": "selected",
+          "pair": false,
+          "known": true,
+          "stored": true,
+          "commit": "8325bc1be0d8e5a867b118d24aaa84bef7a8710e",
+          "chapters": 1,
+          "linkedSections": 7,
+          "approvals": [
+            {
+              "chapterId": "wealth.invest",
+              "approval": "bounded",
+              "limit": "재성 제어·자원 유지·강화·회복·제약에 한정합니다. 유효 보완 작용과 근 자체 손상의 미확보 양성 범위는 유보합니다. 투자 성과·수익률·매매 결정은 판단하지 않습니다."
+            }
+          ],
+          "periods": [
+            {
+              "role": "subject",
+              "scenarios": 1,
+              "frames": 24,
+              "fullCoverage": true,
+              "parents": 53,
+              "first": "1986-01-31T15:00:00.000Z",
+              "last": "1987-01-31T15:00:00.000Z"
+            }
+          ],
+          "prepareMs": 35934.1187,
+          "interpretMs": 13360.6077,
+          "archiveMs": 18370.960600000006,
+          "deliveryMs": 55701.65579999999,
+          "logicalPacketCount": 927,
+          "verifiedMs": 46679.3857,
+          "replayMs": 45.04820000001928,
+          "archiveBytes": 920004639,
+          "compressedBytes": 62218511,
+          "packets": 1592,
+          "totalPacketBytes": 101861311,
+          "maxPacketBytes": 131064,
+          "selectedReads": 37,
+          "fieldStats": {
+            "packets": 5,
+            "maxBytes": 7764,
+            "elapsedMs": 91.68460000000778,
+            "kind": "claim-field",
+            "path": []
+          },
+          "diskReplay": true,
+          "diskReplayMs": 626.2523999999976,
+          "peakRssKiB": 2090640,
+          "officialIssueAuthorized": false,
+          "maySell": false
+        }
+      },
+      "guard": {
+        "months": 12,
+        "scope": "selected",
+        "pair": "single",
+        "birth": "known",
+        "pid": 24172,
+        "exitCode": 0,
+        "passMarker": true,
+        "guard": null,
+        "sampledPeakRssMiB": 1807,
+        "elapsedSeconds": 189.7240774,
+        "log": "C:\\Users\\M\\Documents\\Saju-Expert-V11-Delivery-Technical-20261203\\.cache\\service-v3\\efficiency-12-selected-single-known.log",
+        "stderr": "C:\\Users\\M\\Documents\\Saju-Expert-V11-Delivery-Technical-20261203\\.cache\\service-v3\\efficiency-12-selected-single-known.stderr.log"
+      },
+      "error": "",
+      "classification": "known single selected"
+    },
+    {
+      "months": 36,
+      "pair": false,
+      "known": true,
+      "passed": true,
+      "measurements": {
+        "profiles": [
+          {
+            "stage": "subject-prepared",
+            "ms": 63081.7768,
+            "rss": 1588711424,
+            "heap": 1363713480,
+            "external": 2785215,
+            "maxRSSKiB": 1795404
+          },
+          {
+            "stage": "target-prepared",
+            "ms": 63084.8136,
+            "rss": 1588715520,
+            "heap": 1363753448,
+            "external": 2785255,
+            "maxRSSKiB": 1795404
+          },
+          {
+            "stage": "interpreted",
+            "ms": 97623.316,
+            "rss": 1611423744,
+            "heap": 973873680,
+            "external": 2816730,
+            "maxRSSKiB": 2581448
+          },
+          {
+            "stage": "stored-first-part",
+            "ms": 101327.5767,
+            "rss": 1974468608,
+            "heap": 1334472408,
+            "external": 4220856,
+            "maxRSSKiB": 2581448
+          },
+          {
+            "stage": "stored-archive-written",
+            "ms": 129560.2869,
+            "rss": 1841532928,
+            "heap": 782654152,
+            "external": 51865561,
+            "maxRSSKiB": 2581448
+          },
+          {
+            "stage": "archive-encoded",
+            "ms": 129568.6822,
+            "rss": 1842257920,
+            "heap": 783598144,
+            "external": 51865561,
+            "maxRSSKiB": 2581448
+          },
+          {
+            "stage": "evidence-projected",
+            "ms": 131752.6314,
+            "rss": 1822187520,
+            "heap": 768893728,
+            "external": 43648516,
+            "maxRSSKiB": 2581448
+          },
+          {
+            "stage": "period-projection-verified",
+            "ms": 186132.8093,
+            "rss": 1782538240,
+            "heap": 810899664,
+            "external": 26401689,
+            "maxRSSKiB": 2581448
+          },
+          {
+            "stage": "logical-packets-built",
+            "ms": 206507.0724,
+            "rss": 1689927680,
+            "heap": 418098944,
+            "external": 36752188,
+            "maxRSSKiB": 2581448
+          },
+          {
+            "stage": "physical-packets-built",
+            "ms": 206530.6443,
+            "rss": 1690038272,
+            "heap": 422763744,
+            "external": 37026806,
+            "maxRSSKiB": 2581448
+          },
+          {
+            "stage": "receipt-signed",
+            "ms": 213337.1851,
+            "rss": 1681039360,
+            "heap": 415748120,
+            "external": 32959358,
+            "maxRSSKiB": 2581448
+          },
+          {
+            "stage": "source-stored-first-part",
+            "ms": 214474.348,
+            "rss": 1762148352,
+            "heap": 485461192,
+            "external": 34172325,
+            "maxRSSKiB": 2581448
+          },
+          {
+            "stage": "source-stored-archive-written",
+            "ms": 227793.3472,
+            "rss": 1831088128,
+            "heap": 555565632,
+            "external": 93095123,
+            "maxRSSKiB": 2581448
+          },
+          {
+            "stage": "stored-delivery-sealed",
+            "ms": 227797.2435,
+            "rss": 1831321600,
+            "heap": 556087200,
+            "external": 93160659,
+            "maxRSSKiB": 2581448
+          },
+          {
+            "stage": "stored-persistence-14458ms",
+            "ms": 227797.5617,
+            "rss": 1831321600,
+            "heap": 556089800,
+            "external": 93160659,
+            "maxRSSKiB": 2581448
+          },
+          {
+            "stage": "verification-start",
+            "ms": 235242.605,
+            "rss": 1833684992,
+            "heap": 573913704,
+            "external": 80150974,
+            "maxRSSKiB": 2581448
+          },
+          {
+            "stage": "period-projection-verified",
+            "ms": 290005.3379,
+            "rss": 1793449984,
+            "heap": 842113664,
+            "external": 28630673,
+            "maxRSSKiB": 2581448
+          },
+          {
+            "stage": "logical-packets-built",
+            "ms": 313455.9818,
+            "rss": 1759731712,
+            "heap": 414077624,
+            "external": 112771611,
+            "maxRSSKiB": 2581448
+          },
+          {
+            "stage": "physical-packets-built",
+            "ms": 313471.4729,
+            "rss": 1759731712,
+            "heap": 419192352,
+            "external": 112771611,
+            "maxRSSKiB": 2581448
+          },
+          {
+            "stage": "verification-rebuilt",
+            "ms": 313471.7669,
+            "rss": 1759731712,
+            "heap": 419196648,
+            "external": 112771611,
+            "maxRSSKiB": 2581448
+          },
+          {
+            "stage": "verified-reader-open",
+            "ms": 313486.4719,
+            "rss": 1759731712,
+            "heap": 421120928,
+            "external": 112771611,
+            "maxRSSKiB": 2581448
+          },
+          {
+            "stage": "verification-start",
+            "ms": 360039.7366,
+            "rss": 1714769920,
+            "heap": 546462856,
+            "external": 11681549,
+            "maxRSSKiB": 2581448
+          }
+        ],
+        "generated": {
+          "prepareMs": 62415.4769,
+          "interpretMs": 34540.66069999999,
+          "archiveMs": 34137.1042,
+          "deliveryMs": 96034.8024,
+          "logicalPacketCount": 1752,
+          "elapsedMs": 227204.6391,
+          "archiveBytes": 1438285675,
+          "packets": 3328,
+          "rssKiB": 2581448
+        },
+        "pass": {
+          "n": 36,
+          "scope": "selected",
+          "pair": false,
+          "known": true,
+          "stored": true,
+          "commit": "8325bc1be0d8e5a867b118d24aaa84bef7a8710e",
+          "chapters": 1,
+          "linkedSections": 7,
+          "approvals": [
+            {
+              "chapterId": "wealth.invest",
+              "approval": "bounded",
+              "limit": "재성 제어·자원 유지·강화·회복·제약에 한정합니다. 유효 보완 작용과 근 자체 손상의 미확보 양성 범위는 유보합니다. 투자 성과·수익률·매매 결정은 판단하지 않습니다."
+            }
+          ],
+          "periods": [
+            {
+              "role": "subject",
+              "scenarios": 1,
+              "frames": 72,
+              "fullCoverage": true,
+              "parents": 153,
+              "first": "1986-01-31T15:00:00.000Z",
+              "last": "1989-01-31T15:00:00.000Z"
+            }
+          ],
+          "prepareMs": 62415.4769,
+          "interpretMs": 34540.66069999999,
+          "archiveMs": 34137.1042,
+          "deliveryMs": 96034.8024,
+          "logicalPacketCount": 1752,
+          "verifiedMs": 85542.94999999998,
+          "replayMs": 51.81380000000354,
+          "archiveBytes": 1438285675,
+          "compressedBytes": 101172901,
+          "packets": 3328,
+          "totalPacketBytes": 156156719,
+          "maxPacketBytes": 131064,
+          "selectedReads": 40,
+          "fieldStats": {
+            "packets": 267,
+            "maxBytes": 122908,
+            "elapsedMs": 22940.18710000004,
+            "kind": "review-field",
+            "path": [
+              "time"
+            ]
+          },
+          "diskReplay": true,
+          "diskReplayMs": 697.4564999999711,
+          "peakRssKiB": 2581448,
+          "officialIssueAuthorized": false,
+          "maySell": false
+        }
+      },
+      "guard": {
+        "months": 36,
+        "scope": "selected",
+        "pair": "single",
+        "birth": "known",
+        "pid": 23888,
+        "exitCode": 0,
+        "passMarker": true,
+        "guard": null,
+        "sampledPeakRssMiB": 2356,
+        "elapsedSeconds": 365.61496589999996,
+        "log": "C:\\Users\\M\\Documents\\Saju-Expert-V11-Delivery-Technical-20261203\\.cache\\service-v3\\efficiency-36-selected-single-known.log",
+        "stderr": "C:\\Users\\M\\Documents\\Saju-Expert-V11-Delivery-Technical-20261203\\.cache\\service-v3\\efficiency-36-selected-single-known.stderr.log"
+      },
+      "error": "",
+      "classification": "known single selected"
+    },
+    {
+      "months": 60,
+      "pair": false,
+      "known": true,
+      "passed": true,
+      "measurements": {
+        "profiles": [
+          {
+            "stage": "subject-prepared",
+            "ms": 95282.2279,
+            "rss": 1698508800,
+            "heap": 999395888,
+            "external": 2785215,
+            "maxRSSKiB": 2105620
+          },
+          {
+            "stage": "target-prepared",
+            "ms": 95286.5215,
+            "rss": 1698512896,
+            "heap": 999435856,
+            "external": 2785255,
+            "maxRSSKiB": 2105620
+          },
+          {
+            "stage": "interpreted",
+            "ms": 162965.0121,
+            "rss": 1694633984,
+            "heap": 1154178760,
+            "external": 2816730,
+            "maxRSSKiB": 2725836
+          },
+          {
+            "stage": "stored-first-part",
+            "ms": 168397.5245,
+            "rss": 2368466944,
+            "heap": 1802447440,
+            "external": 4228804,
+            "maxRSSKiB": 2725836
+          },
+          {
+            "stage": "stored-archive-written",
+            "ms": 206015.6748,
+            "rss": 1997045760,
+            "heap": 1053734928,
+            "external": 12380462,
+            "maxRSSKiB": 2725836
+          },
+          {
+            "stage": "archive-encoded",
+            "ms": 206021.6794,
+            "rss": 1998286848,
+            "heap": 1054973344,
+            "external": 12380462,
+            "maxRSSKiB": 2725836
+          },
+          {
+            "stage": "evidence-projected",
+            "ms": 209524.4041,
+            "rss": 1983250432,
+            "heap": 993389448,
+            "external": 5236733,
+            "maxRSSKiB": 2725836
+          },
+          {
+            "stage": "period-projection-verified",
+            "ms": 274272.6507,
+            "rss": 1852141568,
+            "heap": 617224592,
+            "external": 20865144,
+            "maxRSSKiB": 2725836
+          },
+          {
+            "stage": "logical-packets-built",
+            "ms": 300827.0727,
+            "rss": 1873276928,
+            "heap": 529477440,
+            "external": 44854772,
+            "maxRSSKiB": 2725836
+          },
+          {
+            "stage": "physical-packets-built",
+            "ms": 300848.7658,
+            "rss": 1873285120,
+            "heap": 535079744,
+            "external": 45168395,
+            "maxRSSKiB": 2725836
+          },
+          {
+            "stage": "receipt-signed",
+            "ms": 309811.3633,
+            "rss": 1856208896,
+            "heap": 510862592,
+            "external": 39831384,
+            "maxRSSKiB": 2725836
+          },
+          {
+            "stage": "source-stored-first-part",
+            "ms": 311761.1864,
+            "rss": 2072608768,
+            "heap": 729265608,
+            "external": 41110553,
+            "maxRSSKiB": 2725836
+          },
+          {
+            "stage": "source-stored-archive-written",
+            "ms": 334322.3052,
+            "rss": 2081443840,
+            "heap": 764851992,
+            "external": 45833803,
+            "maxRSSKiB": 2725836
+          },
+          {
+            "stage": "stored-delivery-sealed",
+            "ms": 334328.2442,
+            "rss": 2081820672,
+            "heap": 765463896,
+            "external": 45833803,
+            "maxRSSKiB": 2725836
+          },
+          {
+            "stage": "stored-persistence-24515ms",
+            "ms": 334328.6825,
+            "rss": 2081820672,
+            "heap": 765466432,
+            "external": 45833803,
+            "maxRSSKiB": 2725836
+          },
+          {
+            "stage": "verification-start",
+            "ms": 345466.3625,
+            "rss": 2074423296,
+            "heap": 761502632,
+            "external": 37481585,
+            "maxRSSKiB": 2725836
+          },
+          {
+            "stage": "period-projection-verified",
+            "ms": 414940.2715,
+            "rss": 1941745664,
+            "heap": 557187696,
+            "external": 18046097,
+            "maxRSSKiB": 2725836
+          },
+          {
+            "stage": "logical-packets-built",
+            "ms": 445287.0453,
+            "rss": 1924718592,
+            "heap": 491306056,
+            "external": 32861077,
+            "maxRSSKiB": 2725836
+          },
+          {
+            "stage": "physical-packets-built",
+            "ms": 445308.8088,
+            "rss": 1924718592,
+            "heap": 497578760,
+            "external": 32861077,
+            "maxRSSKiB": 2725836
+          },
+          {
+            "stage": "verification-rebuilt",
+            "ms": 445309.4191,
+            "rss": 1924718592,
+            "heap": 497583056,
+            "external": 32861077,
+            "maxRSSKiB": 2725836
+          },
+          {
+            "stage": "verified-reader-open",
+            "ms": 445331.7565,
+            "rss": 1924743168,
+            "heap": 500424616,
+            "external": 32861077,
+            "maxRSSKiB": 2725836
+          },
+          {
+            "stage": "verification-start",
+            "ms": 515353.2889,
+            "rss": 2014924800,
+            "heap": 723439072,
+            "external": 9209043,
+            "maxRSSKiB": 2725836
+          }
+        ],
+        "generated": {
+          "prepareMs": 94454.7987,
+          "interpretMs": 67682.7377,
+          "archiveMs": 46557.38089999999,
+          "deliveryMs": 124801.81090000004,
+          "logicalPacketCount": 2529,
+          "elapsedMs": 333595.64530000003,
+          "archiveBytes": 1883762590,
+          "packets": 5000,
+          "rssKiB": 2725836
+        },
+        "pass": {
+          "n": 60,
+          "scope": "selected",
+          "pair": false,
+          "known": true,
+          "stored": true,
+          "commit": "8325bc1be0d8e5a867b118d24aaa84bef7a8710e",
+          "chapters": 1,
+          "linkedSections": 7,
+          "approvals": [
+            {
+              "chapterId": "wealth.invest",
+              "approval": "bounded",
+              "limit": "재성 제어·자원 유지·강화·회복·제약에 한정합니다. 유효 보완 작용과 근 자체 손상의 미확보 양성 범위는 유보합니다. 투자 성과·수익률·매매 결정은 판단하지 않습니다."
+            }
+          ],
+          "periods": [
+            {
+              "role": "subject",
+              "scenarios": 1,
+              "frames": 120,
+              "fullCoverage": true,
+              "parents": 253,
+              "first": "1986-01-31T15:00:00.000Z",
+              "last": "1991-01-31T15:00:00.000Z"
+            }
+          ],
+          "prepareMs": 94454.7987,
+          "interpretMs": 67682.7377,
+          "archiveMs": 46557.38089999999,
+          "deliveryMs": 124801.81090000004,
+          "logicalPacketCount": 2529,
+          "verifiedMs": 110740.82670000003,
+          "replayMs": 54.271100000012666,
+          "archiveBytes": 1883762590,
+          "compressedBytes": 134842280,
+          "packets": 5000,
+          "totalPacketBytes": 203165645,
+          "maxPacketBytes": 131064,
+          "selectedReads": 43,
+          "fieldStats": {
+            "packets": 377,
+            "maxBytes": 122908,
+            "elapsedMs": 34780.14420000004,
+            "kind": "review-field",
+            "path": [
+              "time"
+            ]
+          },
+          "diskReplay": true,
+          "diskReplayMs": 703.5662000000011,
+          "peakRssKiB": 2725836,
+          "officialIssueAuthorized": false,
+          "maySell": false
+        }
+      },
+      "guard": {
+        "months": 60,
+        "scope": "selected",
+        "pair": "single",
+        "birth": "known",
+        "pid": 4476,
+        "exitCode": 0,
+        "passMarker": true,
+        "guard": null,
+        "sampledPeakRssMiB": 2474,
+        "elapsedSeconds": 522.7398708,
+        "log": "C:\\Users\\M\\Documents\\Saju-Expert-V11-Delivery-Technical-20261203\\.cache\\service-v3\\efficiency-60-selected-single-known.log",
+        "stderr": "C:\\Users\\M\\Documents\\Saju-Expert-V11-Delivery-Technical-20261203\\.cache\\service-v3\\efficiency-60-selected-single-known.stderr.log"
+      },
+      "error": "",
+      "classification": "known single selected"
+    },
+    {
+      "months": 120,
+      "pair": false,
+      "known": true,
+      "passed": true,
+      "measurements": {
+        "profiles": [
+          {
+            "stage": "subject-prepared",
+            "ms": 163707.3268,
+            "rss": 2979586048,
+            "heap": 2737345912,
+            "external": 2785215,
+            "maxRSSKiB": 3531628
+          },
+          {
+            "stage": "target-prepared",
+            "ms": 163712.2428,
+            "rss": 2979590144,
+            "heap": 2737387688,
+            "external": 2785255,
+            "maxRSSKiB": 3531628
+          },
+          {
+            "stage": "interpreted",
+            "ms": 422527.2221,
+            "rss": 3927601152,
+            "heap": 3656962584,
+            "external": 2816730,
+            "maxRSSKiB": 4759648
+          },
+          {
+            "stage": "stored-first-part",
+            "ms": 432329.9508,
+            "rss": 4169641984,
+            "heap": 1552517952,
+            "external": 4204097,
+            "maxRSSKiB": 4759648
+          },
+          {
+            "stage": "stored-archive-written",
+            "ms": 511250.6542,
+            "rss": 4165373952,
+            "heap": 1544364016,
+            "external": 38978449,
+            "maxRSSKiB": 4759648
+          },
+          {
+            "stage": "archive-encoded",
+            "ms": 511262.1021,
+            "rss": 4166422528,
+            "heap": 1546438728,
+            "external": 38978449,
+            "maxRSSKiB": 4759648
+          },
+          {
+            "stage": "evidence-projected",
+            "ms": 520971.1065,
+            "rss": 4151164928,
+            "heap": 1498203936,
+            "external": 30239901,
+            "maxRSSKiB": 4759648
+          },
+          {
+            "stage": "period-projection-verified",
+            "ms": 747954.6738,
+            "rss": 4008927232,
+            "heap": 1290933368,
+            "external": 29171314,
+            "maxRSSKiB": 4759648
+          },
+          {
+            "stage": "logical-packets-built",
+            "ms": 798308.391,
+            "rss": 3917615104,
+            "heap": 792347312,
+            "external": 58100889,
+            "maxRSSKiB": 4759648
+          },
+          {
+            "stage": "physical-packets-built",
+            "ms": 798355.8958,
+            "rss": 3917615104,
+            "heap": 800015712,
+            "external": 58779650,
+            "maxRSSKiB": 4759648
+          },
+          {
+            "stage": "receipt-signed",
+            "ms": 817033.3837,
+            "rss": 3812376576,
+            "heap": 803436384,
+            "external": 23556666,
+            "maxRSSKiB": 4759648
+          },
+          {
+            "stage": "source-stored-first-part",
+            "ms": 821128.0578,
+            "rss": 4031492096,
+            "heap": 937542056,
+            "external": 24834679,
+            "maxRSSKiB": 4759648
+          },
+          {
+            "stage": "source-stored-archive-written",
+            "ms": 853926.0625,
+            "rss": 4050329600,
+            "heap": 939599640,
+            "external": 63788023,
+            "maxRSSKiB": 4759648
+          },
+          {
+            "stage": "stored-delivery-sealed",
+            "ms": 854055.9331,
+            "rss": 4050558976,
+            "heap": 940559320,
+            "external": 63788023,
+            "maxRSSKiB": 4759648
+          },
+          {
+            "stage": "stored-persistence-37077ms",
+            "ms": 854111.4113,
+            "rss": 4050558976,
+            "heap": 940572968,
+            "external": 63788023,
+            "maxRSSKiB": 4759648
+          },
+          {
+            "stage": "verification-start",
+            "ms": 869539.3378,
+            "rss": 4072312832,
+            "heap": 1016382184,
+            "external": 51084443,
+            "maxRSSKiB": 4759648
+          },
+          {
+            "stage": "period-projection-verified",
+            "ms": 1017041.5029,
+            "rss": 4017582080,
+            "heap": 1244905880,
+            "external": 25944551,
+            "maxRSSKiB": 4759648
+          },
+          {
+            "stage": "logical-packets-built",
+            "ms": 1067274.1947,
+            "rss": 3842662400,
+            "heap": 726623936,
+            "external": 23949818,
+            "maxRSSKiB": 4759648
+          },
+          {
+            "stage": "physical-packets-built",
+            "ms": 1067315.3478,
+            "rss": 3842662400,
+            "heap": 736287192,
+            "external": 23949818,
+            "maxRSSKiB": 4759648
+          },
+          {
+            "stage": "verification-rebuilt",
+            "ms": 1067315.6527,
+            "rss": 3842662400,
+            "heap": 736291032,
+            "external": 23949818,
+            "maxRSSKiB": 4759648
+          },
+          {
+            "stage": "verified-reader-open",
+            "ms": 1067343.8323,
+            "rss": 3842977792,
+            "heap": 741463144,
+            "external": 23949818,
+            "maxRSSKiB": 4759648
+          },
+          {
+            "stage": "verification-start",
+            "ms": 1216088.1848,
+            "rss": 3898441728,
+            "heap": 1058668288,
+            "external": 9271395,
+            "maxRSSKiB": 4759648
+          }
+        ],
+        "generated": {
+          "prepareMs": 163019.5048,
+          "interpretMs": 258817.98960000003,
+          "archiveMs": 98440.71279999998,
+          "deliveryMs": 333189.9409,
+          "logicalPacketCount": 4609,
+          "elapsedMs": 853545.5954,
+          "archiveBytes": 3172964953,
+          "packets": 9386,
+          "rssKiB": 4759648
+        },
+        "pass": {
+          "n": 120,
+          "scope": "selected",
+          "pair": false,
+          "known": true,
+          "stored": true,
+          "commit": "8325bc1be0d8e5a867b118d24aaa84bef7a8710e",
+          "chapters": 1,
+          "linkedSections": 7,
+          "approvals": [
+            {
+              "chapterId": "wealth.invest",
+              "approval": "bounded",
+              "limit": "재성 제어·자원 유지·강화·회복·제약에 한정합니다. 유효 보완 작용과 근 자체 손상의 미확보 양성 범위는 유보합니다. 투자 성과·수익률·매매 결정은 판단하지 않습니다."
+            }
+          ],
+          "periods": [
+            {
+              "role": "subject",
+              "scenarios": 1,
+              "frames": 241,
+              "fullCoverage": true,
+              "parents": 505,
+              "first": "1986-01-31T15:00:00.000Z",
+              "last": "1996-01-31T15:00:00.000Z"
+            }
+          ],
+          "prepareMs": 163019.5048,
+          "interpretMs": 258817.98960000003,
+          "archiveMs": 98440.71279999998,
+          "deliveryMs": 333189.9409,
+          "logicalPacketCount": 4609,
+          "verifiedMs": 212642.17850000015,
+          "replayMs": 71.95989999989979,
+          "archiveBytes": 3172964953,
+          "compressedBytes": 230583904,
+          "packets": 9386,
+          "totalPacketBytes": 341904930,
+          "maxPacketBytes": 131064,
+          "selectedReads": 52,
+          "fieldStats": {
+            "packets": 663,
+            "maxBytes": 122908,
+            "elapsedMs": 94610.98930000002,
+            "kind": "review-field",
+            "path": [
+              "time"
+            ]
+          },
+          "diskReplay": true,
+          "diskReplayMs": 878.9235000000335,
+          "peakRssKiB": 4759648,
+          "officialIssueAuthorized": false,
+          "maySell": false
+        }
+      },
+      "guard": {
+        "months": 120,
+        "scope": "selected",
+        "pair": "single",
+        "birth": "known",
+        "pid": 2260,
+        "exitCode": 0,
+        "passMarker": true,
+        "guard": null,
+        "sampledPeakRssMiB": 4409,
+        "elapsedSeconds": 1231.9357765,
+        "log": "C:\\Users\\M\\Documents\\Saju-Expert-V11-Delivery-Technical-20261203\\.cache\\service-v3\\efficiency-120-selected-single-known.log",
+        "stderr": "C:\\Users\\M\\Documents\\Saju-Expert-V11-Delivery-Technical-20261203\\.cache\\service-v3\\efficiency-120-selected-single-known.stderr.log"
+      },
+      "error": "",
+      "classification": "known single selected"
+    },
+    {
+      "months": 12,
+      "pair": true,
+      "known": true,
+      "passed": true,
+      "measurements": {
+        "profiles": [
+          {
+            "stage": "subject-prepared",
+            "ms": 17168.1261,
+            "rss": 459067392,
+            "heap": 266157976,
+            "external": 2785215,
+            "maxRSSKiB": 512500
+          },
+          {
+            "stage": "target-prepared",
+            "ms": 19699.2546,
+            "rss": 503930880,
+            "heap": 299012848,
+            "external": 2785255,
+            "maxRSSKiB": 512500
+          },
+          {
+            "stage": "interpreted",
+            "ms": 29079.9621,
+            "rss": 606822400,
+            "heap": 283378240,
+            "external": 2816730,
+            "maxRSSKiB": 863572
+          },
+          {
+            "stage": "stored-first-part",
+            "ms": 30147.1874,
+            "rss": 776597504,
+            "heap": 475774704,
+            "external": 4117213,
+            "maxRSSKiB": 863572
+          },
+          {
+            "stage": "stored-archive-written",
+            "ms": 38803.1101,
+            "rss": 805666816,
+            "heap": 440024672,
+            "external": 33618652,
+            "maxRSSKiB": 863572
+          },
+          {
+            "stage": "archive-encoded",
+            "ms": 38805.1533,
+            "rss": 805801984,
+            "heap": 440386856,
+            "external": 33618652,
+            "maxRSSKiB": 863572
+          },
+          {
+            "stage": "evidence-projected",
+            "ms": 40322.0742,
+            "rss": 804233216,
+            "heap": 441031840,
+            "external": 32049370,
+            "maxRSSKiB": 863572
+          },
+          {
+            "stage": "period-projection-verified",
+            "ms": 56028.7295,
+            "rss": 907042816,
+            "heap": 303303152,
+            "external": 16118228,
+            "maxRSSKiB": 1121264
+          },
+          {
+            "stage": "logical-packets-built",
+            "ms": 64078.563,
+            "rss": 965001216,
+            "heap": 272693368,
+            "external": 16364251,
+            "maxRSSKiB": 1121264
+          },
+          {
+            "stage": "physical-packets-built",
+            "ms": 64091.9535,
+            "rss": 965492736,
+            "heap": 277872168,
+            "external": 16641395,
+            "maxRSSKiB": 1121264
+          },
+          {
+            "stage": "receipt-signed",
+            "ms": 66300.7896,
+            "rss": 979558400,
+            "heap": 292541304,
+            "external": 14740876,
+            "maxRSSKiB": 1121264
+          },
+          {
+            "stage": "source-stored-first-part",
+            "ms": 66690.9014,
+            "rss": 1071034368,
+            "heap": 408588872,
+            "external": 16197714,
+            "maxRSSKiB": 1121264
+          },
+          {
+            "stage": "source-stored-archive-written",
+            "ms": 70891.7275,
+            "rss": 1026371584,
+            "heap": 315525904,
+            "external": 33601390,
+            "maxRSSKiB": 1121264
+          },
+          {
+            "stage": "stored-delivery-sealed",
+            "ms": 70898.0714,
+            "rss": 1026371584,
+            "heap": 315684088,
+            "external": 33666926,
+            "maxRSSKiB": 1121264
+          },
+          {
+            "stage": "stored-persistence-4597ms",
+            "ms": 70898.4255,
+            "rss": 1026371584,
+            "heap": 315686688,
+            "external": 33666926,
+            "maxRSSKiB": 1121264
+          },
+          {
+            "stage": "verification-start",
+            "ms": 73271.9788,
+            "rss": 1027330048,
+            "heap": 318893120,
+            "external": 29488212,
+            "maxRSSKiB": 1121264
+          },
+          {
+            "stage": "period-projection-verified",
+            "ms": 88705.4168,
+            "rss": 911187968,
+            "heap": 311952112,
+            "external": 14300309,
+            "maxRSSKiB": 1152592
+          },
+          {
+            "stage": "logical-packets-built",
+            "ms": 97662.2856,
+            "rss": 982953984,
+            "heap": 311604064,
+            "external": 15658205,
+            "maxRSSKiB": 1152592
+          },
+          {
+            "stage": "physical-packets-built",
+            "ms": 97685.135,
+            "rss": 961757184,
+            "heap": 228695384,
+            "external": 15658205,
+            "maxRSSKiB": 1152592
+          },
+          {
+            "stage": "verification-rebuilt",
+            "ms": 97685.4532,
+            "rss": 961757184,
+            "heap": 228699744,
+            "external": 15658205,
+            "maxRSSKiB": 1152592
+          },
+          {
+            "stage": "verified-reader-open",
+            "ms": 97697.9469,
+            "rss": 961757184,
+            "heap": 230894888,
+            "external": 15658205,
+            "maxRSSKiB": 1152592
+          },
+          {
+            "stage": "verification-start",
+            "ms": 105368.5588,
+            "rss": 984702976,
+            "heap": 550614640,
+            "external": 57243865,
+            "maxRSSKiB": 1152592
+          }
+        ],
+        "generated": {
+          "prepareMs": 19078.4726,
+          "interpretMs": 9378.7761,
+          "archiveMs": 11246.199900000003,
+          "deliveryMs": 30572.1819,
+          "logicalPacketCount": 2036,
+          "elapsedMs": 70346.5174,
+          "archiveBytes": 468366989,
+          "packets": 2609,
+          "rssKiB": 1121264
+        },
+        "pass": {
+          "n": 12,
+          "scope": "selected",
+          "pair": true,
+          "known": true,
+          "stored": true,
+          "commit": "8325bc1be0d8e5a867b118d24aaa84bef7a8710e",
+          "relationshipContext": "married_couple",
+          "pairEvidenceStats": {
+            "context": "married_couple",
+            "refsByRole": {
+              "subject": 32,
+              "target": 32
+            },
+            "coexistence": 16,
+            "pairedFindings": 16,
+            "selectedTemporalProof": true
+          },
+          "chapters": 1,
+          "linkedSections": 7,
+          "approvals": [
+            {
+              "chapterId": "marriage.conjugal",
+              "approval": "bounded",
+              "limit": "혼인 특화 성궁 구조 및 검증된 방향별 제약에 한정합니다. 두 명식 간 방향별 확정 보완 양성 미확인 범위는 유보합니다."
+            }
+          ],
+          "periods": [
+            {
+              "role": "subject",
+              "scenarios": 1,
+              "frames": 24,
+              "fullCoverage": true,
+              "parents": 53,
+              "first": "2026-11-30T15:00:00.000Z",
+              "last": "2027-11-30T15:00:00.000Z"
+            },
+            {
+              "role": "target",
+              "scenarios": 1,
+              "frames": 24,
+              "fullCoverage": true,
+              "parents": 53,
+              "first": "2026-11-30T15:00:00.000Z",
+              "last": "2027-11-30T15:00:00.000Z"
+            }
+          ],
+          "prepareMs": 19078.4726,
+          "interpretMs": 9378.7761,
+          "archiveMs": 11246.199900000003,
+          "deliveryMs": 30572.1819,
+          "logicalPacketCount": 2036,
+          "verifiedMs": 26662.3808,
+          "replayMs": 180.09990000000107,
+          "archiveBytes": 468366989,
+          "compressedBytes": 39583544,
+          "packets": 2609,
+          "totalPacketBytes": 66257304,
+          "maxPacketBytes": 131057,
+          "selectedReads": 118,
+          "fieldStats": {
+            "packets": 5,
+            "maxBytes": 22240,
+            "elapsedMs": 246.8706999999995,
+            "kind": "review-field",
+            "path": [
+              "findings",
+              12
+            ]
+          },
+          "diskReplay": true,
+          "diskReplayMs": 899.4952000000048,
+          "peakRssKiB": 1152592,
+          "officialIssueAuthorized": false,
+          "maySell": false
+        }
+      },
+      "guard": {
+        "months": 12,
+        "scope": "selected",
+        "pair": "pair",
+        "birth": "known",
+        "pid": 18660,
+        "exitCode": 0,
+        "passMarker": true,
+        "guard": null,
+        "sampledPeakRssMiB": 1074,
+        "sampledPeakTempBytes": 125402648,
+        "minFreeMiB": 12682,
+        "minDiskMiB": 45330,
+        "sampleIntervalSeconds": 3,
+        "runnerCleanup": true,
+        "wrapperCleanup": true,
+        "cleanupError": null,
+        "elapsedSeconds": 110.4799089,
+        "log": "C:\\Users\\M\\Documents\\Saju-Expert-V11-Delivery-Technical-20261203\\.cache\\service-v3\\efficiency-12-selected-pair-known.log",
+        "stderr": "C:\\Users\\M\\Documents\\Saju-Expert-V11-Delivery-Technical-20261203\\.cache\\service-v3\\efficiency-12-selected-pair-known.stderr.log"
+      },
+      "error": "",
+      "relationshipContext": "married_couple",
+      "classification": "matched relationship product"
+    },
+    {
+      "months": 36,
+      "pair": true,
+      "known": true,
+      "passed": true,
+      "measurements": {
+        "profiles": [
+          {
+            "stage": "subject-prepared",
+            "ms": 42487.3641,
+            "rss": 997654528,
+            "heap": 823964176,
+            "external": 2785215,
+            "maxRSSKiB": 1104628
+          },
+          {
+            "stage": "target-prepared",
+            "ms": 49987.884,
+            "rss": 1114083328,
+            "heap": 920725224,
+            "external": 2785255,
+            "maxRSSKiB": 1104628
+          },
+          {
+            "stage": "interpreted",
+            "ms": 76032.1053,
+            "rss": 1471422464,
+            "heap": 1272540152,
+            "external": 2816730,
+            "maxRSSKiB": 1841876
+          },
+          {
+            "stage": "stored-first-part",
+            "ms": 78929.7168,
+            "rss": 1788735488,
+            "heap": 813847144,
+            "external": 4092201,
+            "maxRSSKiB": 1841876
+          },
+          {
+            "stage": "stored-archive-written",
+            "ms": 102488.2061,
+            "rss": 1681244160,
+            "heap": 715355400,
+            "external": 39893924,
+            "maxRSSKiB": 1841876
+          },
+          {
+            "stage": "archive-encoded",
+            "ms": 102491.7884,
+            "rss": 1681772544,
+            "heap": 716171936,
+            "external": 39893924,
+            "maxRSSKiB": 1841876
+          },
+          {
+            "stage": "evidence-projected",
+            "ms": 106816.1923,
+            "rss": 1653665792,
+            "heap": 672436256,
+            "external": 26131663,
+            "maxRSSKiB": 1841876
+          },
+          {
+            "stage": "period-projection-verified",
+            "ms": 144013.5827,
+            "rss": 1638780928,
+            "heap": 742392672,
+            "external": 12624364,
+            "maxRSSKiB": 2032064
+          },
+          {
+            "stage": "logical-packets-built",
+            "ms": 163963.8734,
+            "rss": 1720754176,
+            "heap": 539987968,
+            "external": 45247143,
+            "maxRSSKiB": 2032064
+          },
+          {
+            "stage": "physical-packets-built",
+            "ms": 163994.4365,
+            "rss": 1720848384,
+            "heap": 548122496,
+            "external": 45944083,
+            "maxRSSKiB": 2032064
+          },
+          {
+            "stage": "receipt-signed",
+            "ms": 169180.1376,
+            "rss": 1753280512,
+            "heap": 604084472,
+            "external": 42400472,
+            "maxRSSKiB": 2032064
+          },
+          {
+            "stage": "source-stored-first-part",
+            "ms": 170089.9129,
+            "rss": 1883742208,
+            "heap": 716726976,
+            "external": 43682557,
+            "maxRSSKiB": 2032064
+          },
+          {
+            "stage": "source-stored-archive-written",
+            "ms": 180630.049,
+            "rss": 1594859520,
+            "heap": 412842392,
+            "external": 22527937,
+            "maxRSSKiB": 2032064
+          },
+          {
+            "stage": "stored-delivery-sealed",
+            "ms": 180637.0617,
+            "rss": 1594875904,
+            "heap": 413222704,
+            "external": 22527937,
+            "maxRSSKiB": 2032064
+          },
+          {
+            "stage": "stored-persistence-11457ms",
+            "ms": 180637.46,
+            "rss": 1594875904,
+            "heap": 413225304,
+            "external": 22527937,
+            "maxRSSKiB": 2032064
+          },
+          {
+            "stage": "verification-start",
+            "ms": 186018.5834,
+            "rss": 1612021760,
+            "heap": 453579000,
+            "external": 20121202,
+            "maxRSSKiB": 2032064
+          },
+          {
+            "stage": "period-projection-verified",
+            "ms": 222507.4033,
+            "rss": 1679613952,
+            "heap": 744000312,
+            "external": 15999837,
+            "maxRSSKiB": 2068968
+          },
+          {
+            "stage": "logical-packets-built",
+            "ms": 245457.7998,
+            "rss": 1692942336,
+            "heap": 534078560,
+            "external": 35597831,
+            "maxRSSKiB": 2068968
+          },
+          {
+            "stage": "physical-packets-built",
+            "ms": 245496.5415,
+            "rss": 1692942336,
+            "heap": 542878760,
+            "external": 35597831,
+            "maxRSSKiB": 2068968
+          },
+          {
+            "stage": "verification-rebuilt",
+            "ms": 245496.8622,
+            "rss": 1692942336,
+            "heap": 542882744,
+            "external": 35597831,
+            "maxRSSKiB": 2068968
+          },
+          {
+            "stage": "verified-reader-open",
+            "ms": 245528.7288,
+            "rss": 1674973184,
+            "heap": 463237952,
+            "external": 35597831,
+            "maxRSSKiB": 2068968
+          },
+          {
+            "stage": "verification-start",
+            "ms": 263787.3478,
+            "rss": 1634779136,
+            "heap": 1097498128,
+            "external": 97712990,
+            "maxRSSKiB": 2068968
+          }
+        ],
+        "generated": {
+          "prepareMs": 49364.786,
+          "interpretMs": 26043.9868,
+          "archiveMs": 30784.282099999997,
+          "deliveryMs": 73819.11520000003,
+          "logicalPacketCount": 5188,
+          "elapsedMs": 180087.51539999997,
+          "archiveBytes": 1224919694,
+          "packets": 7142,
+          "rssKiB": 2032064
+        },
+        "pass": {
+          "n": 36,
+          "scope": "selected",
+          "pair": true,
+          "known": true,
+          "stored": true,
+          "commit": "8325bc1be0d8e5a867b118d24aaa84bef7a8710e",
+          "relationshipContext": "married_couple",
+          "pairEvidenceStats": {
+            "context": "married_couple",
+            "refsByRole": {
+              "subject": 68,
+              "target": 68
+            },
+            "coexistence": 34,
+            "pairedFindings": 34,
+            "selectedTemporalProof": true
+          },
+          "chapters": 1,
+          "linkedSections": 7,
+          "approvals": [
+            {
+              "chapterId": "marriage.conjugal",
+              "approval": "bounded",
+              "limit": "혼인 특화 성궁 구조 및 검증된 방향별 제약에 한정합니다. 두 명식 간 방향별 확정 보완 양성 미확인 범위는 유보합니다."
+            }
+          ],
+          "periods": [
+            {
+              "role": "subject",
+              "scenarios": 1,
+              "frames": 72,
+              "fullCoverage": true,
+              "parents": 153,
+              "first": "2026-11-30T15:00:00.000Z",
+              "last": "2029-11-30T15:00:00.000Z"
+            },
+            {
+              "role": "target",
+              "scenarios": 1,
+              "frames": 72,
+              "fullCoverage": true,
+              "parents": 153,
+              "first": "2026-11-30T15:00:00.000Z",
+              "last": "2029-11-30T15:00:00.000Z"
+            }
+          ],
+          "prepareMs": 49364.786,
+          "interpretMs": 26043.9868,
+          "archiveMs": 30784.282099999997,
+          "deliveryMs": 73819.11520000003,
+          "logicalPacketCount": 5188,
+          "verifiedMs": 64753.46280000001,
+          "replayMs": 382.08499999999185,
+          "archiveBytes": 1224919694,
+          "compressedBytes": 106455551,
+          "packets": 7142,
+          "totalPacketBytes": 158731526,
+          "maxPacketBytes": 131066,
+          "selectedReads": 221,
+          "fieldStats": {
+            "packets": 5,
+            "maxBytes": 22240,
+            "elapsedMs": 441.49599999998463,
+            "kind": "review-field",
+            "path": [
+              "findings",
+              14
+            ]
+          },
+          "diskReplay": true,
+          "diskReplayMs": 1102.2988999999943,
+          "peakRssKiB": 2068968,
+          "officialIssueAuthorized": false,
+          "maySell": false
+        }
+      },
+      "guard": {
+        "months": 36,
+        "scope": "selected",
+        "pair": "pair",
+        "birth": "known",
+        "pid": 2296,
+        "exitCode": 0,
+        "passMarker": true,
+        "guard": null,
+        "sampledPeakRssMiB": 1820,
+        "sampledPeakTempBytes": 312213953,
+        "minFreeMiB": 11804,
+        "minDiskMiB": 45142,
+        "sampleIntervalSeconds": 3,
+        "runnerCleanup": true,
+        "wrapperCleanup": true,
+        "cleanupError": null,
+        "elapsedSeconds": 271.46645609999996,
+        "log": "C:\\Users\\M\\Documents\\Saju-Expert-V11-Delivery-Technical-20261203\\.cache\\service-v3\\efficiency-36-selected-pair-known.log",
+        "stderr": "C:\\Users\\M\\Documents\\Saju-Expert-V11-Delivery-Technical-20261203\\.cache\\service-v3\\efficiency-36-selected-pair-known.stderr.log"
+      },
+      "error": "",
+      "relationshipContext": "married_couple",
+      "classification": "matched relationship product"
+    },
+    {
+      "months": 60,
+      "pair": true,
+      "known": true,
+      "passed": true,
+      "measurements": {
+        "profiles": [
+          {
+            "stage": "subject-prepared",
+            "ms": 65909.8182,
+            "rss": 1472602112,
+            "heap": 1299225480,
+            "external": 2785215,
+            "maxRSSKiB": 1623728
+          },
+          {
+            "stage": "target-prepared",
+            "ms": 78605.7577,
+            "rss": 1509605376,
+            "heap": 762866424,
+            "external": 2785255,
+            "maxRSSKiB": 1623728
+          },
+          {
+            "stage": "interpreted",
+            "ms": 124068.7916,
+            "rss": 1587732480,
+            "heap": 1352210384,
+            "external": 2816730,
+            "maxRSSKiB": 2120048
+          },
+          {
+            "stage": "stored-first-part",
+            "ms": 129170.2413,
+            "rss": 2275774464,
+            "heap": 2036617256,
+            "external": 4065243,
+            "maxRSSKiB": 2222436
+          },
+          {
+            "stage": "stored-archive-written",
+            "ms": 167360.7536,
+            "rss": 2025930752,
+            "heap": 1191041496,
+            "external": 42819115,
+            "maxRSSKiB": 2309300
+          },
+          {
+            "stage": "archive-encoded",
+            "ms": 167366.3537,
+            "rss": 2026672128,
+            "heap": 1192321976,
+            "external": 42819115,
+            "maxRSSKiB": 2309300
+          },
+          {
+            "stage": "evidence-projected",
+            "ms": 174683.0625,
+            "rss": 1913376768,
+            "heap": 1061016528,
+            "external": 9162540,
+            "maxRSSKiB": 2309300
+          },
+          {
+            "stage": "period-projection-verified",
+            "ms": 238479.6621,
+            "rss": 1992171520,
+            "heap": 1180190384,
+            "external": 21700488,
+            "maxRSSKiB": 2309300
+          },
+          {
+            "stage": "logical-packets-built",
+            "ms": 270289.1165,
+            "rss": 1742565376,
+            "heap": 504572512,
+            "external": 26745381,
+            "maxRSSKiB": 2309300
+          },
+          {
+            "stage": "physical-packets-built",
+            "ms": 270335.2931,
+            "rss": 1743470592,
+            "heap": 515589904,
+            "external": 27978630,
+            "maxRSSKiB": 2309300
+          },
+          {
+            "stage": "receipt-signed",
+            "ms": 278079.6401,
+            "rss": 1746182144,
+            "heap": 494733600,
+            "external": 23440102,
+            "maxRSSKiB": 2309300
+          },
+          {
+            "stage": "source-stored-first-part",
+            "ms": 280020.4213,
+            "rss": 1956433920,
+            "heap": 708815240,
+            "external": 6173877,
+            "maxRSSKiB": 2309300
+          },
+          {
+            "stage": "source-stored-archive-written",
+            "ms": 295178.5263,
+            "rss": 2044743680,
+            "heap": 776880352,
+            "external": 68275179,
+            "maxRSSKiB": 2309300
+          },
+          {
+            "stage": "stored-delivery-sealed",
+            "ms": 295180.8461,
+            "rss": 2044743680,
+            "heap": 777388080,
+            "external": 68275179,
+            "maxRSSKiB": 2309300
+          },
+          {
+            "stage": "stored-persistence-17099ms",
+            "ms": 295181.2619,
+            "rss": 2044743680,
+            "heap": 777390472,
+            "external": 68275179,
+            "maxRSSKiB": 2309300
+          },
+          {
+            "stage": "verification-start",
+            "ms": 303119.1571,
+            "rss": 2035150848,
+            "heap": 762393160,
+            "external": 56080118,
+            "maxRSSKiB": 2309300
+          },
+          {
+            "stage": "period-projection-verified",
+            "ms": 366668.6066,
+            "rss": 2004467712,
+            "heap": 1174825784,
+            "external": 11800267,
+            "maxRSSKiB": 2309300
+          },
+          {
+            "stage": "logical-packets-built",
+            "ms": 402408.3617,
+            "rss": 1965268992,
+            "heap": 720471128,
+            "external": 6668553,
+            "maxRSSKiB": 2309300
+          },
+          {
+            "stage": "physical-packets-built",
+            "ms": 402470.292,
+            "rss": 1965273088,
+            "heap": 735495176,
+            "external": 6668553,
+            "maxRSSKiB": 2309300
+          },
+          {
+            "stage": "verification-rebuilt",
+            "ms": 402470.6112,
+            "rss": 1965273088,
+            "heap": 735499016,
+            "external": 6668553,
+            "maxRSSKiB": 2309300
+          },
+          {
+            "stage": "verified-reader-open",
+            "ms": 402520.3228,
+            "rss": 1949773824,
+            "heap": 660688536,
+            "external": 6668553,
+            "maxRSSKiB": 2309300
+          },
+          {
+            "stage": "verification-start",
+            "ms": 430067.2692,
+            "rss": 1841438720,
+            "heap": 1512739480,
+            "external": 73936018,
+            "maxRSSKiB": 2309300
+          }
+        ],
+        "generated": {
+          "prepareMs": 77942.9358,
+          "interpretMs": 45465.4152,
+          "archiveMs": 50609.74709999999,
+          "deliveryMs": 120498.21790000003,
+          "logicalPacketCount": 8321,
+          "elapsedMs": 294592.2408,
+          "archiveBytes": 1939026157,
+          "packets": 11604,
+          "rssKiB": 2309300
+        },
+        "pass": {
+          "n": 60,
+          "scope": "selected",
+          "pair": true,
+          "known": true,
+          "stored": true,
+          "commit": "8325bc1be0d8e5a867b118d24aaa84bef7a8710e",
+          "relationshipContext": "married_couple",
+          "pairEvidenceStats": {
+            "context": "married_couple",
+            "refsByRole": {
+              "subject": 110,
+              "target": 110
+            },
+            "coexistence": 55,
+            "pairedFindings": 55,
+            "selectedTemporalProof": true
+          },
+          "chapters": 1,
+          "linkedSections": 7,
+          "approvals": [
+            {
+              "chapterId": "marriage.conjugal",
+              "approval": "bounded",
+              "limit": "혼인 특화 성궁 구조 및 검증된 방향별 제약에 한정합니다. 두 명식 간 방향별 확정 보완 양성 미확인 범위는 유보합니다."
+            }
+          ],
+          "periods": [
+            {
+              "role": "subject",
+              "scenarios": 1,
+              "frames": 120,
+              "fullCoverage": true,
+              "parents": 253,
+              "first": "2026-11-30T15:00:00.000Z",
+              "last": "2031-11-30T15:00:00.000Z"
+            },
+            {
+              "role": "target",
+              "scenarios": 1,
+              "frames": 121,
+              "fullCoverage": true,
+              "parents": 255,
+              "first": "2026-11-30T15:00:00.000Z",
+              "last": "2031-11-30T15:00:00.000Z"
+            }
+          ],
+          "prepareMs": 77942.9358,
+          "interpretMs": 45465.4152,
+          "archiveMs": 50609.74709999999,
+          "deliveryMs": 120498.21790000003,
+          "logicalPacketCount": 8321,
+          "verifiedMs": 107191.06,
+          "replayMs": 578.729100000055,
+          "archiveBytes": 1939026157,
+          "compressedBytes": 176002917,
+          "packets": 11604,
+          "totalPacketBytes": 243703411,
+          "maxPacketBytes": 131066,
+          "selectedReads": 336,
+          "fieldStats": {
+            "packets": 5,
+            "maxBytes": 22240,
+            "elapsedMs": 655.7982000000193,
+            "kind": "review-field",
+            "path": [
+              "findings",
+              16
+            ]
+          },
+          "diskReplay": true,
+          "diskReplayMs": 1436.0891999999876,
+          "peakRssKiB": 2309300,
+          "officialIssueAuthorized": false,
+          "maySell": false
+        }
+      },
+      "guard": {
+        "months": 60,
+        "scope": "selected",
+        "pair": "pair",
+        "birth": "known",
+        "pid": 25092,
+        "exitCode": 0,
+        "passMarker": true,
+        "guard": null,
+        "sampledPeakRssMiB": 2255,
+        "sampledPeakTempBytes": 490756920,
+        "minFreeMiB": 11572,
+        "minDiskMiB": 44954,
+        "sampleIntervalSeconds": 3,
+        "runnerCleanup": true,
+        "wrapperCleanup": true,
+        "cleanupError": null,
+        "elapsedSeconds": 442.6573451,
+        "log": "C:\\Users\\M\\Documents\\Saju-Expert-V11-Delivery-Technical-20261203\\.cache\\service-v3\\efficiency-60-selected-pair-known.log",
+        "stderr": "C:\\Users\\M\\Documents\\Saju-Expert-V11-Delivery-Technical-20261203\\.cache\\service-v3\\efficiency-60-selected-pair-known.stderr.log"
+      },
+      "error": "",
+      "relationshipContext": "married_couple",
+      "classification": "matched relationship product"
+    },
+    {
+      "months": 120,
+      "pair": true,
+      "known": true,
+      "passed": true,
+      "measurements": {
+        "profiles": [
+          {
+            "stage": "subject-prepared",
+            "ms": 150148.694,
+            "rss": 2592657408,
+            "heap": 2334108136,
+            "external": 2785215,
+            "maxRSSKiB": 3290556
+          },
+          {
+            "stage": "target-prepared",
+            "ms": 175780.0254,
+            "rss": 3166904320,
+            "heap": 2922197040,
+            "external": 2785255,
+            "maxRSSKiB": 3290556
+          },
+          {
+            "stage": "interpreted",
+            "ms": 291421.4779,
+            "rss": 3596218368,
+            "heap": 2547692096,
+            "external": 2816730,
+            "maxRSSKiB": 4967476
+          },
+          {
+            "stage": "stored-first-part",
+            "ms": 303689.3229,
+            "rss": 5007978496,
+            "heap": 3945438576,
+            "external": 4066900,
+            "maxRSSKiB": 4967476
+          },
+          {
+            "stage": "stored-archive-written",
+            "ms": 396852.3824,
+            "rss": 4228677632,
+            "heap": 2187726880,
+            "external": 19993381,
+            "maxRSSKiB": 4973820
+          },
+          {
+            "stage": "archive-encoded",
+            "ms": 396861.8351,
+            "rss": 4232159232,
+            "heap": 2190602912,
+            "external": 19993381,
+            "maxRSSKiB": 4973820
+          },
+          {
+            "stage": "evidence-projected",
+            "ms": 411203.9907,
+            "rss": 4235141120,
+            "heap": 2211734720,
+            "external": 16541323,
+            "maxRSSKiB": 4973820
+          },
+          {
+            "stage": "period-projection-verified",
+            "ms": 599501.9305,
+            "rss": 4111953920,
+            "heap": 2339307472,
+            "external": 37523082,
+            "maxRSSKiB": 4973820
+          },
+          {
+            "stage": "logical-packets-built",
+            "ms": 670974.2943,
+            "rss": 4041465856,
+            "heap": 1263072464,
+            "external": 96248868,
+            "maxRSSKiB": 4973820
+          },
+          {
+            "stage": "physical-packets-built",
+            "ms": 671071.9537,
+            "rss": 4041777152,
+            "heap": 1281566144,
+            "external": 98546621,
+            "maxRSSKiB": 4973820
+          },
+          {
+            "stage": "receipt-signed",
+            "ms": 688448.0514,
+            "rss": 4072820736,
+            "heap": 1344461336,
+            "external": 95189499,
+            "maxRSSKiB": 4973820
+          },
+          {
+            "stage": "source-stored-first-part",
+            "ms": 693011.5065,
+            "rss": 4121055232,
+            "heap": 1444676032,
+            "external": 4016008,
+            "maxRSSKiB": 4973820
+          },
+          {
+            "stage": "source-stored-archive-written",
+            "ms": 726627.3488,
+            "rss": 4163657728,
+            "heap": 1495070336,
+            "external": 15542355,
+            "maxRSSKiB": 4973820
+          },
+          {
+            "stage": "stored-delivery-sealed",
+            "ms": 726634.1009,
+            "rss": 4163932160,
+            "heap": 1496188000,
+            "external": 15542355,
+            "maxRSSKiB": 4973820
+          },
+          {
+            "stage": "stored-persistence-38182ms",
+            "ms": 726634.414,
+            "rss": 4163932160,
+            "heap": 1496190392,
+            "external": 15542355,
+            "maxRSSKiB": 4973820
+          },
+          {
+            "stage": "verification-start",
+            "ms": 743856.0945,
+            "rss": 4179070976,
+            "heap": 1549148408,
+            "external": 2877276,
+            "maxRSSKiB": 4973820
+          },
+          {
+            "stage": "period-projection-verified",
+            "ms": 933254.5377,
+            "rss": 4113813504,
+            "heap": 2343824616,
+            "external": 19714281,
+            "maxRSSKiB": 4973820
+          },
+          {
+            "stage": "logical-packets-built",
+            "ms": 1012167.6273,
+            "rss": 4076437504,
+            "heap": 1347953720,
+            "external": 95517115,
+            "maxRSSKiB": 4973820
+          },
+          {
+            "stage": "physical-packets-built",
+            "ms": 1012285.6648,
+            "rss": 4056334336,
+            "heap": 1286657896,
+            "external": 95517115,
+            "maxRSSKiB": 4973820
+          },
+          {
+            "stage": "verification-rebuilt",
+            "ms": 1012288.0971,
+            "rss": 4056334336,
+            "heap": 1286661736,
+            "external": 95517115,
+            "maxRSSKiB": 4973820
+          },
+          {
+            "stage": "verified-reader-open",
+            "ms": 1012363.8298,
+            "rss": 4057141248,
+            "heap": 1302993208,
+            "external": 95517115,
+            "maxRSSKiB": 4973820
+          },
+          {
+            "stage": "verification-start",
+            "ms": 1072422.5894,
+            "rss": 3666399232,
+            "heap": 3179963936,
+            "external": 47729755,
+            "maxRSSKiB": 4973820
+          }
+        ],
+        "generated": {
+          "prepareMs": 175101.7267,
+          "interpretMs": 115639.5269,
+          "archiveMs": 119784.50099999999,
+          "deliveryMs": 315426.2848,
+          "logicalPacketCount": 16254,
+          "elapsedMs": 726029.2585,
+          "archiveBytes": 4348627247,
+          "packets": 22750,
+          "rssKiB": 4973820
+        },
+        "pass": {
+          "n": 120,
+          "scope": "selected",
+          "pair": true,
+          "known": true,
+          "stored": true,
+          "commit": "8325bc1be0d8e5a867b118d24aaa84bef7a8710e",
+          "relationshipContext": "married_couple",
+          "pairEvidenceStats": {
+            "context": "married_couple",
+            "refsByRole": {
+              "subject": 160,
+              "target": 160
+            },
+            "coexistence": 80,
+            "pairedFindings": 80,
+            "selectedTemporalProof": true
+          },
+          "chapters": 1,
+          "linkedSections": 7,
+          "approvals": [
+            {
+              "chapterId": "marriage.conjugal",
+              "approval": "bounded",
+              "limit": "혼인 특화 성궁 구조 및 검증된 방향별 제약에 한정합니다. 두 명식 간 방향별 확정 보완 양성 미확인 범위는 유보합니다."
+            }
+          ],
+          "periods": [
+            {
+              "role": "subject",
+              "scenarios": 1,
+              "frames": 241,
+              "fullCoverage": true,
+              "parents": 505,
+              "first": "2026-11-30T15:00:00.000Z",
+              "last": "2036-11-30T15:00:00.000Z"
+            },
+            {
+              "role": "target",
+              "scenarios": 1,
+              "frames": 241,
+              "fullCoverage": true,
+              "parents": 505,
+              "first": "2026-11-30T15:00:00.000Z",
+              "last": "2036-11-30T15:00:00.000Z"
+            }
+          ],
+          "prepareMs": 175101.7267,
+          "interpretMs": 115639.5269,
+          "archiveMs": 119784.50099999999,
+          "deliveryMs": 315426.2848,
+          "logicalPacketCount": 16254,
+          "verifiedMs": 285583.34090000007,
+          "replayMs": 867.2410999999847,
+          "archiveBytes": 4348627247,
+          "compressedBytes": 412031975,
+          "packets": 22750,
+          "totalPacketBytes": 520878502,
+          "maxPacketBytes": 131066,
+          "selectedReads": 492,
+          "fieldStats": {
+            "packets": 5,
+            "maxBytes": 22240,
+            "elapsedMs": 970.0012999998871,
+            "kind": "review-field",
+            "path": [
+              "findings",
+              24
+            ]
+          },
+          "diskReplay": true,
+          "diskReplayMs": 1989.1986000000034,
+          "peakRssKiB": 4973820,
+          "officialIssueAuthorized": false,
+          "maySell": false
+        }
+      },
+      "guard": {
+        "months": 120,
+        "scope": "selected",
+        "pair": "pair",
+        "birth": "known",
+        "pid": 7784,
+        "exitCode": 0,
+        "passMarker": true,
+        "guard": null,
+        "sampledPeakRssMiB": 4858,
+        "sampledPeakTempBytes": 1085370617,
+        "minFreeMiB": 9014,
+        "minDiskMiB": 44364,
+        "sampleIntervalSeconds": 3,
+        "runnerCleanup": true,
+        "wrapperCleanup": true,
+        "cleanupError": null,
+        "elapsedSeconds": 1094.8345568,
+        "log": "C:\\Users\\M\\Documents\\Saju-Expert-V11-Delivery-Technical-20261203\\.cache\\service-v3\\efficiency-120-selected-pair-known.log",
+        "stderr": "C:\\Users\\M\\Documents\\Saju-Expert-V11-Delivery-Technical-20261203\\.cache\\service-v3\\efficiency-120-selected-pair-known.stderr.log"
+      },
+      "error": "",
+      "relationshipContext": "married_couple",
+      "classification": "matched relationship product"
+    }
+  ],
+  "parity": {
+    "v2": {
+      "pass": true,
+      "raw": "0bafa19d1731ef2d1cf6e971e832148bb4777354cd17726e6c11223608381905",
+      "source": "7feb0e03b61cb6a98b5f8407538c09e177f6b892fdbbdf3258dedc5b11f2633f",
+      "directory": "7466532d237e5e443bc0a068430835244d5158fbf65f0a2cdda536196056b0af",
+      "packetKeys": "2e0774b33417106f91227be60fc24b2650ed98c324c4134f2a4fdb5c3bdeaa56",
+      "legacy": [
+        [
+          "wealth.acquire",
+          "e0d325a99461e4ddbe8aa8ed0ba456a3bdfe2e12609337ead220b094bcabf452"
+        ],
+        [
+          "wealth.accumulate",
+          "ea5cfe92bc9d25df1987f7882729b5a0576135ebe9bc381288045a1aab2ca607"
+        ],
+        [
+          "wealth.manage",
+          "2efd4bc8a42d4be380d4567472983a5dcecf5e4d71c5d0095ce3eeed860ed925"
+        ],
+        [
+          "career.employment",
+          "586d4e4754720f63cc6bdb32f05b94210b352bc6e0862ae81d1558c62386d3d7"
+        ],
+        [
+          "career.honor",
+          "641cfb8f0dc39a448d848e8b126efad8b13550e8f043bd4a66c251fd0cdb1775"
+        ],
+        [
+          "business.start",
+          "abf2ff43f92e25ae8d5f006276f84e7d0d39fce615e75726a00e3e5bd1474184"
+        ],
+        [
+          "business.manage",
+          "e1558b5ceff742940ce79909a3a6754c96c6f3b49a54b85eece7824c345c9580"
+        ],
+        [
+          "interpersonal.cooperate",
+          "ce9e917519f238dc82ccdc837bc2e43317bae28648e79fdaf2165fae4dac2350"
+        ],
+        [
+          "interpersonal.compete",
+          "2375453344ab26ff05f5e88bf2bf493ac1683ad4eb08a2d1cec099c4ba9eb222"
+        ],
+        [
+          "marriage.spouse",
+          "21f2c4aeeb265b16f85f446e790e54177ac6a8a45c45ad932dd0074545660255"
+        ],
+        [
+          "family.parents",
+          "d6a2ca3b0992fa87de417990952d6bf80b317dbb7c4704c18e13ad39334328f2"
+        ],
+        [
+          "family.siblings",
+          "911e2aeed6c57b16da48cd86f61d4bedcad0be1f2ba8762103b33c503d8e7c25"
+        ],
+        [
+          "family.children",
+          "f64d9664e0dd0d618faf0c7af3bb8d6b9fe105c1f1bbcc772fda57b2bbd81f0f"
+        ],
+        [
+          "family.relations",
+          "1933110ea2c1705ad0fd7046e7ad9e174de4f8a7e747aa983941df77e0d0cd0d"
+        ],
+        [
+          "health.historical",
+          "f55c4ce8012af3229a8e02fb6118a6744feec5a91aef4ac1d4cf5c3ba4b9b8e3"
+        ],
+        [
+          "health.balance",
+          "cafc924884ca4617d8786ac1adfdda492c30aab963a0d3de1e0040577f2e9915"
+        ],
+        [
+          "health.time",
+          "4054414fadbdd2b95223ad93a458881e484168162ac7fdbe845ccb0cee90c9b3"
+        ],
+        [
+          "academic.learning",
+          "0bc45a01cbbdb78a3fa01422e545c5a1aa434479e5f50bb51ee70d9011719c0e"
+        ],
+        [
+          "academic.exam",
+          "eb44a4f934138538f05963401dd14d083cc051d82504660ac38d2e3236441315"
+        ]
+      ],
+      "chapters": 34,
+      "maxPacketBytes": 130881
+    },
+    "v3Single": {
+      "pair": false,
+      "baseline": "366b72388133925dacb94133e0a333970bd4bf51",
+      "commit": "8325bc1be0d8e5a867b118d24aaa84bef7a8710e",
+      "chapters": 34,
+      "sections": 63,
+      "limits": 8,
+      "archiveHash": "79b20fd00c25ce3194498849922975bd325075ee19eca823fdf839390e66e96c",
+      "readerSourceHash": "7451837d9b7a8f7e2d52b0a517c4d5360c19e6e55209e5c849589fca1cf775e4",
+      "directoryRoot": "7dc668c559a3f5cfacfcafb86d855fe49f6dbb00c6d840fbf75b66b3a220d999",
+      "indexRoot": "aa5acbde8a0643e624115c0578de8935704c725df717d54fdf1f37c0dc82f7cb",
+      "packets": 3497,
+      "maxPacketBytes": 131070,
+      "oldFieldReplay": true
+    },
+    "v3Pair": {
+      "pair": true,
+      "baseline": "366b72388133925dacb94133e0a333970bd4bf51",
+      "commit": "8325bc1be0d8e5a867b118d24aaa84bef7a8710e",
+      "chapters": 34,
+      "sections": 63,
+      "limits": 8,
+      "archiveHash": "8ef8454ab46471e3c5a00b4b51bfc740951ae7d6fc6e318ca3606a262d33233b",
+      "readerSourceHash": "c235eccda989181d1bd95fe8528f6b2ce515efd0bc8190321a65200e00d2bc38",
+      "directoryRoot": "78257ddc71a5418cfb7df75f2e247d09ae5462d473e69bd06905e0d82098fea9",
+      "indexRoot": "eb4655b187e4b64b83a1c507816091262564a1eaf53e1df6cc47d362d7bf7bf7",
+      "packets": 3771,
+      "maxPacketBytes": 131070,
+      "oldFieldReplay": true
+    }
+  },
+  "regression": {
+    "success": false,
+    "numTotalTests": 13567,
+    "numPassedTests": 13558,
+    "numFailedTests": 7,
+    "numPendingTests": 2,
+    "numTodoTests": 0,
+    "numTotalTestSuites": 3514,
+    "numPassedTestSuites": 3507,
+    "numFailedTestSuites": 7,
+    "numPendingTestSuites": 0,
+    "failures": [
+      {
+        "name": "C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/test/expert-v11-product-track1-residual.test.ts",
+        "assertions": [
+          {
+            "name": "트랙1 최종 잔여 의미 표적 원국의 재성 제어가 공존해도 기존 자원의 독립 대운 유지는 별도 확인한다",
+            "messages": [
+              "Error: ENOENT: no such file or directory, open 'C:\\Users\\M\\Documents\\Saju-Expert-V11-Delivery-Technical-20261203\\.cache\\track1-20261203\\residual-capital-maintenance.json'\n    at writeFileSync (node:fs:2483:20)\n    at C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/test/expert-v11-product-track1-residual.test.ts:30:3\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-"
+            ]
+          },
+          {
+            "name": "트랙1 최종 잔여 의미 표적 실제 월운 재성 제한을 손상·기능 종료·단순 합충 관찰로 확대하지 않는다",
+            "messages": [
+              "Error: ENOENT: no such file or directory, open 'C:\\Users\\M\\Documents\\Saju-Expert-V11-Delivery-Technical-20261203\\.cache\\track1-20261203\\residual-capital-limitation.json'\n    at writeFileSync (node:fs:2483:20)\n    at C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/test/expert-v11-product-track1-residual.test.ts:42:3\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-T"
+            ]
+          },
+          {
+            "name": "트랙1 최종 잔여 의미 표적 확정 제어의 보완 근거가 없는 두 실제 명식은 존재 자체를 구응 성립으로 올리지 않는다",
+            "messages": [
+              "Error: ENOENT: no such file or directory, open 'C:\\Users\\M\\Documents\\Saju-Expert-V11-Delivery-Technical-20261203\\.cache\\track1-20261203\\residual-remedy-counterexamples.json'\n    at writeFileSync (node:fs:2483:20)\n    at C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/test/expert-v11-product-track1-residual.test.ts:54:3\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delive"
+            ]
+          },
+          {
+            "name": "이직의 정확한 기존 역할 제약과 출처 종료 이미 제약된 관성의 동일 원본 결산이 추가 약화된 경우만 실제 제약으로 소비한다",
+            "messages": [
+              "Error: ENOENT: no such file or directory, open 'C:\\Users\\M\\Documents\\Saju-Expert-V11-Delivery-Technical-20261203\\.cache\\track1-20261203\\residual-role-limitation.json'\n    at writeFileSync (node:fs:2483:20)\n    at C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/test/expert-v11-product-track1-residual.test.ts:69:3\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Tech"
+            ]
+          },
+          {
+            "name": "이직의 정확한 기존 역할 제약과 출처 종료 세운 출처 종료가 발생해도 원국 역할 소멸을 확정하지 않는다",
+            "messages": [
+              "Error: ENOENT: no such file or directory, open 'C:\\Users\\M\\Documents\\Saju-Expert-V11-Delivery-Technical-20261203\\.cache\\track1-20261203\\residual-role-source-end.json'\n    at writeFileSync (node:fs:2483:20)\n    at C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/test/expert-v11-product-track1-residual.test.ts:79:3\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Tech"
+            ]
+          }
+        ],
+        "message": ""
+      },
+      {
+        "name": "C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/test/expert-v11-product-track2-audit.test.ts",
+        "assertions": [
+          {
+            "name": "track2 actual calendar audits fixed 84 and original 44+6 independently",
+            "messages": [
+              "Error: ENOENT: no such file or directory, open 'C:\\Users\\M\\Documents\\Saju-Expert-V11-Delivery-Technical-20261203\\expert-v11-stem-depth-nonday-probe-20261202.json'\n    at readFileSync (node:fs:484:20)\n    at C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/test/expert-v11-product-track2-audit.test.ts:55:28\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20"
+            ]
+          }
+        ],
+        "message": ""
+      },
+      {
+        "name": "C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/test/expert-v11-product-track5-academic.test.ts",
+        "assertions": [
+          {
+            "name": "학업 트랙 5 독립 상품 의미 고정 시드 84명식 진학·전공 분포 및 실제 계산 예시",
+            "messages": [
+              "Error: ENOENT: no such file or directory, open 'C:\\Users\\M\\Documents\\Saju-Expert-V11-Delivery-Technical-20261203\\.cache\\track5-20261203\\corpus-closure.json'\n    at writeFileSync (node:fs:2483:20)\n    at C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/test/expert-v11-product-track5-academic.test.ts:168:3\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-202"
+            ]
+          }
+        ],
+        "message": ""
+      }
+    ],
+    "workers": 2,
+    "testTimeoutMs": 120000
+  },
+  "officialIssueAuthorized": false,
+  "maySell": false,
+  "closure": {
+    "runtime": "8325bc1be0d8e5a867b118d24aaa84bef7a8710e",
+    "correctPair1": {
+      "profiles": [
+        {
+          "stage": "subject-prepared",
+          "ms": 2398.5414,
+          "rss": 193196032,
+          "heap": 86623304,
+          "external": 2849601,
+          "maxRSSKiB": 189684
+        },
+        {
+          "stage": "target-prepared",
+          "ms": 2735.6436,
+          "rss": 186765312,
+          "heap": 73776344,
+          "external": 2849641,
+          "maxRSSKiB": 189684
+        },
+        {
+          "stage": "interpreted",
+          "ms": 4006.2091,
+          "rss": 265654272,
+          "heap": 70722864,
+          "external": 2881116,
+          "maxRSSKiB": 274000
+        },
+        {
+          "stage": "stored-first-part",
+          "ms": 4115.3855,
+          "rss": 274616320,
+          "heap": 68766400,
+          "external": 4168698,
+          "maxRSSKiB": 274000
+        },
+        {
+          "stage": "stored-archive-written",
+          "ms": 5284.2073,
+          "rss": 280477696,
+          "heap": 84194704,
+          "external": 7565362,
+          "maxRSSKiB": 292184
+        },
+        {
+          "stage": "archive-encoded",
+          "ms": 5286.9064,
+          "rss": 280489984,
+          "heap": 84626968,
+          "external": 7565362,
+          "maxRSSKiB": 292184
+        },
+        {
+          "stage": "evidence-projected",
+          "ms": 5597.6339,
+          "rss": 278224896,
+          "heap": 110356304,
+          "external": 7565362,
+          "maxRSSKiB": 292184
+        },
+        {
+          "stage": "period-projection-verified",
+          "ms": 6948.0181,
+          "rss": 324284416,
+          "heap": 156676480,
+          "external": 7533889,
+          "maxRSSKiB": 410760
+        },
+        {
+          "stage": "logical-packets-built",
+          "ms": 7708.7886,
+          "rss": 423989248,
+          "heap": 259957624,
+          "external": 13365680,
+          "maxRSSKiB": 418040
+        },
+        {
+          "stage": "physical-packets-built",
+          "ms": 7713.6329,
+          "rss": 423997440,
+          "heap": 260884648,
+          "external": 13400527,
+          "maxRSSKiB": 418040
+        },
+        {
+          "stage": "receipt-signed",
+          "ms": 7876.2458,
+          "rss": 414351360,
+          "heap": 254288216,
+          "external": 7228203,
+          "maxRSSKiB": 425416
+        },
+        {
+          "stage": "source-stored-first-part",
+          "ms": 7924.515,
+          "rss": 383549440,
+          "heap": 167505448,
+          "external": 8439565,
+          "maxRSSKiB": 425416
+        },
+        {
+          "stage": "source-stored-archive-written",
+          "ms": 8209.9119,
+          "rss": 390451200,
+          "heap": 188243976,
+          "external": 11735391,
+          "maxRSSKiB": 425416
+        },
+        {
+          "stage": "stored-delivery-sealed",
+          "ms": 8211.5169,
+          "rss": 390451200,
+          "heap": 188265304,
+          "external": 11735391,
+          "maxRSSKiB": 425416
+        },
+        {
+          "stage": "stored-persistence-335ms",
+          "ms": 8211.5845,
+          "rss": 390451200,
+          "heap": 188268024,
+          "external": 11735391,
+          "maxRSSKiB": 425416
+        },
+        {
+          "stage": "verification-start",
+          "ms": 8620.8272,
+          "rss": 395685888,
+          "heap": 195539896,
+          "external": 11735537,
+          "maxRSSKiB": 425416
+        },
+        {
+          "stage": "period-projection-verified",
+          "ms": 9782.6527,
+          "rss": 397180928,
+          "heap": 202034544,
+          "external": 11679421,
+          "maxRSSKiB": 448616
+        },
+        {
+          "stage": "logical-packets-built",
+          "ms": 10669.0053,
+          "rss": 379056128,
+          "heap": 158681232,
+          "external": 21399530,
+          "maxRSSKiB": 448616
+        },
+        {
+          "stage": "physical-packets-built",
+          "ms": 10674.0691,
+          "rss": 379092992,
+          "heap": 159851840,
+          "external": 21399530,
+          "maxRSSKiB": 448616
+        },
+        {
+          "stage": "verification-rebuilt",
+          "ms": 10674.1519,
+          "rss": 379092992,
+          "heap": 159857016,
+          "external": 21399530,
+          "maxRSSKiB": 448616
+        },
+        {
+          "stage": "verified-reader-open",
+          "ms": 10678.8296,
+          "rss": 379101184,
+          "heap": 160410712,
+          "external": 21399530,
+          "maxRSSKiB": 448616
+        },
+        {
+          "stage": "verification-start",
+          "ms": 11606.9329,
+          "rss": 388554752,
+          "heap": 189936224,
+          "external": 12819897,
+          "maxRSSKiB": 448616
+        },
+        {
+          "stage": "period-projection-verified",
+          "ms": 12757.9786,
+          "rss": 419475456,
+          "heap": 234081552,
+          "external": 9398700,
+          "maxRSSKiB": 458784
+        },
+        {
+          "stage": "verification-start",
+          "ms": 12947.9861,
+          "rss": 370212864,
+          "heap": 161575624,
+          "external": 5103538,
+          "maxRSSKiB": 458784
+        }
+      ],
+      "pass": {
+        "n": 1,
+        "scope": "selected",
+        "pair": true,
+        "known": true,
+        "stored": true,
+        "commit": "8325bc1be0d8e5a867b118d24aaa84bef7a8710e",
+        "relationshipContext": "married_couple",
+        "pairEvidenceStats": {
+          "context": "married_couple",
+          "refsByRole": {
+            "subject": 2,
+            "target": 2
+          },
+          "coexistence": 1,
+          "pairedFindings": 1,
+          "selectedTemporalProof": true
+        },
+        "chapters": 1,
+        "linkedSections": 7,
+        "approvals": [
+          {
+            "chapterId": "marriage.conjugal",
+            "approval": "bounded",
+            "limit": "?쇱씤 ?뱁솕 ?깃턿 援ъ“ 諛?寃利앸맂 諛⑺뼢蹂??쒖빟???쒖젙?⑸땲?? ??紐낆떇 媛?諛⑺뼢蹂??뺤젙 蹂댁셿 ?묒꽦 誘명솗??踰붿쐞???좊낫?⑸땲??"
+          }
+        ],
+        "periods": [
+          {
+            "role": "subject",
+            "scenarios": 1,
+            "frames": 2,
+            "fullCoverage": true,
+            "parents": 7,
+            "first": "2026-11-30T15:00:00.000Z",
+            "last": "2026-12-31T15:00:00.000Z"
+          },
+          {
+            "role": "target",
+            "scenarios": 1,
+            "frames": 2,
+            "fullCoverage": true,
+            "parents": 7,
+            "first": "2026-11-30T15:00:00.000Z",
+            "last": "2026-12-31T15:00:00.000Z"
+          }
+        ],
+        "prepareMs": 2018.7631999999999,
+        "interpretMs": 1270.3577,
+        "archiveMs": 1591.5070999999998,
+        "deliveryMs": 2614.0134000000007,
+        "logicalPacketCount": 388,
+        "verifiedMs": 2259.4471000000012,
+        "replayMs": 54.47509999999966,
+        "archiveBytes": 35581311,
+        "compressedBytes": 3472553,
+        "packets": 443,
+        "totalPacketBytes": 5370994,
+        "maxPacketBytes": 131024,
+        "selectedReads": 36,
+        "fieldStats": {
+          "packets": 5,
+          "maxBytes": 22240,
+          "elapsedMs": 96.13169999999991,
+          "kind": "review-field",
+          "path": [
+            "findings",
+            5
+          ]
+        },
+        "diskReplay": true,
+        "diskReplayMs": 869.8751000000011,
+        "peakRssKiB": 458784,
+        "officialIssueAuthorized": false,
+        "maySell": false
+      },
+      "generated": {
+        "prepareMs": 2018.7631999999999,
+        "interpretMs": 1270.3577,
+        "archiveMs": 1591.5070999999998,
+        "deliveryMs": 2614.0134000000007,
+        "logicalPacketCount": 388,
+        "elapsedMs": 7585.847100000001,
+        "archiveBytes": 35581311,
+        "packets": 443,
+        "rssKiB": 425416
+      }
+    },
+    "previousPair120ResourceGuard": {
+      "months": 120,
+      "scope": "selected",
+      "pair": "pair",
+      "birth": "known",
+      "pid": 25340,
+      "exitCode": 1,
+      "passMarker": false,
+      "guard": "LOCAL_RESOURCE_GUARD rssMiB=4123 freeMiB=4069 diskMiB=41876",
+      "sampledPeakRssMiB": 5022,
+      "elapsedSeconds": 752.4566482,
+      "log": "C:\\Users\\M\\Documents\\Saju-Expert-V11-Delivery-Technical-20261203\\.cache\\service-v3\\efficiency-120-selected-pair-known.log",
+      "stderr": "C:\\Users\\M\\Documents\\Saju-Expert-V11-Delivery-Technical-20261203\\.cache\\service-v3\\efficiency-120-selected-pair-known.stderr.log"
+    },
+    "secondPair120Cancelled": {
+      "profiles": [
+        {
+          "stage": "subject-prepared",
+          "ms": 176329.2851,
+          "rss": 2866229248,
+          "heap": 2597558256,
+          "external": 2785215,
+          "maxRSSKiB": 3564944
+        },
+        {
+          "stage": "target-prepared",
+          "ms": 207952.5944,
+          "rss": 3439521792,
+          "heap": 3181225032,
+          "external": 2785255,
+          "maxRSSKiB": 3564944
+        }
+      ],
+      "pass": null,
+      "generated": null
+    },
+    "removedOrphanBytes": 856245214,
+    "removedOrphanDirectories": 2,
+    "safety": {
+      "nodeTestPass": true,
+      "cases": 6,
+      "failures": 0,
+      "skipped": 0,
+      "log": "??ENOSPC and partial write fail closed, never expose a receipt; retry is not implicit (1892.4077ms)\r\n??terminated process leaves unsealed files that cannot be replayed; owner removes orphan (650.6132ms)\r\n??request-specific directories, wrong receipt, field reference, mixed packet and corrupt archive reject (2648.9962ms)\r\n??native graph streaming preserves exact old node identity, holes, Unicode and byte stream (51.434ms)\r\n??streaming source digest matches v3 canonical JSON including sparse arrays and numeric keys (103.2563ms)\r\n??disk packet store preserves physical packet set, bounds and missing packet detection (90.0945ms)\r\n??tests 6\r\n??suites 0\r\n??pass 6\r\n??fail 0\r\n??cancelled 0\r\n??skipped 0\r\n??todo 0\r\n??duration_ms 6133.5217\r\n",
+      "serialGuardExpectedBlock": true
+    },
+    "regressionRun": {
+      "runtime": "8325bc1be0d8e5a867b118d24aaa84bef7a8710e",
+      "processId": 24924,
+      "command": "node node_modules/vitest/vitest.mjs run --maxWorkers=2 --testTimeout=120000 --reporter=json --outputFile=<TEMP>/saju-v3-efficiency-full-regression.json",
+      "startedKst": "2026-12-04T01:16:26+09:00",
+      "result": {
+        "success": false,
+        "numTotalTests": 13567,
+        "numPassedTests": 13558,
+        "numFailedTests": 7,
+        "numPendingTests": 2,
+        "numTodoTests": 0,
+        "numTotalTestSuites": 3514,
+        "numPassedTestSuites": 3507,
+        "numFailedTestSuites": 7,
+        "numPendingTestSuites": 0,
+        "failures": [
+          {
+            "name": "C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/test/expert-v11-product-track1-residual.test.ts",
+            "assertions": [
+              {
+                "name": "트랙1 최종 잔여 의미 표적 원국의 재성 제어가 공존해도 기존 자원의 독립 대운 유지는 별도 확인한다",
+                "messages": [
+                  "Error: ENOENT: no such file or directory, open 'C:\\Users\\M\\Documents\\Saju-Expert-V11-Delivery-Technical-20261203\\.cache\\track1-20261203\\residual-capital-maintenance.json'\n    at writeFileSync (node:fs:2483:20)\n    at C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/test/expert-v11-product-track1-residual.test.ts:30:3\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-"
+                ]
+              },
+              {
+                "name": "트랙1 최종 잔여 의미 표적 실제 월운 재성 제한을 손상·기능 종료·단순 합충 관찰로 확대하지 않는다",
+                "messages": [
+                  "Error: ENOENT: no such file or directory, open 'C:\\Users\\M\\Documents\\Saju-Expert-V11-Delivery-Technical-20261203\\.cache\\track1-20261203\\residual-capital-limitation.json'\n    at writeFileSync (node:fs:2483:20)\n    at C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/test/expert-v11-product-track1-residual.test.ts:42:3\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-T"
+                ]
+              },
+              {
+                "name": "트랙1 최종 잔여 의미 표적 확정 제어의 보완 근거가 없는 두 실제 명식은 존재 자체를 구응 성립으로 올리지 않는다",
+                "messages": [
+                  "Error: ENOENT: no such file or directory, open 'C:\\Users\\M\\Documents\\Saju-Expert-V11-Delivery-Technical-20261203\\.cache\\track1-20261203\\residual-remedy-counterexamples.json'\n    at writeFileSync (node:fs:2483:20)\n    at C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/test/expert-v11-product-track1-residual.test.ts:54:3\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delive"
+                ]
+              },
+              {
+                "name": "이직의 정확한 기존 역할 제약과 출처 종료 이미 제약된 관성의 동일 원본 결산이 추가 약화된 경우만 실제 제약으로 소비한다",
+                "messages": [
+                  "Error: ENOENT: no such file or directory, open 'C:\\Users\\M\\Documents\\Saju-Expert-V11-Delivery-Technical-20261203\\.cache\\track1-20261203\\residual-role-limitation.json'\n    at writeFileSync (node:fs:2483:20)\n    at C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/test/expert-v11-product-track1-residual.test.ts:69:3\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Tech"
+                ]
+              },
+              {
+                "name": "이직의 정확한 기존 역할 제약과 출처 종료 세운 출처 종료가 발생해도 원국 역할 소멸을 확정하지 않는다",
+                "messages": [
+                  "Error: ENOENT: no such file or directory, open 'C:\\Users\\M\\Documents\\Saju-Expert-V11-Delivery-Technical-20261203\\.cache\\track1-20261203\\residual-role-source-end.json'\n    at writeFileSync (node:fs:2483:20)\n    at C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/test/expert-v11-product-track1-residual.test.ts:79:3\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Tech"
+                ]
+              }
+            ],
+            "message": ""
+          },
+          {
+            "name": "C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/test/expert-v11-product-track2-audit.test.ts",
+            "assertions": [
+              {
+                "name": "track2 actual calendar audits fixed 84 and original 44+6 independently",
+                "messages": [
+                  "Error: ENOENT: no such file or directory, open 'C:\\Users\\M\\Documents\\Saju-Expert-V11-Delivery-Technical-20261203\\expert-v11-stem-depth-nonday-probe-20261202.json'\n    at readFileSync (node:fs:484:20)\n    at C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/test/expert-v11-product-track2-audit.test.ts:55:28\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20"
+                ]
+              }
+            ],
+            "message": ""
+          },
+          {
+            "name": "C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/test/expert-v11-product-track5-academic.test.ts",
+            "assertions": [
+              {
+                "name": "학업 트랙 5 독립 상품 의미 고정 시드 84명식 진학·전공 분포 및 실제 계산 예시",
+                "messages": [
+                  "Error: ENOENT: no such file or directory, open 'C:\\Users\\M\\Documents\\Saju-Expert-V11-Delivery-Technical-20261203\\.cache\\track5-20261203\\corpus-closure.json'\n    at writeFileSync (node:fs:2483:20)\n    at C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/test/expert-v11-product-track5-academic.test.ts:168:3\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-20261203/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/M/Documents/Saju-Expert-V11-Delivery-Technical-202"
+                ]
+              }
+            ],
+            "message": ""
+          }
+        ],
+        "workers": 2,
+        "testTimeoutMs": 120000
+      }
+    },
+    "officialIssueAuthorized": false,
+    "maySell": false,
+    "timestampUtc": "2026-12-03T18:53:43.039Z",
+    "regressionReconciliation": {
+      "runtimeCommit": "8325bc1be0d8e5a867b118d24aaa84bef7a8710e",
+      "original": {
+        "files": 1720,
+        "passedFiles": 1717,
+        "failedFiles": 3,
+        "total": 13567,
+        "passed": 13558,
+        "failed": 7,
+        "skipped": 2,
+        "exitCode": 1,
+        "timeouts": 0
+      },
+      "retry": {
+        "files": 5,
+        "total": 22,
+        "passed": 22,
+        "failed": 0,
+        "skipped": 0,
+        "exitCode": 0,
+        "timeouts": 0,
+        "filesIncluded": [
+          "test/expert-v11-product-track1-residual.test.ts",
+          "test/expert-v11-product-track2-audit.test.ts",
+          "test/expert-v11-product-track5-academic.test.ts",
+          "test/expert-v11-product-track4-reading.test.ts",
+          "test/expert-v11-product-track4-recovery.test.ts"
+        ]
+      },
+      "combined": {
+        "files": 1720,
+        "filesPassed": 1720,
+        "filesFailed": 0,
+        "total": 13567,
+        "passed": 13567,
+        "failed": 0,
+        "skipped": 0,
+        "pending": 0,
+        "todo": 0,
+        "other": 0,
+        "complete": true,
+        "repaired": [
+          {
+            "file": "expert-v11-product-track1-residual.test.ts",
+            "name": "트랙1 최종 잔여 의미 표적 원국의 재성 제어가 공존해도 기존 자원의 독립 대운 유지는 별도 확인한다",
+            "previous": "failed"
+          },
+          {
+            "file": "expert-v11-product-track1-residual.test.ts",
+            "name": "트랙1 최종 잔여 의미 표적 실제 월운 재성 제한을 손상·기능 종료·단순 합충 관찰로 확대하지 않는다",
+            "previous": "failed"
+          },
+          {
+            "file": "expert-v11-product-track1-residual.test.ts",
+            "name": "트랙1 최종 잔여 의미 표적 확정 제어의 보완 근거가 없는 두 실제 명식은 존재 자체를 구응 성립으로 올리지 않는다",
+            "previous": "failed"
+          },
+          {
+            "file": "expert-v11-product-track1-residual.test.ts",
+            "name": "이직의 정확한 기존 역할 제약과 출처 종료 이미 제약된 관성의 동일 원본 결산이 추가 약화된 경우만 실제 제약으로 소비한다",
+            "previous": "failed"
+          },
+          {
+            "file": "expert-v11-product-track1-residual.test.ts",
+            "name": "이직의 정확한 기존 역할 제약과 출처 종료 세운 출처 종료가 발생해도 원국 역할 소멸을 확정하지 않는다",
+            "previous": "failed"
+          },
+          {
+            "file": "expert-v11-product-track2-audit.test.ts",
+            "name": "track2 actual calendar audits fixed 84 and original 44+6 independently",
+            "previous": "failed"
+          },
+          {
+            "file": "expert-v11-product-track4-reading.test.ts",
+            "name": "V1.1 track 4 fixed seed actual calendar corpus",
+            "previous": "skipped"
+          },
+          {
+            "file": "expert-v11-product-track4-recovery.test.ts",
+            "name": "track 4 recovery rechecks all saved actual charts and classifies the original 49",
+            "previous": "skipped"
+          },
+          {
+            "file": "expert-v11-product-track5-academic.test.ts",
+            "name": "학업 트랙 5 독립 상품 의미 고정 시드 84명식 진학·전공 분포 및 실제 계산 예시",
+            "previous": "failed"
+          }
+        ],
+        "remaining": []
+      },
+      "fixture": {
+        "path": "expert-v11-stem-depth-nonday-probe-20261202.json",
+        "sha256": "11441287ceec6f37fe94ce72f0b97058e0dfdc5b84f89e4ae469caf1ab8dcbd2",
+        "gitBlob": "1781efbc1a950bebbbf8dbac8fa0eefbc8c9afaf",
+        "rows": 44,
+        "originalSupportObserved": 19,
+        "originalWithheld": 25,
+        "source": "existing synthetic research fixture; copied byte-for-byte from protected checkout, not generated anew"
+      },
+      "notes": "Full regression and targeted rerun, not a single all-green run. No engine or original Vitest test logic changed. Exact test identity replacement per affected file.",
+      "reportHashes": {
+        "original": "944f78d1231af47db1511bc41e9c13c8849fcd34a337fd3882b1b41b49cb7702",
+        "retry": "007a36c545563bbb057d67516349b1bbb3c02dbb0c28e279ef5929871405e0bd"
+      },
+      "identityRule": "file path + ancestor titles + title + full name + occurrence ordinal for duplicate titles; replace only the five exact matching complete files",
+      "reportLocations": {
+        "original": "%TEMP%/saju-v3-efficiency-full-regression.json",
+        "retry": "%TEMP%/saju-v3-final-regression-retry.json"
+      }
+    },
+    "serialRun": [
+      "START 2026-12-04T02:29:13.8846598+09:00 HEAD=8325bc1be0d8e5a867b118d24aaa84bef7a8710e",
+      "WAIT_EXISTING_REGRESSION PID=24924",
+      "REGRESSION_EXIT 2026-12-04T02:38:56.6567020+09:00 JSON_EXISTS=True",
+      "BEGIN_MARRIED_PAIR_120 2026-12-04T02:38:56.7553593+09:00",
+      "MARRIED_PAIR_120_EXIT=0 2026-12-04T02:57:12.2888764+09:00",
+      "BEGIN_MARRIED_PAIR_12 2026-12-04T02:57:12.3282474+09:00",
+      "MARRIED_PAIR_12_EXIT=0 2026-12-04T02:59:03.4103329+09:00",
+      "BEGIN_MARRIED_PAIR_36 2026-12-04T02:59:03.4409852+09:00",
+      "MARRIED_PAIR_36_EXIT=0 2026-12-04T03:03:35.5695935+09:00",
+      "BEGIN_MARRIED_PAIR_60 2026-12-04T03:03:35.6006176+09:00",
+      "MARRIED_PAIR_60_EXIT=0 2026-12-04T03:10:58.9316980+09:00",
+      "DONE 2026-12-04T03:10:58.9326983+09:00"
+    ],
+    "engineRuntimeUnchanged": true,
+    "handoffStatus": "verified_technical_scope",
+    "protectedHeads": {
+      "Saju-Expert-V1": "659c2d0517a12bea53c6c2edbd7d5c09662c1c26",
+      "Saju-Expert-V11-Service-Pinned-20261203": "f60bc9b43cef4bae609bce3f5f0d4dc25c06d800",
+      "MyeongHa-Refactor-20261201": "66cb4af9cda11a2554660e0e897febdd537c676e"
+    }
+  }
+}
