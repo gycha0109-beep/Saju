@@ -149,7 +149,18 @@ describe('Expert temporal integrated Yongshin V1', () => {
         );
         expect(layer.patternObservation.resultingPatternStatus).toBe('not_recomputed');
         expect(layer.rootObservation.rootStrengtheningOrDamage).toBe('not_adjudicated');
-        expect(layer.domainObservations.diseaseAndRescue.diseaseStateChange).toBe('not_adjudicated');
+        expect(layer.domainObservations.diseaseAndRescue.diseaseStateChange).toBe(layer.bingyakEffects.summary.diseaseStateChange);
+        expect(layer.domainObservations.diseaseAndRescue.rescueStateChange).toBe(layer.bingyakEffects.summary.rescueStateChange);
+        expect(layer.domainObservations.diseaseAndRescue.timeEffects).toBe(layer.bingyakEffects);
+        expect(layer.bingyakEffects.baseline.claimId).toBe(baselineScenario.bingyakUse.claim.claimId);
+        expect(layer.bingyakEffects.baselineClaimIds).toContain(baselineScenario.bingyakUse.claim.claimId);
+        expect(layer.bingyakEffects.natalClaimMutationAuthorized).toBe(false);
+        expect(layer.bingyakEffects.natalDiseaseRewritten).toBe(false);
+        expect(layer.bingyakEffects.natalMedicineRewritten).toBe(false);
+        expect(layer.bingyakEffects.natalRescueRewritten).toBe(false);
+        expect(layer.bingyakEffects.yongshinReselected).toBe(false);
+        expect(scenario.temporalClaims).toContain(layer.bingyakEffects.claim);
+        expect(scenario.temporalEvidence).toContain(layer.bingyakEffects.index);
         expect(layer.domainObservations.mediation.formationOrCollapse).toBe('not_adjudicated');
         methodEffectCount += layer.methodEffects.reduce(
           (total, method) => total + method.candidateEffects.length,

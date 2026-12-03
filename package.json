@@ -11,6 +11,14 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
+    "./expert-v11-product": {
+      "types": "./dist/expert-v11-product.d.ts",
+      "default": "./dist/expert-v11-product.js"
+    },
+    "./expert-v11-service-delivery": {
+      "types": "./scripts/expert-v11-service-delivery.d.mts",
+      "default": "./scripts/expert-v11-service-delivery.mjs"
+    },
     "./product-reading": {
       "types": "./dist/product-reading.d.ts",
       "default": "./dist/product-reading.js"
@@ -37,7 +45,10 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "scripts/expert-v11-service-delivery.mjs",
+    "scripts/expert-v11-service-delivery.d.mts",
+    "scripts/expert-v11-service-handoff.mjs"
   ],
   "engines": {
     "node": ">=24 <25"

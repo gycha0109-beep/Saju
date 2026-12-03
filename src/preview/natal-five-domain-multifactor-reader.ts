@@ -1,3 +1,5 @@
+import type { ExpertIntegratedReading, ExpertReadingPanel } from '../reading/expert-reading-registry.js';
+import { describeExpertDomainContext as describeLinkedDomainContext, type ExpertDomainContext } from '../reading/expert-domain-context.js';
 import type { CanonicalSajuSnapshot } from '../contracts/calculation.js';
 import type { ExpertNatalResearchAssessment } from '../interpretation/expert-natal-research-assessment.js';
 import {
@@ -641,8 +643,11 @@ export function renderNatalFiveDomainMultifactorResearchHtml(
     readonly assessmentContext: ExpertNatalResearchAssessment;
     readonly assessment: readonly ExpertNatalResearchReadingSection[];
     readonly additionalReading: readonly ExpertNatalResearchReadingSection[];
+    readonly domainContext?: ExpertDomainContext;
+    readonly integratedReading?: ExpertIntegratedReading;
   },
 ): string {
+  if(expertReading?.integratedReading&&(expertReading.integratedReading.snapshotId!==snapshot.snapshotId||expertReading.integratedReading.calculationHash!==snapshot.calculationHash))throw new TypeError('Integrated Reader chart mismatch');
   guard(
     Object.keys(reports).length === DOMAIN_ORDER.length &&
       DOMAIN_ORDER.every(
@@ -688,6 +693,8 @@ export function renderNatalFiveDomainMultifactorResearchHtml(
     renderSharedEvidence(reports, snapshot.completeness.birthTimeKnown) +
     '<main>' +
     domains +
+    (expertReading?.domainContext===undefined?'':renderExpertResearchSections(describeLinkedDomainContext(expertReading.domainContext))) +
+    (expertReading?.integratedReading===undefined?'':renderIntegratedExpertPanels(expertReading.integratedReading)) +
     (expertReading === undefined ? '' : renderExpertResearchSections(expertReading.additionalReading)) +
     '</main><footer><p>분야별 문단은 출처가 있는 기존 해석을 ' +
     '그대로 표시한 것이며, 직업·금전·사업·관계의 실제 결과를 판단하지 않습니다.</p>' +
@@ -706,4 +713,29 @@ function renderExpertResearchSections(sections: readonly ExpertNatalResearchRead
       renderList(evidence) + '</details>') +
     '</section>',
   ).join('');
+}
+
+const INTEGRATED_SUPPORT_KO={implemented:'지원',partial:'부분 지원',unsupported:'미지원'} as const;
+const INTEGRATED_COVERAGE_KO={bounded:'지원 범위 내 구조 해석',partial:'부분·조건부 해석',withheld:'판단 유보',unsupported:'미지원'} as const;
+function renderIntegratedPanel(p:ExpertReadingPanel):string {
+  const evidence=[...p.claimIds,...p.sourceRefs];
+  const pair=p.pairEvidence;
+  return '<section class="expert-integrated-panel" data-panel="'+escapeHtml(p.id)+'"><h2>'+escapeHtml(p.title)+'</h2><p class="interpretation-status">'+escapeHtml(INTEGRATED_COVERAGE_KO[p.coverage])+'</p>'+ (p.support?'<p class="chapter-support">챕터 지원 범위: '+escapeHtml(INTEGRATED_SUPPORT_KO[p.support])+'</p>':'')+
+    p.paragraphs.map(t=>'<p>'+escapeHtml(t)+'</p>').join('')+
+    (p.detail??[]).map(renderIntegratedPanel).join('')+
+    (evidence.length?'<details class="full-claim-evidence"><summary>판독 근거와 출처</summary>'+renderList([...new Set(evidence)])+'</details>':'')+
+    (pair?'<details class="full-claim-evidence"><summary>두 명식의 분리된 근거</summary>'+pair.persons.map((v,i)=>'<h3>'+ (i===0?'첫째 명식':'둘째 명식')+'</h3>'+renderList([v.snapshotId,...v.claimIds,...v.factPaths])).join('')+renderList([...pair.ruleIds,...pair.sourceRefs])+'</details>':'')+'</section>';
+}
+function renderIntegratedExpertPanels(reading:ExpertIntegratedReading):string {
+  if(!reading.researchOnly||reading.productReleaseAuthorized||reading.maySell)throw new TypeError('Expert integration research authority only');
+  return '<div class="expert-integrated-reading"><h2>명하 통합 연구 판독</h2><p>연구용 · 상품 발급 및 판매 HOLD. 전통 명리학적 구조이며 현실 사건의 예측을 보장하지 않습니다.</p>'+reading.panels.map(renderIntegratedPanel).join('')+'</div>';
+}
+/** Same research Reader, selected domain/chapter panels only. Existing official Reader remains unchanged. */
+export function renderExpertIntegratedResearchHtml(reading:ExpertIntegratedReading):string{
+  return '<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>명하 통합 연구 판독</title><style>body{font:16px/1.75 system-ui,sans-serif;color:#292521;background:#f8f6f1;margin:0}main{max-width:900px;margin:auto;padding:28px 20px}section{background:#fff;border:1px solid #ddd7cc;border-radius:10px;padding:18px;margin:14px 0}section section{background:#faf9f6;margin:10px 0;padding:12px}p{white-space:pre-wrap;overflow-wrap:anywhere}h2{font-size:1.15rem}details{font-size:.85rem;overflow-wrap:anywhere;color:#62594d}.interpretation-status{font-size:.88rem;color:#675849}</style></head><body><main>'+renderIntegratedExpertPanels(reading)+'</main></body></html>';
+}
+export function describeExpertIntegratedReading(reading:ExpertIntegratedReading):string{
+  if(!reading.researchOnly||reading.productReleaseAuthorized||reading.maySell)throw new TypeError('Expert integration research authority only');
+  const lines=(p:ExpertReadingPanel):string[]=>[p.title+' · '+INTEGRATED_COVERAGE_KO[p.coverage]+(p.support?' / 챕터 '+INTEGRATED_SUPPORT_KO[p.support]:''),...p.paragraphs,...(p.detail??[]).flatMap(lines)];
+  return ['명하 통합 연구 판독 · 상품 발급 및 판매 HOLD',...reading.panels.flatMap(lines)].join('\n\n');
 }

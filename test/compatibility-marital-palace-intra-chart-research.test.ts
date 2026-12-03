@@ -3,7 +3,7 @@ import type { BirthInput, CanonicalSajuSnapshot } from '../src/contracts/calcula
 import { calculateAuthorizedMyeonghwaProductionSnapshot } from '../src/production/production-calculation-runtime.js';
 import { buildMaritalPalaceIntraChartResearchV1 } from '../src/research/compatibility-marital-palace-intra-chart-research.js';
 import { buildCompatibilityT10MethodCoverageV1 } from '../src/research/compatibility-t10-method-coverage.js';
-import { buildCompatibilityTwoBirthResearchReading } from '../src/preview/compatibility-two-birth-research-runtime.js';
+import { buildCompatibilityTwoBirthResearchReading, buildCompatibilityTwoBirthResearchReadingFromSnapshots } from '../src/preview/compatibility-two-birth-research-runtime.js';
 
 const CLOCK = new Date('2026-11-11T00:00:00.000Z');
 const FIRST: BirthInput = {
@@ -92,6 +92,30 @@ describe('source-bounded single-chart marital palace research', () => {
     expect(scoped.maySell).toBe(false);
   });
 
+  it('reuses two precomputed snapshots without changing the birth-input result', () => {
+    const request = {
+      requestId: 'snapshot-reuse-equivalence',
+      subjectPersonRef: 'self',
+      targetPersonRef: 'other',
+      referenceDateTime: CLOCK.toISOString(),
+      candidateScope: 'traditional_marital_palace_comparison' as const,
+      relationshipContext: 'married_couple' as const,
+    };
+    const subject = SNAPSHOT(FIRST);
+    const target = SNAPSHOT(SECOND);
+    const fromBirths = buildCompatibilityTwoBirthResearchReading(FIRST, SECOND, request);
+    const fromSnapshots = buildCompatibilityTwoBirthResearchReadingFromSnapshots(
+      { personRef: 'self', snapshot: subject },
+      { personRef: 'other', snapshot: target },
+      request,
+    );
+    expect(fromSnapshots).toEqual(fromBirths);
+    expect(() => buildCompatibilityTwoBirthResearchReadingFromSnapshots(
+      { personRef: 'wrong', snapshot: subject },
+      { personRef: 'other', snapshot: target },
+      request,
+    )).toThrow(/references do not match/u);
+  });
   it('does not manufacture an hour fact or a relationship prediction when birth hour is unknown', () => {
     const uncertain = { ...SECOND, time: { known: false } } as BirthInput;
     const a = SNAPSHOT(FIRST);

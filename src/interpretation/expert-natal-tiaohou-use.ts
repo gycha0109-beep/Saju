@@ -103,6 +103,11 @@ const MONTH_CLIMATE:Readonly<Record<EarthlyBranch,{
   자:{season:'한겨울',temperature:'cold',moisture:'damp',transition:false,description:'한수의 기세가 강한 시기'},
   축:{season:'늦겨울',temperature:'cold',moisture:'damp',transition:true,description:'한습과 동토, 입춘 전환을 함께 고려'},
 });
+
+export function describeTiaohouMonthClimate(branch: EarthlyBranch) {
+  return MONTH_CLIMATE[branch];
+}
+
 const DIRECT_STEMS:Readonly<Record<TiaohouNeed,readonly HeavenlyStem[]>> = {
   warmth:['병','정'],
   cooling:['임','계'],

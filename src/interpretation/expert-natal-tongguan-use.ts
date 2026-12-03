@@ -311,7 +311,7 @@ function locations(path: TongguanPath): readonly PillarSlot[] {
   return unique([...path.visiblePositions, ...path.rootPositions]);
 }
 
-function connected(
+export function connectedExpertTongguanPaths(
   first: TongguanPath,
   second: TongguanPath,
   relations: readonly StructuralRelationCandidate[],
@@ -350,7 +350,7 @@ function buildOppositions(
     const sources = visible.filter((path) => path.element === definition.source && path.state !== 'damaged');
     const targets = visible.filter((path) => path.element === definition.target && path.state !== 'damaged');
     const confirmedPairs = sources.flatMap((source) => targets
-      .filter((target) => connected(source, target, relations))
+      .filter((target) => connectedExpertTongguanPaths(source, target, relations))
       .map((target) => ({ source, target })));
     for (const pair of confirmedPairs) {
       const state = pair.source.state === 'effective' && pair.target.state === 'effective'
@@ -406,8 +406,8 @@ function candidateFor(
   relations: readonly StructuralRelationCandidate[],
   allPaths: readonly TongguanPath[],
 ): TongguanCandidate {
-  const sourceConnection = sourcePaths.some((source) => connected(source, path, relations));
-  const targetConnection = targetPaths.some((target) => connected(path, target, relations));
+  const sourceConnection = sourcePaths.some((source) => connectedExpertTongguanPaths(source, path, relations));
+  const targetConnection = targetPaths.some((target) => connectedExpertTongguanPaths(path, target, relations));
   const conditions: string[] = [
     '중간 오행의 천간 투출, 동일 글자의 통근, 계절 기세를 함께 확인',
     '통관 전후 양쪽 생화 경로와 합충 후 기능 유지 여부를 확인',
@@ -579,7 +579,7 @@ export function judgeExpertNatalTongguanUse(input: {
     const originalTargets = new Set(opposition?.targetPathIds ?? []);
     const secondary = visible.filter((path) => path.id !== candidate.pathId &&
       !originalTargets.has(path.id) && path.state === 'effective' &&
-      CONTROLS[mediator.element] === path.element && connected(mediator, path, relations));
+      CONTROLS[mediator.element] === path.element && connectedExpertTongguanPaths(mediator, path, relations));
     for (const affected of secondary) {
       sideEffects.push({
         id: 'tongguan_side_effect_' + deterministicContentHash({ mediator: mediator.id, affected: affected.id }).slice(0, 18),
@@ -609,19 +609,19 @@ export function judgeExpertNatalTongguanUse(input: {
     if (!mediator) return [];
     return visible.filter((path) => path.id !== candidate.pathId && !sourcePathIds.has(path.id) &&
       path.state === 'effective' && GENERATES[path.element] === mediator.element &&
-      connected(path, mediator, relations)).map((path) => path.id);
+      connectedExpertTongguanPaths(path, mediator, relations)).map((path) => path.id);
   }));
   const blockingPathIds = unique(candidates.flatMap((candidate) => {
     const mediator = paths.find((path) => path.id === candidate.pathId);
     if (!mediator) return [];
     return paths.filter((path) => path.channel !== 'branch_element' &&
-      CONTROLS[path.element] === mediator.element && connected(path, mediator, relations)).map((path) => path.id);
+      CONTROLS[path.element] === mediator.element && connectedExpertTongguanPaths(path, mediator, relations)).map((path) => path.id);
   }));
   const protectingPathIds = unique(blockingPathIds.flatMap((id) => {
     const blocker = paths.find((path) => path.id === id);
     if (!blocker) return [];
     return visible.filter((path) => path.state === 'effective' &&
-      CONTROLS[path.element] === blocker.element && connected(path, blocker, relations)).map((path) => path.id);
+      CONTROLS[path.element] === blocker.element && connectedExpertTongguanPaths(path, blocker, relations)).map((path) => path.id);
   }));
   const excessivePathIds = unique(candidates.filter((candidate) =>
     candidate.state === 'established' && candidate.seasonalPhase === '旺')

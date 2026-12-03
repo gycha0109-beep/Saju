@@ -1,4 +1,11 @@
 import { createHash } from 'node:crypto';
+import { assessFinalTemporalIntegration, compareSeparatedFinalScopes, type FinalTemporalIntegration } from './expert-temporal-final-integration.js';
+import { assessTemporalActualEffects, intersectTemporalLayers, type TemporalActualEffects } from './expert-temporal-actual-effects.js';
+import { assessTemporalPatternEffects, type TemporalPatternEffects } from './expert-temporal-pattern-effects.js';
+import { assessTemporalFuyiEffects, type TemporalFuyiEffects } from './expert-temporal-fuyi-effects.js';
+import { assessTemporalTiaohouEffects, type TemporalTiaohouEffects } from './expert-temporal-tiaohou-effects.js';
+import { assessTemporalBingyakEffects, type TemporalBingyakEffects } from './expert-temporal-bingyak-effects.js';
+import { assessTemporalTongguanEffects, type TemporalTongguanEffects } from './expert-temporal-tongguan-effects.js';
 import {
   getEarthlyBranchElement,
   getEarthlyBranchYinYang,
@@ -294,6 +301,13 @@ export interface ExpertTemporalLayerAssessmentV1 {
   status: 'resolved';
   layer: ExpertTemporalPillarLayerV1;
   rootObservation: ExpertTemporalRootObservationV1;
+  actualEffects: TemporalActualEffects;
+  patternEffects: TemporalPatternEffects;
+  fuyiEffects: TemporalFuyiEffects;
+  tiaohouEffects: TemporalTiaohouEffects;
+  bingyakEffects: TemporalBingyakEffects;
+  tongguanEffects: TemporalTongguanEffects;
+  finalIntegration: FinalTemporalIntegration;
   stemSettlementEffects: ExpertTemporalStemSettlementOverlayResultV1;
   branchQualifiers: TemporalBranchQualifierResultV1;
   natalStructuralRelations: readonly ExpertTemporalStructuralObservationV1[];
@@ -306,17 +320,20 @@ export interface ExpertTemporalLayerAssessmentV1 {
       requiredNeeds: readonly string[];
       temporalCandidateImpacts: readonly CandidateImpact[];
       requirementRecomputed: false;
+      timeEffects: TemporalTiaohouEffects;
     };
     diseaseAndRescue: {
       baselineStatus: string;
       temporalCandidateImpacts: readonly CandidateImpact[];
-      diseaseStateChange: 'not_adjudicated';
-      rescueStateChange: 'not_adjudicated';
+      diseaseStateChange: TemporalBingyakEffects['summary']['diseaseStateChange'];
+      rescueStateChange: TemporalBingyakEffects['summary']['rescueStateChange'];
+      timeEffects: TemporalBingyakEffects;
     };
     mediation: {
       baselineStatus: string;
       temporalCandidateImpacts: readonly CandidateImpact[];
       formationOrCollapse: 'not_adjudicated';
+      timeEffects: TemporalTongguanEffects;
     };
   };
   evidence: {
@@ -331,6 +348,14 @@ export interface ExpertTemporalLayerAssessmentV1 {
 export interface ExpertTemporalCrossLayerInteractionV1 {
   interactionId: string;
   leftLayerId: string;
+  actualEffects: TemporalActualEffects | null;
+  patternEffects: TemporalPatternEffects | null;
+  fuyiEffects: TemporalFuyiEffects | null;
+  tiaohouEffects: TemporalTiaohouEffects | null;
+  bingyakEffects: TemporalBingyakEffects | null;
+  tongguanEffects: TemporalTongguanEffects | null;
+  finalIntegration: FinalTemporalIntegration;
+  activeInterval: ReturnType<typeof intersectTemporalLayers>;
   rightLayerId: string;
   leftLayer: LayerKind;
   rightLayer: LayerKind;
@@ -349,6 +374,14 @@ export interface ExpertTemporalCrossLayerInteractionV1 {
 
 export interface ExpertTemporalTimepointSynthesisV1 {
   timepointId: string;
+  actualEffects: TemporalActualEffects | null;
+  patternEffects: TemporalPatternEffects | null;
+  fuyiEffects: TemporalFuyiEffects | null;
+  tiaohouEffects: TemporalTiaohouEffects | null;
+  bingyakEffects: TemporalBingyakEffects | null;
+  tongguanEffects: TemporalTongguanEffects | null;
+  finalIntegration: FinalTemporalIntegration;
+  activeInterval: ReturnType<typeof intersectTemporalLayers>;
   dayunLayerId?: string;
   annualLayerId: string;
   monthlyLayerId: string;
@@ -375,6 +408,8 @@ export interface ExpertTemporalIntegratedYongshinScenarioV1 {
   };
   natalClaims: readonly InterpretationClaim[];
   natalEvidence: readonly EvidenceIndexEntry[];
+  temporalClaims: readonly InterpretationClaim[];
+  temporalEvidence: readonly EvidenceIndexEntry[];
   dayun: {
     status: DayunTemporalContextResolution['status'];
     contextId?: string;
@@ -386,6 +421,7 @@ export interface ExpertTemporalIntegratedYongshinScenarioV1 {
   dayunAnnualInteractions: readonly ExpertTemporalCrossLayerInteractionV1[];
   annualMonthlyInteractions: readonly ExpertTemporalCrossLayerInteractionV1[];
   timepoints: readonly ExpertTemporalTimepointSynthesisV1[];
+  separatedRelations: ReturnType<typeof compareSeparatedFinalScopes>;
   finalJudgment: {
     status: 'research_observation_only';
     netFortunePolarity: 'not_assigned';
@@ -428,11 +464,13 @@ export interface ExpertTemporalIntegratedYongshinV1 {
     dayun: DayunTemporalContextResolution;
     annual: ReturnType<typeof buildAnnualInterpretationFacts>;
     monthly: MonthlyInterpretationFacts;
+    solarYearWindow?: {year:number;start:string;endExclusive:string;startBoundary:MonthlyInterpretationFacts['jeolBoundary'];endBoundary:MonthlyInterpretationFacts['jeolBoundary']};
   };
   scenarios: readonly ExpertTemporalIntegratedYongshinScenarioV1[];
   evidence: {
     sourceRefs: readonly string[];
     factRefs: readonly string[];
+    temporalClaimIds: readonly string[];
     ruleRef: typeof EXPERT_TEMPORAL_INTEGRATED_YONGSHIN_V1_REF;
   };
 }
@@ -940,6 +978,7 @@ function analyzeLayer(
   targetYear: number,
   layer: ExpertTemporalPillarLayerV1,
   scenario: Scenario,
+  seasonalLayer?: ExpertTemporalPillarLayerV1,
 ): ExpertTemporalLayerAssessmentV1 {
   const pillars = natalPillars(scenario);
   const relations = structuralRelationsAgainstNatal(layer, pillars);
@@ -968,9 +1007,20 @@ function analyzeLayer(
   );
   const claims = methodClaims(scenario);
   const evidence = methodEvidence(scenario);
+  const actualEffects = assessTemporalActualEffects(scenario, [layer], settlementEffects);
+  const patternEffects = assessTemporalPatternEffects(scenario, [layer], actualEffects);
+  const fuyiEffects = assessTemporalFuyiEffects(scenario, [layer], actualEffects);
+  const tiaohouEffects = assessTemporalTiaohouEffects(scenario, [layer], actualEffects, seasonalLayer);
+  const bingyakEffects = assessTemporalBingyakEffects(scenario, [layer], actualEffects);
+  const tongguanEffects = assessTemporalTongguanEffects(scenario, [layer], actualEffects, settlementEffects, {pattern:patternEffects,fuyi:fuyiEffects,tiaohou:tiaohouEffects,bingyak:bingyakEffects});
   const sourceRefs = [...new Set([
     ...evidence.flatMap((item) => item.sourceRefs),
     ...relations.flatMap((item) => item.sourceIds),
+    ...patternEffects.sourceRefs,
+    ...fuyiEffects.sourceRefs,
+    ...tiaohouEffects.sourceRefs,
+    ...bingyakEffects.sourceRefs,
+    ...tongguanEffects.sourceRefs,
   ])].sort();
   const factRefs = [...new Set([
     ...layer.sourceFactRefs,
@@ -978,11 +1028,23 @@ function analyzeLayer(
     'derivedFacts.hiddenStems', 'derivedFacts.structuralRelations',
     'derivedFacts.stemInteractionSettlements',
     'luckCycle',
+    ...patternEffects.factRefs,
+    ...fuyiEffects.factRefs,
+    ...tiaohouEffects.factRefs,
+    ...bingyakEffects.factRefs,
+    ...tongguanEffects.factRefs,
   ])].sort();
   return {
     status: 'resolved',
     layer,
     rootObservation: rootObservation(layer, pillars, relations, rootSupport),
+    actualEffects,
+    patternEffects,
+    fuyiEffects,
+    tiaohouEffects,
+    bingyakEffects,
+    tongguanEffects,
+    finalIntegration: assessFinalTemporalIntegration(scenario,[layer],{actual:actualEffects,pattern:patternEffects,fuyi:fuyiEffects,tiaohou:tiaohouEffects,bingyak:bingyakEffects,tongguan:tongguanEffects,settlement:settlementEffects}),
     stemSettlementEffects: settlementEffects,
     branchQualifiers,
     natalStructuralRelations: relations,
@@ -996,19 +1058,22 @@ function analyzeLayer(
         temporalCandidateImpacts: methodEffects.find((item) => item.method === 'tiaohou')
           ?.candidateEffects.map((item) => item.impact) ?? [],
         requirementRecomputed: false,
+        timeEffects: tiaohouEffects,
       },
       diseaseAndRescue: {
         baselineStatus: scenario.bingyakUse.status,
         temporalCandidateImpacts: methodEffects.find((item) => item.method === 'bingyak')
           ?.candidateEffects.map((item) => item.impact) ?? [],
-        diseaseStateChange: 'not_adjudicated',
-        rescueStateChange: 'not_adjudicated',
+        diseaseStateChange: bingyakEffects.summary.diseaseStateChange,
+        rescueStateChange: bingyakEffects.summary.rescueStateChange,
+        timeEffects: bingyakEffects,
       },
       mediation: {
         baselineStatus: scenario.tongguanUse.status,
         temporalCandidateImpacts: methodEffects.find((item) => item.method === 'tongguan')
           ?.candidateEffects.map((item) => item.impact) ?? [],
         formationOrCollapse: 'not_adjudicated',
+        timeEffects: tongguanEffects,
       },
     },
     evidence: {
@@ -1153,6 +1218,7 @@ function crossLayerInteraction(
   left: ExpertTemporalPillarLayerV1,
   right: ExpertTemporalPillarLayerV1,
   scenario: Scenario,
+  seasonalLayer?: ExpertTemporalPillarLayerV1,
 ): ExpertTemporalCrossLayerInteractionV1 {
   const relations = crossLayerStructuralRelations(left, right, natalPillars(scenario));
   const stemSettlementEffects = stemSettlementEffectsForSources(snapshot, targetYear, [
@@ -1181,6 +1247,14 @@ function crossLayerInteraction(
       branch: right.pillar.branch.value,
     },
   ]);
+  const activeInterval = intersectTemporalLayers([left, right]);
+  const actualEffects = activeInterval.status === 'overlap'
+    ? assessTemporalActualEffects(scenario, [left, right], stemSettlementEffects) : null;
+  const patternEffects = actualEffects === null ? null : assessTemporalPatternEffects(scenario, [left, right], actualEffects);
+  const fuyiEffects = actualEffects === null ? null : assessTemporalFuyiEffects(scenario, [left, right], actualEffects);
+  const tiaohouEffects = actualEffects === null ? null : assessTemporalTiaohouEffects(scenario, [left, right], actualEffects, seasonalLayer);
+  const bingyakEffects = actualEffects === null ? null : assessTemporalBingyakEffects(scenario, [left, right], actualEffects);
+  const tongguanEffects = actualEffects === null ? null : assessTemporalTongguanEffects(scenario, [left, right], actualEffects, stemSettlementEffects, {pattern:patternEffects,fuyi:fuyiEffects,tiaohou:tiaohouEffects,bingyak:bingyakEffects});
   return {
     interactionId: stableId('temporal_cross_layer', {
       leftLayerId: left.layerId,
@@ -1193,6 +1267,14 @@ function crossLayerInteraction(
     rightLayerId: right.layerId,
     leftLayer: left.layer,
     rightLayer: right.layer,
+    activeInterval,
+    actualEffects,
+    patternEffects,
+    fuyiEffects,
+    tiaohouEffects,
+    bingyakEffects,
+    tongguanEffects,
+    finalIntegration: assessFinalTemporalIntegration(scenario,[left,right],{actual:actualEffects,pattern:patternEffects,fuyi:fuyiEffects,tiaohou:tiaohouEffects,bingyak:bingyakEffects,tongguan:tongguanEffects,settlement:stemSettlementEffects}),
     stemElementRelation: elementRelation(left.pillar.stem.element, right.pillar.stem.element),
     stemSettlementEffects,
     branchQualifiers,
@@ -1266,19 +1348,20 @@ function dayunLayer(
 function annualLayer(
   snapshot: CanonicalSajuSnapshot,
   facts: ReturnType<typeof buildAnnualInterpretationFacts>,
+  effective?: {start:string;endExclusive:string},
 ): ExpertTemporalPillarLayerV1 {
   const pillar = pillarFact(facts.annualPillar.stem, facts.annualPillar.branch);
   return {
-    layerId: stableId('annual_layer', { snapshotId: snapshot.snapshotId, year: facts.targetYear, pillar }),
+    layerId: stableId('annual_layer', { snapshotId: snapshot.snapshotId, year: facts.targetYear, pillar, ...(effective===undefined?{}:{effective}) }),
     layer: 'annual',
     periodKey: 'annual:' + facts.targetYear,
-    startLocalDateTime: String(facts.targetYear).padStart(4, '0') + '-01-01T00:00',
-    endExclusiveLocalDateTime: String(facts.targetYear + 1).padStart(4, '0') + '-01-01T00:00',
+    startLocalDateTime: effective?.start??String(facts.targetYear).padStart(4, '0') + '-01-01T00:00',
+    endExclusiveLocalDateTime: effective?.endExclusive??String(facts.targetYear + 1).padStart(4, '0') + '-01-01T00:00',
     pillar,
     tenGod: facts.annualStemTenGod,
     hiddenStems: getHiddenStemMembership(pillar.branch.value),
     temporalStemRootedInOwnBranch: getHiddenStemMembership(pillar.branch.value).includes(pillar.stem.value),
-    sourceFactRefs: ['annualFacts.annualPillar', 'annualFacts.annualStemTenGod', 'annualFacts.annualBranchRelations'],
+    sourceFactRefs: ['annualFacts.annualPillar', 'annualFacts.annualStemTenGod', 'annualFacts.annualBranchRelations', ...(effective===undefined?[]:['temporalFacts.solarYearWindow'])],
   };
 }
 
@@ -1351,15 +1434,36 @@ function validateInput(input: {
   }
 }
 
-export function buildExpertTemporalIntegratedYongshin(input: {
+export interface ExpertTemporalIntegratedInput {
   snapshot: CanonicalSajuSnapshot;
   assessment: ExpertNatalResearchAssessment;
   targetYear: number;
   targetMonth: number;
   referenceDateTime: string;
-}): ExpertTemporalIntegratedYongshinV1 {
+}
+/** The original calendar-year contract is preserved. The chronology adapter
+ * opts into the same engines with an exact, existing solar-term year interval. */
+export function buildExpertTemporalIntegratedYongshin(input:ExpertTemporalIntegratedInput):ExpertTemporalIntegratedYongshinV1 {
+  return buildTemporalIntegrationForAnnualWindow(input);
+}
+export function buildExpertTemporalSolarYearIntegration(input:ExpertTemporalIntegratedInput,effectiveAnnualYear:number):ExpertTemporalIntegratedYongshinV1 {
   validateInput(input);
-  const annualRequest = requestFor('annual', input.targetYear, input.targetMonth, input.referenceDateTime);
+  if(effectiveAnnualYear!==input.targetYear&&effectiveAnnualYear!==input.targetYear-1)throw new RangeError('Solar year must be the current or previous civil year.');
+  if(effectiveAnnualYear<1800||effectiveAnnualYear>=2300)throw new RangeError('Both Ipchun boundaries must be within existing calculation coverage.');
+  const ipchun=(year:number)=>{
+    const context=buildTemporalReadingContext(requestFor('monthly',year,2,input.referenceDateTime));
+    if(context===undefined||context.scope!=='monthly')throw new Error('February context unavailable.');
+    const boundary=buildMonthlyInterpretationFacts(input.snapshot,context).jeolBoundary;
+    if(boundary.index!==2)throw new Error('Expected existing Ipchun boundary.');
+    return boundary;
+  };
+  const startBoundary=ipchun(effectiveAnnualYear),endBoundary=ipchun(effectiveAnnualYear+1);
+  return buildTemporalIntegrationForAnnualWindow(input,{year:effectiveAnnualYear,start:startBoundary.at,endExclusive:endBoundary.at,startBoundary,endBoundary});
+}
+function buildTemporalIntegrationForAnnualWindow(input:ExpertTemporalIntegratedInput,effective?:NonNullable<ExpertTemporalIntegratedYongshinV1['temporalFacts']['solarYearWindow']>):ExpertTemporalIntegratedYongshinV1 {
+  validateInput(input);
+  const evaluationYear=effective?.year??input.targetYear;
+  const annualRequest = requestFor('annual', evaluationYear, input.targetMonth, input.referenceDateTime);
   const monthlyRequest = requestFor('monthly', input.targetYear, input.targetMonth, input.referenceDateTime);
   const annualContext = buildTemporalReadingContext(annualRequest);
   if (annualContext === undefined || annualContext.scope !== 'annual') {
@@ -1372,7 +1476,7 @@ export function buildExpertTemporalIntegratedYongshin(input: {
   }
   const monthlyFacts = buildMonthlyInterpretationFacts(input.snapshot, monthlyContext);
   const dayunContext = resolveDayunTemporalContext(input.snapshot, input.targetYear);
-  const annualPillar = annualLayer(input.snapshot, annualFacts);
+  const annualPillar = annualLayer(input.snapshot, annualFacts,effective);
   const dayunLayers = dayunContext.status === 'resolved'
     ? dayunContext.segments.map((segment) => dayunLayer(input.snapshot, segment))
     : [];
@@ -1381,17 +1485,17 @@ export function buildExpertTemporalIntegratedYongshin(input: {
   );
   const scenarios: ExpertTemporalIntegratedYongshinScenarioV1[] = input.assessment.scenarios.map((scenario) => {
     const dayunAnalyses = dayunLayers.map((layer) =>
-      analyzeLayer(input.snapshot, input.targetYear, layer, scenario),
+      analyzeLayer(input.snapshot, evaluationYear, layer, scenario),
     );
-    const annualAnalysis = analyzeLayer(input.snapshot, input.targetYear, annualPillar, scenario);
+    const annualAnalysis = analyzeLayer(input.snapshot, evaluationYear, annualPillar, scenario);
     const monthlyAnalyses = monthlyLayers.map((layer) =>
-      analyzeLayer(input.snapshot, input.targetYear, layer, scenario),
+      analyzeLayer(input.snapshot, evaluationYear, layer, scenario, layer),
     );
     const dayunAnnualInteractions = dayunAnalyses.map((analysis) =>
-      crossLayerInteraction(input.snapshot, input.targetYear, analysis.layer, annualPillar, scenario),
+      crossLayerInteraction(input.snapshot, evaluationYear, analysis.layer, annualPillar, scenario),
     );
     const annualMonthlyInteractions = monthlyAnalyses.map((analysis) =>
-      crossLayerInteraction(input.snapshot, input.targetYear, annualPillar, analysis.layer, scenario),
+      crossLayerInteraction(input.snapshot, evaluationYear, annualPillar, analysis.layer, scenario, analysis.layer),
     );
     const claims = methodClaims(scenario);
     const timepoints: ExpertTemporalTimepointSynthesisV1[] = [];
@@ -1406,7 +1510,27 @@ export function buildExpertTemporalIntegratedYongshin(input: {
             .filter((item) => item.rightLayerId === monthlyAnalysis.layer.layerId)
             .map((item) => item.interactionId),
         ];
+        const activeLayers = [...(dayunAnalysis === undefined ? [] : [dayunAnalysis.layer]), annualPillar, monthlyAnalysis.layer];
+        const activeInterval = intersectTemporalLayers(activeLayers);
+        const jointSettlement = stemSettlementEffectsForSources(input.snapshot, evaluationYear, activeLayers.map(layer => ({
+          layer: layer.layer, periodKey: layer.periodKey, stem: layer.pillar.stem.value, element: layer.pillar.stem.element,
+        })));
+        const actualEffects = activeInterval.status === 'overlap'
+          ? assessTemporalActualEffects(scenario, activeLayers, jointSettlement) : null;
+        const patternEffects = actualEffects === null ? null : assessTemporalPatternEffects(scenario, activeLayers, actualEffects);
+        const fuyiEffects = actualEffects === null ? null : assessTemporalFuyiEffects(scenario, activeLayers, actualEffects);
+        const tiaohouEffects = actualEffects === null ? null : assessTemporalTiaohouEffects(scenario, activeLayers, actualEffects, monthlyAnalysis.layer);
+        const bingyakEffects = actualEffects === null ? null : assessTemporalBingyakEffects(scenario, activeLayers, actualEffects);
+        const tongguanEffects = actualEffects === null ? null : assessTemporalTongguanEffects(scenario, activeLayers, actualEffects, jointSettlement, {pattern:patternEffects,fuyi:fuyiEffects,tiaohou:tiaohouEffects,bingyak:bingyakEffects});
         timepoints.push({
+          activeInterval,
+          actualEffects,
+          patternEffects,
+          fuyiEffects,
+          tiaohouEffects,
+          bingyakEffects,
+          tongguanEffects,
+          finalIntegration: assessFinalTemporalIntegration(scenario,activeLayers,{actual:actualEffects,pattern:patternEffects,fuyi:fuyiEffects,tiaohou:tiaohouEffects,bingyak:bingyakEffects,tongguan:tongguanEffects,settlement:jointSettlement}),
           timepointId: stableId('temporal_timepoint', {
             snapshotId: input.snapshot.snapshotId,
             scenarioRef: scenario.scenarioRef,
@@ -1426,6 +1550,9 @@ export function buildExpertTemporalIntegratedYongshin(input: {
         });
       }
     }
+    const finalIntegrations=[...dayunAnalyses,annualAnalysis,...monthlyAnalyses,...dayunAnnualInteractions,...annualMonthlyInteractions,...timepoints].map(item=>item.finalIntegration);
+    const finalPublications=finalIntegrations.flatMap(item=>[...item.methodPublications,{claim:item.claim,index:item.index}]);
+    const separatedRelations=compareSeparatedFinalScopes(timepoints.map(item=>item.finalIntegration));
     return {
       ...(scenario.scenarioRef === undefined ? {} : { scenarioRef: scenario.scenarioRef }),
       status: dayunContext.status === 'resolved' ? 'resolved' : 'partial',
@@ -1441,6 +1568,36 @@ export function buildExpertTemporalIntegratedYongshin(input: {
       },
       natalClaims: claims,
       natalEvidence: methodEvidence(scenario),
+      temporalClaims: [...new Map([
+        ...finalPublications,
+        ...dayunAnalyses.map((item) => item.bingyakEffects),
+        ...dayunAnalyses.map((item) => item.tongguanEffects),
+        annualAnalysis.bingyakEffects,
+        annualAnalysis.tongguanEffects,
+        ...monthlyAnalyses.map((item) => item.bingyakEffects),
+        ...monthlyAnalyses.map((item) => item.tongguanEffects),
+        ...dayunAnnualInteractions.flatMap((item) => item.bingyakEffects === null ? [] : [item.bingyakEffects]),
+        ...dayunAnnualInteractions.flatMap((item) => item.tongguanEffects === null ? [] : [item.tongguanEffects]),
+        ...annualMonthlyInteractions.flatMap((item) => item.bingyakEffects === null ? [] : [item.bingyakEffects]),
+        ...annualMonthlyInteractions.flatMap((item) => item.tongguanEffects === null ? [] : [item.tongguanEffects]),
+        ...timepoints.flatMap((item) => item.bingyakEffects === null ? [] : [item.bingyakEffects]),
+        ...timepoints.flatMap((item) => item.tongguanEffects === null ? [] : [item.tongguanEffects]),
+      ].map((item) => [item.claim.claimId, item.claim])).values()],
+      temporalEvidence: [...new Map([
+        ...finalPublications,
+        ...dayunAnalyses.map((item) => item.bingyakEffects),
+        ...dayunAnalyses.map((item) => item.tongguanEffects),
+        annualAnalysis.bingyakEffects,
+        annualAnalysis.tongguanEffects,
+        ...monthlyAnalyses.map((item) => item.bingyakEffects),
+        ...monthlyAnalyses.map((item) => item.tongguanEffects),
+        ...dayunAnnualInteractions.flatMap((item) => item.bingyakEffects === null ? [] : [item.bingyakEffects]),
+        ...dayunAnnualInteractions.flatMap((item) => item.tongguanEffects === null ? [] : [item.tongguanEffects]),
+        ...annualMonthlyInteractions.flatMap((item) => item.bingyakEffects === null ? [] : [item.bingyakEffects]),
+        ...annualMonthlyInteractions.flatMap((item) => item.tongguanEffects === null ? [] : [item.tongguanEffects]),
+        ...timepoints.flatMap((item) => item.bingyakEffects === null ? [] : [item.bingyakEffects]),
+        ...timepoints.flatMap((item) => item.tongguanEffects === null ? [] : [item.tongguanEffects]),
+      ].map((item) => [item.index.claimId, item.index])).values()],
       dayun: {
         status: dayunContext.status,
         ...(dayunContext.status === 'resolved'
@@ -1453,6 +1610,7 @@ export function buildExpertTemporalIntegratedYongshin(input: {
       dayunAnnualInteractions,
       annualMonthlyInteractions,
       timepoints,
+      separatedRelations,
       finalJudgment: {
         status: 'research_observation_only',
         netFortunePolarity: 'not_assigned',
@@ -1467,6 +1625,36 @@ export function buildExpertTemporalIntegratedYongshin(input: {
   const sourceRefs = [...new Set([
     ...allEvidence.flatMap((item) => item.sourceRefs),
     ...scenarios.flatMap((scenario) => [
+      ...scenario.annual.patternEffects.sourceRefs,
+      ...scenario.annual.fuyiEffects.sourceRefs,
+      ...scenario.annual.tiaohouEffects.sourceRefs,
+      ...scenario.annual.bingyakEffects.sourceRefs,
+      ...scenario.annual.tongguanEffects.sourceRefs,
+      ...scenario.monthly.flatMap((layer) => layer.patternEffects.sourceRefs),
+      ...scenario.monthly.flatMap((layer) => layer.fuyiEffects.sourceRefs),
+      ...scenario.monthly.flatMap((layer) => layer.tiaohouEffects.sourceRefs),
+      ...scenario.monthly.flatMap((layer) => layer.bingyakEffects.sourceRefs),
+      ...scenario.monthly.flatMap((layer) => layer.tongguanEffects.sourceRefs),
+      ...scenario.dayun.layers.flatMap((layer) => layer.patternEffects.sourceRefs),
+      ...scenario.dayun.layers.flatMap((layer) => layer.fuyiEffects.sourceRefs),
+      ...scenario.dayun.layers.flatMap((layer) => layer.tiaohouEffects.sourceRefs),
+      ...scenario.dayun.layers.flatMap((layer) => layer.bingyakEffects.sourceRefs),
+      ...scenario.dayun.layers.flatMap((layer) => layer.tongguanEffects.sourceRefs),
+      ...scenario.timepoints.flatMap((timepoint) => timepoint.patternEffects?.sourceRefs ?? []),
+      ...scenario.timepoints.flatMap((timepoint) => timepoint.fuyiEffects?.sourceRefs ?? []),
+      ...scenario.timepoints.flatMap((timepoint) => timepoint.tiaohouEffects?.sourceRefs ?? []),
+      ...scenario.timepoints.flatMap((timepoint) => timepoint.bingyakEffects?.sourceRefs ?? []),
+      ...scenario.timepoints.flatMap((timepoint) => timepoint.tongguanEffects?.sourceRefs ?? []),
+      ...scenario.dayunAnnualInteractions.flatMap((interaction) => interaction.patternEffects?.sourceRefs ?? []),
+      ...scenario.dayunAnnualInteractions.flatMap((interaction) => interaction.fuyiEffects?.sourceRefs ?? []),
+      ...scenario.dayunAnnualInteractions.flatMap((interaction) => interaction.tiaohouEffects?.sourceRefs ?? []),
+      ...scenario.dayunAnnualInteractions.flatMap((interaction) => interaction.bingyakEffects?.sourceRefs ?? []),
+      ...scenario.dayunAnnualInteractions.flatMap((interaction) => interaction.tongguanEffects?.sourceRefs ?? []),
+      ...scenario.annualMonthlyInteractions.flatMap((interaction) => interaction.patternEffects?.sourceRefs ?? []),
+      ...scenario.annualMonthlyInteractions.flatMap((interaction) => interaction.fuyiEffects?.sourceRefs ?? []),
+      ...scenario.annualMonthlyInteractions.flatMap((interaction) => interaction.tiaohouEffects?.sourceRefs ?? []),
+      ...scenario.annualMonthlyInteractions.flatMap((interaction) => interaction.bingyakEffects?.sourceRefs ?? []),
+      ...scenario.annualMonthlyInteractions.flatMap((interaction) => interaction.tongguanEffects?.sourceRefs ?? []),
       ...scenario.annual.natalStructuralRelations.flatMap((item) => item.sourceIds),
       ...scenario.monthly.flatMap((layer) => layer.natalStructuralRelations.flatMap((item) => item.sourceIds)),
       ...scenario.dayun.layers.flatMap((layer) => layer.natalStructuralRelations.flatMap((item) => item.sourceIds)),
@@ -1493,6 +1681,36 @@ export function buildExpertTemporalIntegratedYongshin(input: {
     'monthlyFacts.segments.before_jeol',
     'monthlyFacts.segments.after_jeol',
     ...allEvidence.flatMap((item) => item.factRefs),
+    ...scenarios.flatMap((scenario) => [
+      ...scenario.annual.patternEffects.factRefs,
+      ...scenario.annual.fuyiEffects.factRefs,
+      ...scenario.annual.tiaohouEffects.factRefs,
+      ...scenario.annual.bingyakEffects.factRefs,
+      ...scenario.annual.tongguanEffects.factRefs,
+      ...scenario.monthly.flatMap((layer) => layer.patternEffects.factRefs),
+      ...scenario.monthly.flatMap((layer) => layer.fuyiEffects.factRefs),
+      ...scenario.monthly.flatMap((layer) => layer.tiaohouEffects.factRefs),
+      ...scenario.monthly.flatMap((layer) => layer.bingyakEffects.factRefs),
+      ...scenario.monthly.flatMap((layer) => layer.tongguanEffects.factRefs),
+      ...scenario.dayun.layers.flatMap((layer) => layer.patternEffects.factRefs),
+      ...scenario.dayun.layers.flatMap((layer) => layer.fuyiEffects.factRefs),
+      ...scenario.dayun.layers.flatMap((layer) => layer.tiaohouEffects.factRefs),
+      ...scenario.dayun.layers.flatMap((layer) => layer.bingyakEffects.factRefs),
+      ...scenario.dayun.layers.flatMap((layer) => layer.tongguanEffects.factRefs),
+      ...scenario.timepoints.flatMap((timepoint) => timepoint.patternEffects?.factRefs ?? []),
+      ...scenario.timepoints.flatMap((timepoint) => timepoint.fuyiEffects?.factRefs ?? []),
+      ...scenario.timepoints.flatMap((timepoint) => timepoint.tiaohouEffects?.factRefs ?? []),
+      ...scenario.timepoints.flatMap((timepoint) => timepoint.bingyakEffects?.factRefs ?? []),
+      ...scenario.timepoints.flatMap((timepoint) => timepoint.tongguanEffects?.factRefs ?? []),
+      ...scenario.dayunAnnualInteractions.flatMap((interaction) => interaction.fuyiEffects?.factRefs ?? []),
+      ...scenario.dayunAnnualInteractions.flatMap((interaction) => interaction.tiaohouEffects?.factRefs ?? []),
+      ...scenario.dayunAnnualInteractions.flatMap((interaction) => interaction.bingyakEffects?.factRefs ?? []),
+      ...scenario.dayunAnnualInteractions.flatMap((interaction) => interaction.tongguanEffects?.factRefs ?? []),
+      ...scenario.annualMonthlyInteractions.flatMap((interaction) => interaction.fuyiEffects?.factRefs ?? []),
+      ...scenario.annualMonthlyInteractions.flatMap((interaction) => interaction.tiaohouEffects?.factRefs ?? []),
+      ...scenario.annualMonthlyInteractions.flatMap((interaction) => interaction.bingyakEffects?.factRefs ?? []),
+      ...scenario.annualMonthlyInteractions.flatMap((interaction) => interaction.tongguanEffects?.factRefs ?? []),
+    ]),
   ])].sort();
   return {
     schemaVersion: 'myeongha-expert-temporal-integrated-yongshin-v1',
@@ -1526,11 +1744,13 @@ export function buildExpertTemporalIntegratedYongshin(input: {
       dayun: dayunContext,
       annual: annualFacts,
       monthly: monthlyFacts,
+      ...(effective===undefined?{}:{solarYearWindow:effective}),
     },
     scenarios,
     evidence: {
       sourceRefs,
       factRefs,
+      temporalClaimIds: scenarios.flatMap((scenario) => scenario.temporalClaims.map((claim) => claim.claimId)),
       ruleRef: EXPERT_TEMPORAL_INTEGRATED_YONGSHIN_V1_REF,
     },
   };
