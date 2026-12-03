@@ -13,14 +13,15 @@ const hex=/^[a-f0-9]{64}$/;
 
 // Preorder identity assignment identical to the original native graph encoder.
 // Only references to original objects are retained, not a second graph of token objects.
-export function* nativeGraphLines(value){
+export function* nativeGraphLines(value,{sortKeys=true}={}){
+ const keys=v=>sortKeys?Object.keys(v).sort():Object.keys(v);
  const seen=new WeakMap(),objects=[];
  function visit(v){
   if(v===null||typeof v!=='object'||seen.has(v))return;
   seen.set(v,objects.length);objects.push(v);
   if(Array.isArray(v)){for(let i=0;i<v.length;i++)if(Object.hasOwn(v,i))visit(v[i]);}
   else if(v instanceof Date){/* Date has no child tokens. */}
-  else if(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null){for(const k of Object.keys(v).sort())visit(v[k]);}
+  else if(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null){for(const k of keys(v))visit(v[k]);}
   else throw TypeError('Unsupported native graph object '+v.constructor?.name);
  }
  function token(v){
@@ -36,7 +37,7 @@ export function* nativeGraphLines(value){
   let n;
   if(Array.isArray(v))n=['array',Array.from({length:v.length},(_,i)=>Object.hasOwn(v,i)?token(v[i]):['hole'])];
   else if(v instanceof Date)n=['date',v.toISOString()];
-  else n=['object',Object.keys(v).sort().map(k=>[k,token(v[k])])];
+  else n=['object',keys(v).map(k=>[k,token(v[k])])];
   yield JSON.stringify(n)+'\n';
  }
 }
@@ -47,7 +48,7 @@ export function* nativeArchiveChunks(value){
  if(lines.length)yield Buffer.from(lines.join(''),'utf8');
 }
 function writeNew(path,data){writeFileSync(path,data,{flag:'wx',mode:0o600})}
-export function encodeStoredArchive(value,directory,observe=()=>{}){
+export function encodeStoredArchive(value,directory,observe=()=>{},options={}){
  mkdirSync(directory,{recursive:false,mode:0o700});
  const descriptors=[];let lines=[],length=0,total=0,compressedBytes=0;
  const h=createHash('sha256');
@@ -58,7 +59,7 @@ export function encodeStoredArchive(value,directory,observe=()=>{}){
   descriptors.push({name,length:part.length,compressedLength:z.length,sha256:sha(part),lineCount:lines.length});
   h.update(part);total+=part.length;compressedBytes+=z.length;lines=[];length=0;
  }
- for(const line of nativeGraphLines(value)){
+ for(const line of nativeGraphLines(value,options)){
   const n=Buffer.byteLength(line);if(length+n>1024*1024)flush();lines.push(line);length+=n;
   if(descriptors.length===1&&lines.length===1)observe('stored-first-part');
  }

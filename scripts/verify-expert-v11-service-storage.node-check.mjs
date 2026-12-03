@@ -31,6 +31,7 @@ test('streaming source digest matches v3 canonical JSON including sparse arrays 
  delete v.a[0];assert.equal(hashCanonicalJson(v),hash(legacyCanonical(v)));
  const large={rows:Array.from({length:1000},(_,i)=>({id:i,text:'근거😀'.repeat(100),refs:['b','a']}))};
  assert.equal(hashCanonicalJson(large),hash(legacyCanonical(large)));
+ const dir=mkdtempSync(join(tmpdir(),'expert-source-order-'));try{const raw=encodeStoredArchive(large,join(dir,'source'),()=>{},{sortKeys:false});const {graph}=openPagedNativeGraph(raw);const restored=graph.decode(graph.rootField([]));assert.equal(JSON.stringify(restored),JSON.stringify(large));assert.equal(hashCanonicalJson(restored),hashCanonicalJson(large))}finally{rmSync(dir,{recursive:true,force:true})}
 });
 test('disk packet store preserves physical packet set, bounds and missing packet detection',()=>{
  const dir=mkdtempSync(join(tmpdir(),'expert-packets-codec-'));

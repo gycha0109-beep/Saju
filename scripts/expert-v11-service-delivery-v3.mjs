@@ -215,7 +215,7 @@ async function generate(q,t,a,signingKey,reserveAttempt,directory){
  const payload={...sourcePayload(q,t,a,source,opened?.hash),directoryRoot:built.directoryRoot,indexRoot:built.indexRoot};
  const receipt={payload,signature:signature(DOMAIN,payload,signingKey)};profile('receipt-signed');
  check(bytes(receipt)<=MAX_DELIVERY_BYTES,'RECEIPT_OVER_LIMIT');
- if(directory){const start=performance.now();built.packets.seal();encodeStoredArchive(source.readerSource,join(directory,'source'),stage=>profile('source-'+stage));writeFileSync(join(directory,'receipt.json'),JSON.stringify(receipt),{flag:'wx',mode:0o600});profile('stored-delivery-sealed');profile('stored-persistence-'+Math.round(performance.now()-start)+'ms')}
+ if(directory){const start=performance.now();built.packets.seal();encodeStoredArchive(source.readerSource,join(directory,'source'),stage=>profile('source-'+stage),{sortKeys:false});writeFileSync(join(directory,'receipt.json'),JSON.stringify(receipt),{flag:'wx',mode:0o600});profile('stored-delivery-sealed');profile('stored-persistence-'+Math.round(performance.now()-start)+'ms')}
  return {archive:{raw:source.raw,readerSource:source.readerSource},delivery:{receipt,packets:built.packets,domainPackets:built.domainPackets,chapterPackets:built.chapterPackets},metrics:{...source.metrics,deliveryMs:performance.now()-start-source.metrics.prepareMs-source.metrics.interpretMs-source.metrics.archiveMs,logicalPacketCount:built.logicalPacketCount}};
 }
 export function verifyServiceReceipt(receipt,q,t,a){
