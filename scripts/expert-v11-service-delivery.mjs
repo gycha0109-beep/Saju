@@ -23,8 +23,8 @@ export function readNativeGraph(raw){
  return openNativeGraph(JSON.parse(raw.toString('utf8')));
 }
 export function openNativeGraph(graph){
- check(graph.version==='native-object-graph-v1'&&Array.isArray(graph.nodes),'Invalid native graph');
- const node=t=>t?.[0]==='ref'?graph.nodes[t[1]]:t;
+ check(graph.version==='native-object-graph-v1'&&(Array.isArray(graph.nodes)||typeof graph.getNode==='function'),'Invalid native graph');
+ const node=t=>t?.[0]==='ref'?(graph.getNode?graph.getNode(t[1]):graph.nodes[t[1]]):t;
  const child=(t,k)=>{const n=node(t);return n?.[0]==='object'?n[1].find(x=>x[0]===k)?.[1]:n?.[0]==='array'&&Number.isInteger(k)?n[1][k]:undefined;};
  const at=(t,path)=>path.reduce((x,k)=>child(x,k),t);
  const list=t=>node(t)?.[0]==='array'?node(t)[1]:[];
@@ -59,11 +59,11 @@ export function openNativeGraph(graph){
  return {node,child,at,list,scalar,present,claim,field,review,decode,responseField,rootField:path=>at(graph.root,path)};
 }
 
-export function buildPacketSet(readerSource,raw,{logical=false,nativeGraph,archiveDigest}={}){
+export function buildPacketSet(readerSource,raw,{logical=false,nativeGraph,archiveDigest,packetSink}={}){
  const graph=nativeGraph??readNativeGraph(raw);
  const byRole={subject:new Map(readerSource.evidence.subject.map(x=>[x.claimId,x])),target:new Map(readerSource.evidence.target.map(x=>[x.claimId,x]))};
  const archiveHash=archiveDigest??rawDigest(raw);
- const packets=new Map(),metadataHashes=new Map();
+ const packets=packetSink??new Map(),metadataHashes=new Map();
  function put(packet){
   const hash=digest(packet);check(logical||bytes(packet)<=MAX_DELIVERY_BYTES,'Delivery packet exceeds 128KiB: '+packet.kind);
   packets.set(hash,packet);return hash;

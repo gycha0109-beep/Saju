@@ -54,7 +54,8 @@
     "scripts/expert-v11-service-delivery.d.mts",
     "scripts/expert-v11-service-handoff.mjs",
     "scripts/expert-v11-service-delivery-v3.mjs",
-    "scripts/expert-v11-service-delivery-v3.d.mts"
+    "scripts/expert-v11-service-delivery-v3.d.mts",
+    "scripts/expert-v11-service-storage.mjs"
   ],
   "engines": {
     "node": ">=24 <25"

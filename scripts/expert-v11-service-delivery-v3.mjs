@@ -6,7 +6,9 @@ import process from 'node:process';
 import console from 'node:console';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
-import {dirname} from 'node:path';
+import {dirname,join} from 'node:path';
+import {mkdirSync,writeFileSync,readFileSync} from 'node:fs';
+import {encodeStoredArchive,openStoredArchive,archiveParts,openPagedNativeGraph,DiskPacketMap} from './expert-v11-service-storage.mjs';
 import {executeUnsignedExpertSource,verifySourceStructure,buildNativeGraph} from './expert-v11-service-handoff.mjs';
 import {buildPacketSet,createPacketReader,graphFieldToken,selectedRefs,openNativeGraph,MAX_DELIVERY_BYTES} from './expert-v11-service-delivery.mjs';
 import {expertProductChapterRegistry} from '../dist/reading/expert-reading-registry.js';
@@ -67,7 +69,7 @@ function assertRuntime(t){
  const cwd=dirname(fileURLToPath(import.meta.url));
  const git=(...args)=>execFileSync("git",["-C",cwd,...args],{encoding:"utf8",timeout:10000}).trim();
  check(git("rev-parse","HEAD")===t.engineCommit,"RUNTIME_COMMIT_MISMATCH");
- check(!git("status","--porcelain","--untracked-files=normal","--","../src","../package.json","../package-lock.json","expert-v11-service-handoff.mjs","expert-v11-service-delivery.mjs","expert-v11-service-delivery-v3.mjs"),"RUNTIME_SOURCE_DIRTY");
+ check(!git("status","--porcelain","--untracked-files=normal","--","../src","../package.json","../package-lock.json","expert-v11-service-handoff.mjs","expert-v11-service-delivery.mjs","expert-v11-service-delivery-v3.mjs","expert-v11-service-storage.mjs"),"RUNTIME_SOURCE_DIRTY");
 }
 function claims(q,t){return {version:SERVICE_REQUEST_VERSION,authority:'isolated_test_only',issuer:t.requestAuthorityId,audience:t.issuer,keyId:t.requestKeyId,engineCommit:t.engineCommit,engineVersion:t.engineVersion,requestId:q.requestId,attemptId:q.attemptId,requestHash:digest(q),officialIssueAuthorized:false,maySell:false}}
 export function authorizeServiceRequest(q,t,key){
@@ -82,8 +84,7 @@ export function verifyServiceAuthorization(q,t,a){
 // Every physical packet, including index nodes and split scalar values, is <=128 KiB.
 // The content-addressed tree is independent from the old logical packet layout.
 const CHUNK=90*1024,FANOUT=256;
-export function createPacketTransport(){
- const packets=new Map();
+export function createPacketTransport(packets=new Map()){
  function put(v){check(bytes(v)<=MAX_DELIVERY_BYTES,'PHYSICAL_PACKET_OVER_LIMIT');const h=digest(v);packets.set(h,v);return h}
  function tree(items,kind){
   let layer=[];for(let i=0;i<items.length;i+=FANOUT)layer.push(put({kind:kind+'-leaf',items:items.slice(i,i+FANOUT)}));
@@ -102,9 +103,10 @@ export function createPacketTransport(){
   const raw=Buffer.from(JSON.stringify(v),'utf8'),z=gzipSync(raw,{level:1});
   return z.length<raw.length?put({kind:'logical-gzip',root:blob(z),length:raw.length,sha256:rawDigest(raw)}):blob(raw);
  }
- function index(map){return tree([...map].sort(([a],[b])=>a.localeCompare(b)).map(([h,v])=>[h,logical(v)]),'index')}
+ function indexRefs(map){return tree([...map].sort(([a],[b])=>a.localeCompare(b)),'index')}
+ function index(map){return indexRefs(new Map([...map].map(([h,v])=>[h,logical(v)])))}
  function archiveParts(raw){return put({kind:'archive-parts',encoding:raw.encoding,byteLength:raw.byteLength,sha256:hashServiceArchive(raw),parts:tree(raw.parts.map(blob),'archive-parts')})}
- return {packets,put,blob,logical,index,archiveParts,readOwnBlob:root=>openTransport(h=>packets.get(h)).blob(root)};
+ return {packets,put,blob,logical,index,indexRefs,archiveParts,readOwnBlob:root=>openTransport(h=>packets.get(h)).blob(root)};
 }
 function openTransport(read){
  const visited=new Set();
@@ -138,12 +140,13 @@ export function encodeServiceArchive(value){
  flush();profile('archive-serialized');return {encoding:ARCHIVE_ENCODING,parts,byteLength:total};
 }
 export function hashServiceArchive(raw){
- check(raw?.encoding===ARCHIVE_ENCODING&&Array.isArray(raw.parts)&&raw.parts.length>0&&Number.isSafeInteger(raw.byteLength),'INVALID_ARCHIVE');
+ check(raw?.encoding===ARCHIVE_ENCODING&&Number.isSafeInteger(raw.byteLength)&&raw.byteLength>0,'INVALID_ARCHIVE');
  const h=createHash('sha256');let n=0;
- for(const part of raw.parts){check(Buffer.isBuffer(part)&&part.length>0,'INVALID_ARCHIVE_PART');h.update(part);n+=part.length}
+ for(const part of archiveParts(raw)){check(Buffer.isBuffer(part)&&part.length>0,'INVALID_ARCHIVE_PART');h.update(part);n+=part.length}
  check(n===raw.byteLength,'ARCHIVE_LENGTH_MISMATCH');return h.digest('hex');
 }
 export function decodeServiceArchive(raw){
+ if(raw.storage==='disk-gzip-v1')return openPagedNativeGraph(raw).graph;
  hashServiceArchive(raw);
  let header=null;const nodes=[];
  for(const part of raw.parts){
@@ -154,8 +157,8 @@ export function decodeServiceArchive(raw){
  check(header&&nodes.length===header.nodeCount,'ARCHIVE_NODE_COUNT_MISMATCH');profile('archive-decoded');return openNativeGraph({version:header.version,root:header.root,nodes});
 }
 
-function sourcePayload(q,t,a,source){
- return {version:SERVICE_DELIVERY_VERSION,authority:'isolated_test_only',issuer:t.issuer,audience:t.audience,keyId:t.keyId,engineCommit:t.engineCommit,engineVersion:t.engineVersion,requestId:q.requestId,attemptId:q.attemptId,requestHash:digest(q),authorizationHash:digest(a),nativeGraphHash:hashServiceArchive(source.raw),readerSourceHash:digest(source.readerSource),officialIssueAuthorized:false,productReleaseAuthorized:false,maySell:false,mayGenerateNewMeaning:false};
+function sourcePayload(q,t,a,source,archiveDigest){
+ return {version:SERVICE_DELIVERY_VERSION,authority:'isolated_test_only',issuer:t.issuer,audience:t.audience,keyId:t.keyId,engineCommit:t.engineCommit,engineVersion:t.engineVersion,requestId:q.requestId,attemptId:q.attemptId,requestHash:digest(q),authorizationHash:digest(a),nativeGraphHash:archiveDigest??hashServiceArchive(source.raw),readerSourceHash:digest(source.readerSource),officialIssueAuthorized:false,productReleaseAuthorized:false,maySell:false,mayGenerateNewMeaning:false};
 }
 
 function verifyPeriodProjection(source,graph){
@@ -183,25 +186,35 @@ function verifyPeriodProjection(source,graph){
  }
 }
 
-function buildDelivery(source){
- const t=createPacketTransport(),nativeGraph=decodeServiceArchive(source.raw);verifyPeriodProjection(source,nativeGraph);profile('period-projection-verified');
- const {directory,packets,domainPackets,chapterPackets}=buildPacketSet(source.readerSource,undefined,{logical:true,nativeGraph,archiveDigest:hashServiceArchive(source.raw)});
- profile('logical-packets-built');const directoryRoot=t.logical(directory),indexRoot=t.index(packets);profile('physical-packets-built');
- return {directoryRoot,indexRoot,packets:t.packets,domainPackets,chapterPackets,logicalPacketCount:packets.size};
+function buildDelivery(source,{packetMap=new Map(),nativeGraph,archiveDigest}={}){
+ const t=createPacketTransport(packetMap);
+ const graph=nativeGraph??decodeServiceArchive(source.raw);
+ const hash=archiveDigest??hashServiceArchive(source.raw);
+ verifyPeriodProjection(source,graph);profile('period-projection-verified');
+ const refs=new Map();
+ const sink={set(h,v){if(!refs.has(h))refs.set(h,t.logical(v))}};
+ const {directory,domainPackets,chapterPackets}=buildPacketSet(source.readerSource,undefined,{logical:true,nativeGraph:graph,archiveDigest:hash,packetSink:sink});
+ profile('logical-packets-built');const directoryRoot=t.logical(directory),indexRoot=t.indexRefs(refs);profile('physical-packets-built');
+ return {directoryRoot,indexRoot,packets:t.packets,domainPackets,chapterPackets,logicalPacketCount:refs.size};
 }
 /** Caller owns durable one-time attempt reservation. A second call with the same attempt must be rejected by the store. */
-export async function generateServiceDelivery(q,t,a,signingKey,reserveAttempt){
+export async function generateServiceDelivery(q,t,a,signingKey,reserveAttempt){return generate(q,t,a,signingKey,reserveAttempt)}
+export async function generateStoredServiceDelivery(q,t,a,signingKey,reserveAttempt,directory){check(typeof directory==="string"&&directory.length>0,"INVALID_STORAGE_DIRECTORY");return generate(q,t,a,signingKey,reserveAttempt,directory)}
+async function generate(q,t,a,signingKey,reserveAttempt,directory){
  q=globalThis.structuredClone(q);a=globalThis.structuredClone(a);t={...t};
  check(verifyServiceAuthorization(q,t,a),'UNAUTHORIZED_SERVICE_REQUEST');
  check(privateKey(signingKey)&&createPublicKey(signingKey).equals(t.verificationKey),'WRONG_DELIVERY_KEY');
  assertRuntime(t);
  check(typeof reserveAttempt==='function'&&await reserveAttempt({requestId:q.requestId,attemptId:q.attemptId,requestHash:digest(q),requesterRef:q.requesterRef})===true,'ATTEMPT_REPLAY_OR_UNAVAILABLE');
- const start=performance.now(),source=executeUnsignedExpertSource(q,{archiveEncoder:encodeServiceArchive,serviceDetails:true,observe:profile});
+ if(directory)mkdirSync(directory,{recursive:false,mode:0o700});
+ const start=performance.now(),source=executeUnsignedExpertSource(q,{archiveEncoder:directory?v=>encodeStoredArchive(v,join(directory,'archive'),profile):encodeServiceArchive,serviceDetails:true,observe:profile});
  check(source.engineVersion===t.engineVersion&&verifySourceStructure(source.readerSource,q),'SOURCE_STRUCTURE_INVALID');
- const built=buildDelivery(source);
- const payload={...sourcePayload(q,t,a,source),directoryRoot:built.directoryRoot,indexRoot:built.indexRoot};
+ const opened=directory?openPagedNativeGraph(source.raw,source.raw.manifest.sha256):null;
+ const built=buildDelivery(source,opened?{packetMap:new DiskPacketMap(join(directory,'packets'),{create:true}),nativeGraph:opened.graph,archiveDigest:opened.hash}:{});
+ const payload={...sourcePayload(q,t,a,source,opened?.hash),directoryRoot:built.directoryRoot,indexRoot:built.indexRoot};
  const receipt={payload,signature:signature(DOMAIN,payload,signingKey)};profile('receipt-signed');
  check(bytes(receipt)<=MAX_DELIVERY_BYTES,'RECEIPT_OVER_LIMIT');
+ if(directory){const start=performance.now();built.packets.seal();writeFileSync(join(directory,'source.json'),JSON.stringify(source.readerSource),{flag:'wx',mode:0o600});writeFileSync(join(directory,'receipt.json'),JSON.stringify(receipt),{flag:'wx',mode:0o600});profile('stored-delivery-sealed');profile('stored-persistence-'+Math.round(performance.now()-start)+'ms')}
  return {archive:{raw:source.raw,readerSource:source.readerSource},delivery:{receipt,packets:built.packets,domainPackets:built.domainPackets,chapterPackets:built.chapterPackets},metrics:{...source.metrics,deliveryMs:performance.now()-start-source.metrics.prepareMs-source.metrics.interpretMs-source.metrics.archiveMs,logicalPacketCount:built.logicalPacketCount}};
 }
 export function verifyServiceReceipt(receipt,q,t,a){
@@ -244,24 +257,40 @@ function openInternal(receipt,q,t,a,read){
  return {store,directory,index,reader,allowedRef,publicReader:{selectChapter,resolveMetadata,periodFrames}};
 }
 export function openServiceDeliveryReader(receipt,q,t,a,read){return openInternal(receipt,q,t,a,read).publicReader}
+export function openStoredServiceArchive(directory){
+ const receipt=JSON.parse(readFileSync(join(directory,'receipt.json'),'utf8'));
+ return {archive:{raw:openStoredArchive(join(directory,'archive')),readerSource:JSON.parse(readFileSync(join(directory,'source.json'),'utf8'))},delivery:{receipt,packets:new DiskPacketMap(join(directory,'packets'))}};
+}
+function verifyArchiveGraph(receipt,packets,archive,q,t,a){
+ check(verifyServiceReceipt(receipt,q,t,a)&&digest(archive.readerSource)===receipt.payload.readerSourceHash&&verifySourceStructure(archive.readerSource,q),'UNVERIFIED_SERVICE_SOURCE');
+ profile('verification-start');
+ const opened=archive.raw.storage==='disk-gzip-v1'?openPagedNativeGraph(archive.raw,receipt.payload.nativeGraphHash):null;
+ if(!opened)check(hashServiceArchive(archive.raw)===receipt.payload.nativeGraphHash,'ARCHIVE_INTEGRITY');
+ const graph=opened?.graph??decodeServiceArchive(archive.raw);
+ const seen=new Set();
+ const sink={get size(){return seen.size},set(h){if(!seen.has(h)){const v=packets.get(h);check(v&&digest(v)===h&&bytes(v)<=MAX_DELIVERY_BYTES,'PACKET_MISSING_OR_TAMPERED');seen.add(h)}return this}};
+ const expected=buildDelivery(archive,{packetMap:sink,nativeGraph:graph,archiveDigest:receipt.payload.nativeGraphHash});profile('verification-rebuilt');
+ check(expected.directoryRoot===receipt.payload.directoryRoot&&expected.indexRoot===receipt.payload.indexRoot&&seen.size===packets.size,'PACKET_SET_MISMATCH');
+ return graph;
+}
 export function verifyServiceArchive(receipt,packets,archive,q,t,a){
- try{
-  if(!verifyServiceReceipt(receipt,q,t,a)||hashServiceArchive(archive.raw)!==receipt.payload.nativeGraphHash||digest(archive.readerSource)!==receipt.payload.readerSourceHash||!verifySourceStructure(archive.readerSource,q))return false;
-  profile('verification-start');const expected=buildDelivery(archive);profile('verification-rebuilt');
-  return expected.directoryRoot===receipt.payload.directoryRoot&&expected.indexRoot===receipt.payload.indexRoot&&expected.packets.size===packets.size&&[...expected.packets].every(([h])=>packets.has(h)&&digest(packets.get(h))===h&&bytes(packets.get(h))<=MAX_DELIVERY_BYTES);
- }catch{return false}
+ try{verifyArchiveGraph(receipt,packets,archive,q,t,a);return true}catch{return false}
 }
 export function openVerifiedServiceDelivery(receipt,packets,archive,q,t,a){
- check(verifyServiceArchive(receipt,packets,archive,q,t,a),'UNVERIFIED_SERVICE_ARCHIVE');
- const r=openInternal(receipt,q,t,a,h=>packets.get(h)),graph=decodeServiceArchive(archive.raw);profile('verified-reader-open');
- return {...r.publicReader,resolve(chapterId,ref){r.allowedRef(chapterId,ref);return {metadata:r.reader.resolveMetadata(ref),value:graph.decode(graphFieldToken(graph,ref))}}};
+ let graph;try{graph=verifyArchiveGraph(receipt,packets,archive,q,t,a)}catch(e){throw Error('UNVERIFIED_SERVICE_ARCHIVE',{cause:e})}
+ const r=openInternal(receipt,q,t,a,h=>packets.get(h));profile('verified-reader-open');
+ function resolve(chapterId,ref){r.allowedRef(chapterId,ref);return {metadata:r.reader.resolveMetadata(ref),value:graph.decode(graphFieldToken(graph,ref))}}
+ return {...r.publicReader,resolve,createFieldDelivery(key,chapterId,ref){return signServiceField(receipt,q,t,a,key,chapterId,ref,resolve)}};
 }
 export function createServiceFieldDelivery(archive,delivery,q,t,a,key,chapterId,ref){
- check(privateKey(key)&&createPublicKey(key).equals(t.verificationKey),'WRONG_DELIVERY_KEY');
  const reader=openVerifiedServiceDelivery(delivery.receipt,delivery.packets,archive,q,t,a);
- const {value}=reader.resolve(chapterId,ref);
+ return reader.createFieldDelivery(key,chapterId,ref);
+}
+function signServiceField(parent,q,t,a,key,chapterId,ref,resolve){
+ check(verifyServiceReceipt(parent,q,t,a)&&privateKey(key)&&createPublicKey(key).equals(t.verificationKey),'WRONG_DELIVERY_KEY');
+ const {value}=resolve(chapterId,ref);
  const graph=encodeServiceArchive({response:{value}}),transport=createPacketTransport(),root=transport.archiveParts(graph);
- const payload={version:SERVICE_FIELD_VERSION,authority:'isolated_test_only',issuer:t.issuer,audience:t.audience,keyId:t.keyId,engineCommit:t.engineCommit,parentReceiptHash:digest(delivery.receipt),requestHash:digest(q),chapterId,refHash:digest(ref),nativeGraphHash:delivery.receipt.payload.nativeGraphHash,root,fieldGraphHash:hashServiceArchive(graph),officialIssueAuthorized:false,maySell:false};
+ const payload={version:SERVICE_FIELD_VERSION,authority:'isolated_test_only',issuer:t.issuer,audience:t.audience,keyId:t.keyId,engineCommit:t.engineCommit,parentReceiptHash:digest(parent),requestHash:digest(q),chapterId,refHash:digest(ref),nativeGraphHash:parent.payload.nativeGraphHash,root,fieldGraphHash:hashServiceArchive(graph),officialIssueAuthorized:false,maySell:false};
  const receipt={payload,signature:signature(FIELD_DOMAIN,payload,key)};
  check(bytes(receipt)<=MAX_DELIVERY_BYTES,'FIELD_RECEIPT_OVER_LIMIT');return {receipt,packets:transport.packets};
 }

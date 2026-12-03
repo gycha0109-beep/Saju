@@ -4,10 +4,12 @@ import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import process from 'node:process';
 import console from 'node:console';
-import {openVerifiedServiceDelivery} from 'myeonghwa-saju-engine/expert-v11-service-delivery-v3';
+import {openVerifiedServiceDelivery,openStoredServiceArchive,openServiceDeliveryReader} from 'myeonghwa-saju-engine/expert-v11-service-delivery-v3';
 const dir=process.argv[2],read=f=>JSON.parse(readFileSync(join(dir,f),'utf8'));
-const {request,authorization,trust:wire,receipt,encoding,byteLength,partCount,packetKeys,chapterId}=read('manifest.json');
+const stored=process.argv[3]==='stored';
+const {request,authorization,trust:wire,receipt,encoding,byteLength,partCount,packetKeys,chapterId}=read(stored?'test-trust.json':'manifest.json');
 const trust={...wire,verificationKey:createPublicKey(wire.verificationKey),requestVerificationKey:createPublicKey(wire.requestVerificationKey)};
+if(stored){const {delivery}=openStoredServiceArchive(dir);const r=openServiceDeliveryReader(delivery.receipt,request,trust,authorization,h=>delivery.packets.get(h));assert.equal(r.selectChapter(chapterId).chapterId,chapterId);console.log('DISK_REPLAY_PASS');}else{
 const raw={encoding,byteLength,parts:Array.from({length:partCount},(_,i)=>readFileSync(join(dir,'archive-'+i+'.bin')))};
 const archive={raw,readerSource:read('source.json')};
 const packets=new Map(packetKeys.map(h=>[h,read('packet-'+h+'.json')]));
@@ -15,3 +17,5 @@ const r=openVerifiedServiceDelivery(receipt,packets,archive,request,trust,author
 assert.equal(r.selectChapter(chapterId).chapterId,chapterId);
 assert.equal(r.periodFrames('subject').requestedPeriod.monthCount,request.period.monthCount);
 console.log('DISK_REPLAY_PASS');
+
+}
