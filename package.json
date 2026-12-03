@@ -42,13 +42,19 @@
     "./production-runtime": {
       "types": "./dist/production-runtime.d.ts",
       "default": "./dist/production-runtime.js"
+    },
+    "./expert-v11-service-delivery-v3": {
+      "types": "./scripts/expert-v11-service-delivery-v3.d.mts",
+      "default": "./scripts/expert-v11-service-delivery-v3.mjs"
     }
   },
   "files": [
     "dist",
     "scripts/expert-v11-service-delivery.mjs",
     "scripts/expert-v11-service-delivery.d.mts",
-    "scripts/expert-v11-service-handoff.mjs"
+    "scripts/expert-v11-service-handoff.mjs",
+    "scripts/expert-v11-service-delivery-v3.mjs",
+    "scripts/expert-v11-service-delivery-v3.d.mts"
   ],
   "engines": {
     "node": ">=24 <25"

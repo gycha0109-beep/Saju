@@ -1,6 +1,7 @@
 import {createHash,generateKeyPairSync,sign,verify,createPublicKey} from 'node:crypto';
 import {mkdirSync,readFileSync,writeFileSync} from 'node:fs';
 import {Buffer} from 'node:buffer';
+import {performance} from 'node:perf_hooks';
 import process from 'node:process';
 import console from 'node:console';
 import {resolve} from 'node:path';
@@ -20,7 +21,7 @@ const authorityHash=()=>hash({version:VERSION,domains:EXPERT_DOMAIN_REGISTRY,cha
 
 /** Exact graph representation of the native JS output, retaining sharing and undefined.
  * Not a legacy production JSON body or legacy production hash. */
-export function encodeNativeGraph(value){
+export function buildNativeGraph(value){
  const seen=new WeakMap(),nodes=[];
  function encode(v){
   if(v===undefined)return ['undefined'];
@@ -36,7 +37,10 @@ export function encodeNativeGraph(value){
   return ['ref',id];
  }
  const root=encode(value);
- return Buffer.from(JSON.stringify({version:'native-object-graph-v1',root,nodes}));
+ return {version:'native-object-graph-v1',root,nodes};
+}
+export function encodeNativeGraph(value){
+ return Buffer.from(JSON.stringify(buildNativeGraph(value)));
 }
 
 function bindings(person,role,revisionId){
@@ -52,7 +56,7 @@ function catalog(personRef,snapshotId,claims,indexes){
  }
  return {link,metadata:claims.map((claim,n)=>({claimId:claim.claimId,claimType:claim.claimType,snapshotId:claim.snapshotId,scenarioRef:claim.scenarioRef??null,subject:claim.subject,predicate:claim.predicate,state:claim.state,polarity:claim.polarity??null,methodology:claim.methodologyRef,ruleRefs:claim.ruleRefs,sourceRefs:claim.sourceRefs,factRefs:claim.factRefs,upstreamClaimRefs:claim.upstreamClaimRefs,unresolvedUpstreamClaimRefs:claim.upstreamClaimRefs.filter(id=>!link(id)),nativeClaimIndex:n,indexVerified:!!link(claim.claimId)}))};
 }
-function project(r,p,target,request){
+function project(r,p,target,request,serviceDetails=false){
  const own=catalog(r.personRef,r.snapshotId,r.evidenceCatalog,r.evidenceIndex);
  const pe=r.product.partnerEvidence;
  const other=pe?catalog(pe.personRef,pe.snapshotId,pe.evidenceCatalog,pe.evidenceIndex):null;
@@ -71,6 +75,16 @@ function project(r,p,target,request){
  // No invented chapter-to-section meaning. Missing official section bindings stay withheld.
  const basicSections=domains.map(domain=>({domainId:domain.id,sections:sectionIds.map(id=>({id,state:id==='domain-judgment'?'research_candidate':id==='natal-structure'&&natal?'research_context_only':'withheld',unitRefs:id==='domain-judgment'?[domain.id]:id==='natal-structure'&&natal?[natal.id]:[],officialSupport:'unapproved'}))}));
  const periods=[p.person,...(target?[target]:[])].map(person=>({personRef:person.personRef,snapshotId:person.snapshot.snapshotId,requestedPeriod:person.period??null,scenarios:person.chronology?.scenarios.map(s=>({scenarioRef:s.claim.scenarioRef??null,chronologyClaimId:s.claim.claimId,frames:[...s.frames,...s.parentFrames].map(f=>({frameId:f.id,start:f.start,endExclusive:f.endExclusive,layers:f.layers,eligible:f.eligible,dayunKnown:f.dayunKnown,finalClaimId:f.finalClaimId,methodClaimIds:f.methodClaimIds,holdReasons:f.holdReasons,records:f.records.map(x=>({key:x.key,state:x.state,certainty:x.certainty,conditions:x.conditions,recordRefs:x.recordRefs,claimIds:x.claimIds}))}))}))??[]}));
+ if(serviceDetails)for(const [i,person] of [p.person,...(target?[target]:[])].entries()){
+  periods[i].requestedInterval=person.chronology.request;
+  for(const [j,s] of person.chronology.scenarios.entries()){
+   const out=periods[i].scenarios[j];
+   out.primaryCount=s.frames.length;
+   out.frames.forEach((f,k)=>{f.records=[...s.frames,...s.parentFrames][k].records});
+   out.series={transitions:s.transitions,episodes:s.episodes,periodSummaries:s.periodSummaries,trajectories:s.trajectories,coverageHolds:s.coverageHolds,overlays:s.overlays,calendarEvidence:s.calendarEvidence,currentFrameId:s.currentFrameId,unresolvedUpstreamClaimIds:s.unresolvedUpstreamClaimIds};
+  }
+ }
+
  return {version:VERSION,engineVersion:r.product.engineVersion,authorityHash:authorityHash(),charts,relationshipContext:request.target?.relationshipContext??null,registry:registry(),domains,chapters,natal,compatibility:r.panels.filter(x=>x.id==='compatibility').map(unit),basicSections,periods,evidence:{subject:own.metadata,target:other?.metadata??[]},constraints:{researchOnly:true,officialIssueAuthorized:false,maySell:false,productReleaseAuthorized:false,mayGenerateNewMeaning:false}};
 }
 function validateRequest(request){
@@ -80,18 +94,26 @@ function validateRequest(request){
 export function executeSyntheticHandoff(request,{issuer,audience,keyId,engineCommit,signingKey}){
  validateRequest(request);
  if(!/^[a-f0-9]{40}$/.test(engineCommit)||!issuer||!audience||!keyId||signingKey.type!=='private'||signingKey.asymmetricKeyType!=='ed25519')throw new Error('Invalid synthetic signing configuration');
- const p=prepareExpertReading(request.subject.personRef,request.subject.birth,request.referenceDateTime,request.period);
- const target=request.target?prepareExpertCompatibilityPerson(request.target.personRef,request.target.birth,request.referenceDateTime,request.period):undefined;
- const comparison=target?{target,request:{requestId:request.requestId,subjectPersonRef:request.subject.personRef,targetPersonRef:target.personRef,referenceDateTime:request.referenceDateTime,period:request.period,relationshipContext:request.target.relationshipContext}}:undefined;
- const r=runExpertReading(p,{chapters:request.chapters,domains:EXPERT_DOMAIN_REGISTRY.map(x=>x.id),includeNatal:true,includeShinsal:true,...(comparison?{comparison}:{}),product:{}});
- if(!r.researchOnly||r.productReleaseAuthorized||r.maySell||r.product.officialIssueAuthorized)throw new Error('Unexpected product authority');
- const raw=encodeNativeGraph({response:r,subjectSnapshot:p.person.snapshot,targetSnapshot:target?.snapshot,subjectChronology:p.person.chronology,targetChronology:target?.chronology});
- const readerSource=project(r,p,target,request);
- const payload={version:VERSION,issuer,audience,keyId,engineCommit,engineVersion:r.product.engineVersion,authorityHash:authorityHash(),requestId:request.requestId,requestHash:hash(request),nativeGraphHash:sha(raw),readerSourceHash:hash(readerSource),evidenceHash:hash(readerSource.evidence),officialIssueAuthorized:false,maySell:false};
+ const {raw,readerSource,engineVersion}=executeUnsignedExpertSource(request);
+ const payload={version:VERSION,issuer,audience,keyId,engineCommit,engineVersion,authorityHash:authorityHash(),requestId:request.requestId,requestHash:hash(request),nativeGraphHash:sha(raw),readerSourceHash:hash(readerSource),evidenceHash:hash(readerSource.evidence),officialIssueAuthorized:false,maySell:false};
  const signature=sign(null,Buffer.from(SIGNATURE_DOMAIN+hash(payload)),signingKey).toString('base64url');
  return {raw,envelope:{payload,signature,readerSource}};
 }
-function verifySourceStructure(source,request){
+// Internal unsigned source construction; not an issuance authority.
+export function executeUnsignedExpertSource(request,{archiveEncoder=encodeNativeGraph,serviceDetails=false}={}){
+ const started=performance.now();
+ const p=prepareExpertReading(request.subject.personRef,request.subject.birth,request.referenceDateTime,request.period);
+ const target=request.target?prepareExpertCompatibilityPerson(request.target.personRef,request.target.birth,request.referenceDateTime,request.period):undefined;
+ const comparison=target?{target,request:{requestId:request.requestId,subjectPersonRef:request.subject.personRef,targetPersonRef:target.personRef,referenceDateTime:request.referenceDateTime,period:request.period,relationshipContext:request.target.relationshipContext}}:undefined;
+ const prepared=performance.now();
+ const r=runExpertReading(p,{chapters:request.chapters,domains:EXPERT_DOMAIN_REGISTRY.map(x=>x.id),includeNatal:true,includeShinsal:true,...(comparison?{comparison}:{}),product:{}});
+ if(!r.researchOnly||r.productReleaseAuthorized||r.maySell||r.product.officialIssueAuthorized)throw new Error('Unexpected product authority');
+ const interpreted=performance.now();
+ const raw=archiveEncoder({response:r,subjectSnapshot:p.person.snapshot,targetSnapshot:target?.snapshot,subjectChronology:p.person.chronology,targetChronology:target?.chronology});
+ const readerSource=project(r,p,target,request,serviceDetails);
+ return {raw,readerSource,engineVersion:r.product.engineVersion,metrics:{prepareMs:prepared-started,interpretMs:interpreted-prepared,archiveMs:performance.now()-interpreted}};
+}
+export function verifySourceStructure(source,request){
  const expectedCharts=[request.subject,...(request.target?[request.target]:[])];
  if(source.authorityHash!==authorityHash()||hash(source.registry)!==hash(registry())||source.charts.length!==expectedCharts.length||source.relationshipContext!==(request.target?.relationshipContext??null)||source.domains.map(d=>d.id).join('|')!==EXPERT_DOMAIN_REGISTRY.map(d=>d.id).join('|')||source.chapters.map(c=>c.id).join('|')!==request.chapters.join('|'))return false;
  const persons=new Map();

@@ -20,7 +20,9 @@ const check=(ok,msg)=>{if(!ok)throw Error(msg);};
 const uniqueObjects=a=>[...new Map(a.map(x=>[canonical(x),x])).values()];
 
 export function readNativeGraph(raw){
- const graph=JSON.parse(raw.toString('utf8'));
+ return openNativeGraph(JSON.parse(raw.toString('utf8')));
+}
+export function openNativeGraph(graph){
  check(graph.version==='native-object-graph-v1'&&Array.isArray(graph.nodes),'Invalid native graph');
  const node=t=>t?.[0]==='ref'?graph.nodes[t[1]]:t;
  const child=(t,k)=>{const n=node(t);return n?.[0]==='object'?n[1].find(x=>x[0]===k)?.[1]:n?.[0]==='array'&&Number.isInteger(k)?n[1][k]:undefined;};
@@ -54,16 +56,16 @@ export function readNativeGraph(raw){
  }
  const review=(chapterId)=>{const i=reviews.findIndex(t=>scalar(at(t,['result','chapterId']))===chapterId);return i<0?null:{index:i,token:child(reviews[i],'result')};};
  const responseField=path=>at(response,path);
- return {node,child,at,list,scalar,present,claim,field,review,decode,responseField};
+ return {node,child,at,list,scalar,present,claim,field,review,decode,responseField,rootField:path=>at(graph.root,path)};
 }
 
-function buildPacketSet(readerSource,raw){
- const graph=readNativeGraph(raw);
+export function buildPacketSet(readerSource,raw,{logical=false,nativeGraph,archiveDigest}={}){
+ const graph=nativeGraph??readNativeGraph(raw);
  const byRole={subject:new Map(readerSource.evidence.subject.map(x=>[x.claimId,x])),target:new Map(readerSource.evidence.target.map(x=>[x.claimId,x]))};
- const archiveHash=rawDigest(raw);
+ const archiveHash=archiveDigest??rawDigest(raw);
  const packets=new Map(),metadataHashes=new Map();
  function put(packet){
-  const hash=digest(packet);check(bytes(packet)<=MAX_DELIVERY_BYTES,'Delivery packet exceeds 128KiB: '+packet.kind);
+  const hash=digest(packet);check(logical||bytes(packet)<=MAX_DELIVERY_BYTES,'Delivery packet exceeds 128KiB: '+packet.kind);
   packets.set(hash,packet);return hash;
  }
  function sourceRef(role,claimId,path=[]){
@@ -88,9 +90,9 @@ function buildPacketSet(readerSource,raw){
   for(const item of items){
    const added=bytes(item)+(page.length?1:0);
    if(size+added>MAX_DELIVERY_BYTES){
-    check(page.length>0,'Single list item exceeds limit: '+listKind);pages.push(put({kind:'list',listKind,items:page}));page=[];size=overhead;
+    if(page.length){pages.push(put({kind:'list',listKind,items:page}));page=[];size=overhead;}else check(logical,'Single list item exceeds limit: '+listKind);
    }
-   check(size+bytes(item)+(page.length?1:0)<=MAX_DELIVERY_BYTES,'Single list item exceeds limit: '+listKind);
+   check(logical||size+bytes(item)+(page.length?1:0)<=MAX_DELIVERY_BYTES,'Single list item exceeds limit: '+listKind);
    size+=bytes(item)+(page.length?1:0);page.push(item);
   }
   if(page.length)pages.push(put({kind:'list',listKind,items:page}));
@@ -248,9 +250,10 @@ function buildPacketSet(readerSource,raw){
  const compatibility=readerSource.compatibility.map(p=>panelPacket(p,['panels',originalPanels.findIndex(t=>graph.scalar(graph.child(t,'id'))===p.id)]));
  const periodRefs=readerSource.periods.map(p=>({personRef:p.personRef,snapshotId:p.snapshotId,requestedPeriod:p.requestedPeriod,scenarios:p.scenarios.map(s=>({scenarioRef:s.scenarioRef,chronologyClaimId:s.chronologyClaimId,frames:s.frames.map(f=>({frameId:f.frameId,start:f.start,endExclusive:f.endExclusive,layers:f.layers,eligible:f.eligible,dayunKnown:f.dayunKnown,finalClaimId:f.finalClaimId,holdReasons:f.holdReasons,recordCount:f.records.length}))}))}));
  // Preserve each person's period data in the original signed archive, with independently addressable frames.
- const periods=periodRefs.map(p=>({personRef:p.personRef,snapshotId:p.snapshotId,requestedPeriod:p.requestedPeriod,scenarios:p.scenarios.map(s=>({scenarioRef:s.scenarioRef,chronologyClaimId:s.chronologyClaimId,frameHashes:s.frames.map(f=>put({kind:'frame',personRef:p.personRef,snapshotId:p.snapshotId,...f}))}))}));
+ const legacyPeriods=logical?[]:periodRefs.map(p=>({personRef:p.personRef,snapshotId:p.snapshotId,requestedPeriod:p.requestedPeriod,scenarios:p.scenarios.map(s=>({scenarioRef:s.scenarioRef,chronologyClaimId:s.chronologyClaimId,frameHashes:s.frames.map(f=>put({kind:'frame',personRef:p.personRef,snapshotId:p.snapshotId,...f}))}))}));
+ const periods=logical?readerSource.periods.map(p=>({personRef:p.personRef,snapshotId:p.snapshotId,requestedPeriod:p.requestedPeriod,requestedInterval:p.requestedInterval,scenarios:p.scenarios.map(s=>({scenarioRef:s.scenarioRef,chronologyClaimId:s.chronologyClaimId,primaryCount:s.primaryCount,seriesHash:put({kind:'period-series',personRef:p.personRef,snapshotId:p.snapshotId,series:Object.fromEntries(Object.entries(s.series).map(([k,v])=>[k,Array.isArray(v)?{kind:'list',value:putList(v,'period-series-'+k)}:{kind:'scalar',value:v}]))}),frameHashes:s.frames.map((f,i)=>put({kind:'frame',personRef:p.personRef,snapshotId:p.snapshotId,frameRole:i<s.primaryCount?'primary':'parent',...f,records:putList(f.records,'period-records')}))}))})):legacyPeriods;
  const directory={version:DELIVERY_VERSION,archiveHash,engineVersion:readerSource.engineVersion,authorityHash:readerSource.authorityHash,charts:readerSource.charts,relationshipContext:readerSource.relationshipContext,domains:domainPackets.map(({id,hash})=>({id,hash})),chapters:chapterPackets,compatibility,periods,constraints:readerSource.constraints};
- check(bytes(directory)<=MAX_DELIVERY_BYTES,'Delivery directory exceeds 128KiB');
+ check(logical||bytes(directory)<=MAX_DELIVERY_BYTES,'Delivery directory exceeds 128KiB');
  return {directory,packets,domainPackets,chapterPackets};
 }
 
@@ -279,7 +282,7 @@ export function verifyDelivery(receipt,packets,archive,request,trust){
   return true;
  }catch{return false;}
 }
-function graphFieldToken(graph,ref){
+export function graphFieldToken(graph,ref){
  const claim=graph.claim(ref.role,ref.claimId);
  let token;
  if(ref.kind==='review-field'){
@@ -314,6 +317,9 @@ export function verifyDeliveryReceipt(receipt,request,trust){
 export function openDeliveryReader(receipt,request,trust,readPacketByHash){
  check(verifyDeliveryReceipt(receipt,request,trust),'Unverified delivery receipt');
  const packet=hash=>{check(typeof hash==='string'&&/^[a-f0-9]{64}$/.test(hash),'Invalid packet hash');const p=readPacketByHash(hash);check(p&&digest(p)===hash&&bytes(p)<=MAX_DELIVERY_BYTES,'Invalid content packet');return p;};
+ return createPacketReader(receipt.directory,packet);
+}
+export function createPacketReader(directory,packet){
  const list=descriptor=>{
   const items=descriptor.pages.flatMap(hash=>{const p=packet(hash);check(p.kind==='list','Wrong list packet');return p.items;});
   check(items.length===descriptor.count,'List length mismatch');return items;
@@ -323,7 +329,7 @@ export function openDeliveryReader(receipt,request,trust,readPacketByHash){
   return {...v,paragraphs:list(v.paragraphRefs).map(h=>{const x=packet(h);check(x.kind==='paragraph','Wrong paragraph packet');return x.text;}),sourceRefs:list(v.sourceRefs),claimRefs:list(v.claimRefs),pairEvidence:v.pairEvidence.map(x=>({...x,factPaths:list(x.factPaths),claimRefs:list(x.claimRefs)})),children:v.children.map(panel)};
  };
  function selectChapter(id){
-  const entry=receipt.directory.chapters.find(c=>c.id===id);check(entry,'Unselected or unsupported chapter');
+  const entry=directory.chapters.find(c=>c.id===id);check(entry,'Unselected or unsupported chapter');
   const item=packet(entry.hash);check(item.kind==='chapter'&&item.chapterId===id,'Chapter identity mismatch');
   const sections=item.sections.map(s=>{const p=packet(s.hash);check(p.kind==='section'&&p.sectionId===s.id&&p.domainId===item.domainId,'Section identity mismatch');return {...p,sourceFields:list(p.sourceFields),contextRefs:list(p.contextRefs),limits:p.limits.filter(l=>l.chapterId===id).map(l=>({...l,claimRefs:list(l.claimRefs)}))};});
   return {...item,panel:panel(item.panelHash),sections};
@@ -344,7 +350,7 @@ export function openVerifiedDelivery(receipt,packets,archive,request,trust){
 }
 const FIELD_VERSION='myeongha-expert-v11-field-delivery-v1';
 const FIELD_DOMAIN='myeongha/saju/expert-v11/field-delivery/v1\0';
-function selectedRefs(reader,chapterId){
+export function selectedRefs(reader,chapterId){
  const c=reader.selectChapter(chapterId);
  const panelRefs=p=>[...p.claimRefs,...p.pairEvidence.flatMap(x=>x.claimRefs),...p.children.flatMap(panelRefs)];
  return [...panelRefs(c.panel),...c.sections.flatMap(s=>[...s.sourceFields,...s.contextRefs,...s.limits.flatMap(l=>l.claimRefs)])];
