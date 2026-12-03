@@ -8,7 +8,7 @@ import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {dirname,join} from 'node:path';
 import {mkdirSync,writeFileSync,readFileSync,existsSync} from 'node:fs';
-import {encodeStoredArchive,openStoredArchive,archiveParts,openPagedNativeGraph,DiskPacketMap,hashCanonicalJson} from './expert-v11-service-storage.mjs';
+import {encodeStoredArchive,openStoredArchive,archiveParts as archivePartsIterator,openPagedNativeGraph,DiskPacketMap,hashCanonicalJson,nativeArchiveChunks} from './expert-v11-service-storage.mjs';
 import {executeUnsignedExpertSource,verifySourceStructure,buildNativeGraph} from './expert-v11-service-handoff.mjs';
 import {buildPacketSet,createPacketReader,graphFieldToken,selectedRefs,openNativeGraph,MAX_DELIVERY_BYTES} from './expert-v11-service-delivery.mjs';
 import {expertProductChapterRegistry} from '../dist/reading/expert-reading-registry.js';
@@ -105,8 +105,9 @@ export function createPacketTransport(packets=new Map()){
  }
  function indexRefs(map){return tree([...map].sort(([a],[b])=>a.localeCompare(b)),'index')}
  function index(map){return indexRefs(new Map([...map].map(([h,v])=>[h,logical(v)])))}
- function archiveParts(raw){return put({kind:'archive-parts',encoding:raw.encoding,byteLength:raw.byteLength,sha256:hashServiceArchive(raw),parts:tree(raw.parts.map(blob),'archive-parts')})}
- return {packets,put,blob,logical,index,indexRefs,archiveParts,readOwnBlob:root=>openTransport(h=>packets.get(h)).blob(root)};
+ function archiveParts(raw){const ids=[];for(const part of archivePartsIterator(raw))ids.push(blob(part));return put({kind:'archive-parts',encoding:raw.encoding,byteLength:raw.byteLength,sha256:hashServiceArchive(raw),parts:tree(ids,'archive-parts')})}
+ function archiveValue(value){const h=createHash('sha256'),ids=[];let byteLength=0;for(const part of nativeArchiveChunks(value)){h.update(part);byteLength+=part.length;ids.push(blob(part))}const hash=h.digest('hex');return {hash,root:put({kind:'archive-parts',encoding:ARCHIVE_ENCODING,byteLength,sha256:hash,parts:tree(ids,'archive-parts')})}}
+ return {packets,put,blob,logical,index,indexRefs,archiveParts,archiveValue,readOwnBlob:root=>openTransport(h=>packets.get(h)).blob(root)};
 }
 function openTransport(read){
  const visited=new Set();
@@ -124,7 +125,7 @@ function openTransport(read){
  }
  function logical(h){const p=packet(h);if(p.kind==='logical')return p.value;if(p.kind==='logical-gzip'){check(Number.isSafeInteger(p.length)&&p.length>0,'INVALID_LOGICAL_LENGTH');const raw=gunzipSync(blob(p.root),{maxOutputLength:p.length});check(raw.length===p.length&&rawDigest(raw)===p.sha256,'LOGICAL_INTEGRITY');return JSON.parse(raw.toString('utf8'))}return JSON.parse(blob(h).toString('utf8'))}
  function index(root){const map=new Map();for(const row of tree(root,'index')){check(Array.isArray(row)&&row.length===2&&hex.test(row[0])&&hex.test(row[1])&&!map.has(row[0]),'INVALID_INDEX');map.set(...row)}return map}
- function archiveParts(h){const p=packet(h);check(p.kind==='archive-parts','INVALID_ARCHIVE_PARTS');const raw={encoding:p.encoding,byteLength:p.byteLength,parts:[...tree(p.parts,'archive-parts')].map(blob)};check(hashServiceArchive(raw)===p.sha256,'ARCHIVE_PARTS_INTEGRITY');return raw}
+ function archiveParts(h){const p=packet(h);check(p.kind==='archive-parts'&&p.encoding===ARCHIVE_ENCODING&&Number.isSafeInteger(p.byteLength)&&p.byteLength>0&&hex.test(p.sha256),'INVALID_ARCHIVE_PARTS');const ids=[...tree(p.parts,'archive-parts')];return {encoding:p.encoding,byteLength:p.byteLength,storage:'packet-archive-v1',partCount:ids.length,readPart:i=>blob(ids[i]),sha256:p.sha256}}
  return {packet,blob,logical,index,visited,archiveParts};
 }
 
@@ -142,7 +143,7 @@ export function encodeServiceArchive(value){
 export function hashServiceArchive(raw){
  check(raw?.encoding===ARCHIVE_ENCODING&&Number.isSafeInteger(raw.byteLength)&&raw.byteLength>0,'INVALID_ARCHIVE');
  const h=createHash('sha256');let n=0;
- for(const part of archiveParts(raw)){check(Buffer.isBuffer(part)&&part.length>0,'INVALID_ARCHIVE_PART');h.update(part);n+=part.length}
+ for(const part of archivePartsIterator(raw)){check(Buffer.isBuffer(part)&&part.length>0,'INVALID_ARCHIVE_PART');h.update(part);n+=part.length}
  check(n===raw.byteLength,'ARCHIVE_LENGTH_MISMATCH');return h.digest('hex');
 }
 export function decodeServiceArchive(raw){
@@ -286,23 +287,26 @@ export function openVerifiedServiceDelivery(receipt,packets,archive,q,t,a){
  let graph;try{graph=verifyArchiveGraph(receipt,packets,archive,q,t,a)}catch(e){throw Error('UNVERIFIED_SERVICE_ARCHIVE',{cause:e})}
  const r=openInternal(receipt,q,t,a,h=>packets.get(h));profile('verified-reader-open');
  function resolve(chapterId,ref){r.allowedRef(chapterId,ref);return {metadata:r.reader.resolveMetadata(ref),value:graph.decode(graphFieldToken(graph,ref))}}
- return {...r.publicReader,resolve,createFieldDelivery(key,chapterId,ref){return signServiceField(receipt,q,t,a,key,chapterId,ref,resolve)}};
+ return {...r.publicReader,resolve,createFieldDelivery(key,chapterId,ref){return signServiceField(receipt,q,t,a,key,chapterId,ref,resolve)},createStoredFieldDelivery(key,chapterId,ref,directory){return signServiceField(receipt,q,t,a,key,chapterId,ref,resolve,directory)}};
 }
 export function createServiceFieldDelivery(archive,delivery,q,t,a,key,chapterId,ref){
  const reader=openVerifiedServiceDelivery(delivery.receipt,delivery.packets,archive,q,t,a);
  return reader.createFieldDelivery(key,chapterId,ref);
 }
-function signServiceField(parent,q,t,a,key,chapterId,ref,resolve){
+function signServiceField(parent,q,t,a,key,chapterId,ref,resolve,directory){
  check(verifyServiceReceipt(parent,q,t,a)&&privateKey(key)&&createPublicKey(key).equals(t.verificationKey),'WRONG_DELIVERY_KEY');
  const {value}=resolve(chapterId,ref);
- const graph=encodeServiceArchive({response:{value}}),transport=createPacketTransport(),root=transport.archiveParts(graph);
- const payload={version:SERVICE_FIELD_VERSION,authority:'isolated_test_only',issuer:t.issuer,audience:t.audience,keyId:t.keyId,engineCommit:t.engineCommit,parentReceiptHash:digest(parent),requestHash:digest(q),chapterId,refHash:digest(ref),nativeGraphHash:parent.payload.nativeGraphHash,root,fieldGraphHash:hashServiceArchive(graph),officialIssueAuthorized:false,maySell:false};
+ if(directory!==undefined){check(typeof directory==='string'&&directory.length>0,'INVALID_STORAGE_DIRECTORY');mkdirSync(directory,{recursive:false,mode:0o700})}
+ const transport=createPacketTransport(directory?new DiskPacketMap(join(directory,'packets'),{create:true}):new Map());
+ const {root,hash}=transport.archiveValue({response:{value}});
+ const payload={version:SERVICE_FIELD_VERSION,authority:'isolated_test_only',issuer:t.issuer,audience:t.audience,keyId:t.keyId,engineCommit:t.engineCommit,parentReceiptHash:digest(parent),requestHash:digest(q),chapterId,refHash:digest(ref),nativeGraphHash:parent.payload.nativeGraphHash,root,fieldGraphHash:hash,officialIssueAuthorized:false,maySell:false};
  const receipt={payload,signature:signature(FIELD_DOMAIN,payload,key)};
- check(bytes(receipt)<=MAX_DELIVERY_BYTES,'FIELD_RECEIPT_OVER_LIMIT');return {receipt,packets:transport.packets};
+ check(bytes(receipt)<=MAX_DELIVERY_BYTES,'FIELD_RECEIPT_OVER_LIMIT');if(directory){transport.packets.seal();writeFileSync(join(directory,'field-receipt.json'),JSON.stringify(receipt),{flag:'wx',mode:0o600})}return {receipt,packets:transport.packets};
 }
+export function openStoredServiceFieldDelivery(directory){return {receipt:JSON.parse(readFileSync(join(directory,'field-receipt.json'),'utf8')),packets:new DiskPacketMap(join(directory,'packets'))}}
 export function readServiceField(field,readField,parent,q,t,a,readParent,chapterId,ref){
  const reader=openServiceDeliveryReader(parent,q,t,a,readParent),metadata=reader.resolveMetadata(chapterId,ref),p=field.payload;
  check(bytes(field)<=MAX_DELIVERY_BYTES&&p.version===SERVICE_FIELD_VERSION&&p.authority==='isolated_test_only'&&p.issuer===t.issuer&&p.audience===t.audience&&p.keyId===t.keyId&&p.engineCommit===t.engineCommit&&p.parentReceiptHash===digest(parent)&&p.requestHash===digest(q)&&p.chapterId===chapterId&&p.refHash===digest(ref)&&p.nativeGraphHash===parent.payload.nativeGraphHash&&p.officialIssueAuthorized===false&&p.maySell===false&&verifySignature(FIELD_DOMAIN,p,field.signature,t.verificationKey),'UNVERIFIED_SERVICE_FIELD');
- const raw=openTransport(readField).archiveParts(p.root);check(hashServiceArchive(raw)===p.fieldGraphHash,'FIELD_GRAPH_MISMATCH');
- const graph=decodeServiceArchive(raw);return {metadata,value:graph.decode(graph.responseField(['value']))};
+ const raw=openTransport(readField).archiveParts(p.root);check(raw.sha256===p.fieldGraphHash,'FIELD_GRAPH_MISMATCH');
+ const {graph}=openPagedNativeGraph(raw,p.fieldGraphHash);return {metadata,value:graph.decode(graph.responseField(['value']))};
 }

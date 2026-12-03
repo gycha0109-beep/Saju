@@ -37,7 +37,7 @@ test('disk packet store preserves physical packet set, bounds and missing packet
  try{
   const disk=new DiskPacketMap(join(dir,'packets'),{create:true}),mem=createPacketTransport(),stored=createPacketTransport(disk);
   const value={kind:'large',text:'한글😀'.repeat(60000),ids:Array.from({length:10000},(_,i)=>'id-'+i)};
-  const a=mem.logical(value),b=stored.logical(value);assert.equal(a,b);disk.seal();
+  const a=mem.logical(value),b=stored.logical(value);assert.equal(a,b);const oldField=mem.archiveParts(encodeServiceArchive({response:{value}})),newField=stored.archiveValue({response:{value}});assert.equal(newField.root,oldField);assert.equal(newField.hash,hashServiceArchive(encodeServiceArchive({response:{value}})));disk.seal();
   const reopened=new DiskPacketMap(join(dir,'packets'));
   assert.deepEqual([...reopened.keys()].sort(),[...mem.packets.keys()].sort());
   for(const [id,p] of reopened){assert.deepEqual(p,mem.packets.get(id));assert(Buffer.byteLength(JSON.stringify(p))<=MAX_DELIVERY_BYTES)}

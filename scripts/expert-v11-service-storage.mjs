@@ -41,6 +41,11 @@ export function* nativeGraphLines(value){
  }
 }
 
+export function* nativeArchiveChunks(value){
+ let lines=[],length=0;
+ for(const line of nativeGraphLines(value)){const n=Buffer.byteLength(line);if(lines.length&&length+n>1024*1024){yield Buffer.from(lines.join(''),'utf8');lines=[];length=0}lines.push(line);length+=n}
+ if(lines.length)yield Buffer.from(lines.join(''),'utf8');
+}
 function writeNew(path,data){writeFileSync(path,data,{flag:'wx',mode:0o600})}
 export function encodeStoredArchive(value,directory,observe=()=>{}){
  mkdirSync(directory,{recursive:false,mode:0o700});
@@ -81,7 +86,7 @@ export function openStoredArchive(directory){
 }
 export function* archiveParts(raw){
  if(Array.isArray(raw.parts)){yield* raw.parts;return}
- check(raw.storage==='disk-gzip-v1'&&Number.isSafeInteger(raw.partCount)&&raw.partCount>0&&typeof raw.readPart==='function','INVALID_STORED_ARCHIVE');
+ check(['disk-gzip-v1','packet-archive-v1'].includes(raw.storage)&&Number.isSafeInteger(raw.partCount)&&raw.partCount>0&&typeof raw.readPart==='function','INVALID_STORED_ARCHIVE');
  for(let i=0;i<raw.partCount;i++)yield raw.readPart(i);
 }
 

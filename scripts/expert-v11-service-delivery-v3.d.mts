@@ -27,8 +27,8 @@ export type AttemptReservation=(request:ServiceAttempt)=>boolean|Promise<boolean
 export interface ServiceFrame {kind:'frame';frameId:string;frameRole:'primary'|'parent';personRef:string;snapshotId:string;start:string;endExclusive:string;layers:{kind:'dayun'|'annual'|'monthly';start:string;endExclusive:string;[key:string]:unknown}[];eligible:boolean;dayunKnown:boolean;finalClaimId:string;methodClaimIds:string[];holdReasons:string[];records:{key:string;state:string;certainty:string;conditions:readonly string[];recordRefs:readonly string[];claimIds:readonly string[];kind:string;method:string;target:string;role:string;routeKeys:readonly string[];eventKeys:readonly string[];sourceOccurrences:readonly string[];evidence:readonly string[];exclusiveOccurrence?:string;requiredOccurrences?:readonly string[]}[]}
 export interface ServicePeriodProjection {personRef:string;snapshotId:string;requestedPeriod:ServicePeriod;requestedInterval:{start:string;endExclusive:string;referenceDateTime:string};scenarios:{scenarioRef:string|null;chronologyClaimId:string;primaryCount:number;frames:ServiceFrame[];primaryFrames:ServiceFrame[];parentFrames:ServiceFrame[];fullCoverage:boolean;series:Record<string,unknown>}[]}
 export interface ServiceReader {selectChapter(id:ProductChapterId):SelectedChapter;resolveMetadata(id:ProductChapterId,ref:NativeFieldRef):Record<string,unknown>;periodFrames(role:'subject'|'target'):ServicePeriodProjection}
-export interface VerifiedServiceReader extends ServiceReader {createFieldDelivery(key:KeyObject,chapterId:ProductChapterId,ref:NativeFieldRef):ServiceFieldDelivery;resolve(id:ProductChapterId,ref:NativeFieldRef):{metadata:Record<string,unknown>;value:unknown}}
-export interface ServiceFieldDelivery {receipt:{payload:Record<string,unknown>;signature:string};packets:Map<string,SourcePacket>}
+export interface VerifiedServiceReader extends ServiceReader {createFieldDelivery(key:KeyObject,chapterId:ProductChapterId,ref:NativeFieldRef):ServiceFieldDelivery;createStoredFieldDelivery(key:KeyObject,chapterId:ProductChapterId,ref:NativeFieldRef,directory:string):ServiceFieldDelivery;resolve(id:ProductChapterId,ref:NativeFieldRef):{metadata:Record<string,unknown>;value:unknown}}
+export interface ServiceFieldDelivery {receipt:{payload:Record<string,unknown>;signature:string};packets:PacketStore}
 export type ReadPacket=(hash:string)=>SourcePacket|undefined;
 export function validateServiceRequest(q:ServiceRequest):true;
 export function authorizeServiceRequest(q:ServiceRequest,t:ServiceTrust,key:KeyObject):ServiceAuthorization;
@@ -42,6 +42,7 @@ export function openServiceDeliveryReader(receipt:ServiceReceipt,q:ServiceReques
 export function verifyServiceArchive(receipt:ServiceReceipt,packets:PacketStore,archive:ServiceArchive,q:ServiceRequest,t:ServiceTrust,a:ServiceAuthorization):boolean;
 export function openVerifiedServiceDelivery(receipt:ServiceReceipt,packets:PacketStore,archive:ServiceArchive,q:ServiceRequest,t:ServiceTrust,a:ServiceAuthorization):VerifiedServiceReader;
 export function createServiceFieldDelivery(archive:ServiceArchive,delivery:ServiceDelivery,q:ServiceRequest,t:ServiceTrust,a:ServiceAuthorization,key:KeyObject,chapterId:ProductChapterId,ref:NativeFieldRef):ServiceFieldDelivery;
+export function openStoredServiceFieldDelivery(directory:string):ServiceFieldDelivery;
 export function readServiceField(field:ServiceFieldDelivery['receipt'],readField:ReadPacket,parent:ServiceReceipt,q:ServiceRequest,t:ServiceTrust,a:ServiceAuthorization,readParent:ReadPacket,chapterId:ProductChapterId,ref:NativeFieldRef):{metadata:Record<string,unknown>;value:unknown};
 export function encodeServiceArchive(value:unknown):ServiceMemoryArchive;
 export function hashServiceArchive(raw:ServiceRawArchive):string;
