@@ -100,17 +100,22 @@ export function executeSyntheticHandoff(request,{issuer,audience,keyId,engineCom
  return {raw,envelope:{payload,signature,readerSource}};
 }
 // Internal unsigned source construction; not an issuance authority.
-export function executeUnsignedExpertSource(request,{archiveEncoder=encodeNativeGraph,serviceDetails=false}={}){
+export function executeUnsignedExpertSource(request,{archiveEncoder=encodeNativeGraph,serviceDetails=false,observe=()=>{}}={}){
  const started=performance.now();
  const p=prepareExpertReading(request.subject.personRef,request.subject.birth,request.referenceDateTime,request.period);
+ observe("subject-prepared");
  const target=request.target?prepareExpertCompatibilityPerson(request.target.personRef,request.target.birth,request.referenceDateTime,request.period):undefined;
  const comparison=target?{target,request:{requestId:request.requestId,subjectPersonRef:request.subject.personRef,targetPersonRef:target.personRef,referenceDateTime:request.referenceDateTime,period:request.period,relationshipContext:request.target.relationshipContext}}:undefined;
+ observe("target-prepared");
  const prepared=performance.now();
  const r=runExpertReading(p,{chapters:request.chapters,domains:EXPERT_DOMAIN_REGISTRY.map(x=>x.id),includeNatal:true,includeShinsal:true,...(comparison?{comparison}:{}),product:{}});
  if(!r.researchOnly||r.productReleaseAuthorized||r.maySell||r.product.officialIssueAuthorized)throw new Error('Unexpected product authority');
+ observe("interpreted");
  const interpreted=performance.now();
  const raw=archiveEncoder({response:r,subjectSnapshot:p.person.snapshot,targetSnapshot:target?.snapshot,subjectChronology:p.person.chronology,targetChronology:target?.chronology});
+ observe("archive-encoded");
  const readerSource=project(r,p,target,request,serviceDetails);
+ observe("evidence-projected");
  return {raw,readerSource,engineVersion:r.product.engineVersion,metrics:{prepareMs:prepared-started,interpretMs:interpreted-prepared,archiveMs:performance.now()-interpreted}};
 }
 export function verifySourceStructure(source,request){
