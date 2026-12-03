@@ -16,6 +16,8 @@ import { buildWealthNatalMultifactorReport } from '../dist/preview/wealth-natal-
 import { buildBusinessNatalMultifactorReport } from '../dist/preview/business-natal-multifactor-report.js';
 import { buildRelationshipNatalMultifactorReport } from '../dist/preview/relationship-natal-multifactor-report.js';
 import { renderNatalFiveDomainMultifactorResearchHtml } from '../dist/preview/natal-five-domain-multifactor-reader.js';
+import { attachExpertDomainContext, describeExpertDomainContext as describeLinkedDomainContext } from '../dist/reading/expert-domain-context.js';
+import { buildExpertTemporalChronology } from '../dist/reading/expert-temporal-chronology.js';
 import { buildExpertNatalResearchAssessment } from '../dist/interpretation/expert-natal-research-assessment.js';
 import {
   buildExpertNatalAdditionalResearchReading,
@@ -103,7 +105,13 @@ const legacyComparisonBaseline = readingMode
 const assessment = readingMode
   ? buildExpertNatalResearchAssessment(snapshot, { now, legacyComparisonBaseline })
   : undefined;
+const localNow=new Date(now.getTime()+9*3600000);
+const startMonth={year:localNow.getUTCFullYear(),month:localNow.getUTCMonth()+1};
+const chronology=assessment===undefined||startMonth.year<1801||startMonth.year>2299||snapshot.derivedFacts.dayMaster.status!=='resolved'?undefined:
+  buildExpertTemporalChronology({snapshot,assessment,startMonth,monthCount:1,referenceDateTime:now.toISOString()});
+const domainContext=assessment===undefined?undefined:attachExpertDomainContext(snapshot,reports,{general:a,career:b,wealth:c,business:d,relationship:e},assessment,chronology);
 const expertReading = assessment === undefined ? undefined : {
+  domainContext,
   assessmentContext: assessment,
   assessment: describeExpertNatalResearchAssessment(assessment),
   additionalReading: buildExpertNatalAdditionalResearchReading(snapshot, now),
@@ -174,5 +182,6 @@ if (!readingMode) {
   appendSections(expertReading.additionalReading);
   lines.push('', '전체 HTML 결과: ' + output,
     '연구용 근거가 허용한 문장만 표시했습니다. 사건·성공·금액을 확정적으로 예측하지 않습니다.');
+  if(domainContext)appendSections(describeLinkedDomainContext(domainContext));
   process.stdout.write(lines.join('\n') + '\n');
 }

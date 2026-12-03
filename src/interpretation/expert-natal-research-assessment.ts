@@ -556,6 +556,7 @@ export function buildExpertNatalResearchAssessment(
       establishment: 'withheld' as const,
     },
     usefulRoles: R040_AUTHORITY,
+    sourceEvidenceClaims: evidence,
     evidenceIndex: Object.fromEntries(
       [
         ...executions.flatMap((execution) => Object.entries(execution.evidenceIndex)),

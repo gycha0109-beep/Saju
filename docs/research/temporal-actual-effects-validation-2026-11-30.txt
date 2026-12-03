@@ -1,0 +1,54 @@
+Base: 659c2d0517a12bea53c6c2edbd7d5c09662c1c26
+Node: v24.20.0
+Npm: 11.19.0
+Regression: 266/266 tests passed (7 files); corpus 84 distinct charts; 169 overlapping and 25 disjoint intervals.
+Corpus: 1541 withheld, 1675 membership maintained, 8 limited, 7 rescued, 2 partially strengthened local root-path observations.
+Controlled fixture: wood-bureau diversion, isolated clash pressure and competing support hold passed.
+
+=== TYPECHECK ===
+
+> myeonghwa-saju-engine@0.0.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
+
+EXIT=0
+
+=== ESLINT ===
+
+EXIT=0
+
+=== BUILD ===
+
+> myeonghwa-saju-engine@0.0.0 build
+> tsc -p tsconfig.build.json
+
+
+EXIT=0
+
+=== KOREAN_CLI_HTML ===
+명하 대운·세운·월운 통합 엔진 V1
+입력 명식: 1996-01-09 09:30 · male
+원국 통합: 6개 방법론 보존
+대운: resolved · 구간 1개
+세운: 병오
+월운: 2개 절입 구간
+시점 조합: 2개
+방법론 후보와 시간 간지의 생극 관찰: 224건
+실제 기간 중첩: 2개
+근 및 기능 변화: 0건
+최종 길흉·자동 용신 재선정·사건 확정: 미실행
+상품 발급·판매: HOLD
+HTML: C:\Users\M\AppData\Local\Temp\saju-temporal-actual-effects-20261130.html
+
+EXIT=0
+
+HTML verified: C:\Users\M\AppData\Local\Temp\saju-temporal-actual-effects-20261130.html; 239730 bytes; Korean labels verified.
+
+=== 2026-11-30 pattern condition extension ===
+84-chart corpus retained. Relevant regression: 8 files, 269/269 passed.
+TypeScript typecheck: 0; changed-file ESLint: 0; build: 0; diff check: 0.
+Korean CLI/UTF-8 HTML verification passed. Edge headless DOM process exit: 0; rendered DOM contains Korean geju/jonggyeok sections and HOLD.
+New module: src/reading/expert-temporal-pattern-effects.ts
+New tests: test/expert-temporal-pattern-effects.test.ts
+Pattern transition remains research-only; no natal mutation, reclassification, break confirmation or product release.
+Final re-run after Korean status/path labeling and full functional-path contact coverage: typecheck 0; 8 test files 269/269; ESLint 0; build 0; CLI/UTF-8 HTML/Edge headless DOM 0; git diff --check 0.

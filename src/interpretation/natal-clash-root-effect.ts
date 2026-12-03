@@ -401,6 +401,22 @@ function oppositeProjections(
   );
 }
 
+export function resolveWoodBureauWaterRootFunction(input: {
+  monthBranch: PillarFact['branch']['value'];
+  onlyWaterRoot: boolean;
+  competingWaterStems: boolean;
+}) {
+  if (input.monthBranch !== '해' && input.monthBranch !== '묘') return undefined;
+  const supportedByMonth = input.monthBranch === '해';
+  if (!supportedByMonth && (!input.onlyWaterRoot || input.competingWaterStems)) return undefined;
+  return {
+    supportFunction: supportedByMonth ? 'partially_weakened' as const : 'significantly_limited' as const,
+    residualSupport: supportedByMonth ? 'seasonal_water_support' as const : 'withheld' as const,
+    basis: supportedByMonth ? 'water_command_and_wood_diversion' as const : 'wood_command_and_sole_water_root_diversion' as const,
+    sources: [NATAL_CLASH_ROOT_SOURCE, STEM_BRANCH_SOURCE],
+  };
+}
+
 export function assessNatalClashRootEffects(
   pillars: FullPillars,
   roots: RootRelationEffectReviewReport,
@@ -443,28 +459,22 @@ export function assessNatalClashRootEffects(
     const competingWaterStems = SLOTS.filter(
       (slot) => slot !== 'day' && pillars[slot].stem.element === '수',
     );
-    const supportedByMonth = monthBranch === '해';
+
     const onlyWaterRoot = SLOTS.every(
       (slot) =>
         slot === root || !hasElement(getHiddenStemMembership(pillars[slot].branch.value), '수'),
     );
-    if (!supportedByMonth && (!onlyWaterRoot || competingWaterStems.length > 0)) return [];
+    const memberFunction = resolveWoodBureauWaterRootFunction({
+      monthBranch, onlyWaterRoot, competingWaterStems: competingWaterStems.length > 0,
+    });
+    if (!memberFunction) return [];
     return [
       {
         root,
         relationId: group.id,
         monthBranch,
         exposedWood: group.freeLeadStems,
-        supportFunction: supportedByMonth
-          ? ('partially_weakened' as const)
-          : ('significantly_limited' as const),
-        residualSupport: supportedByMonth
-          ? ('seasonal_water_support' as const)
-          : ('withheld' as const),
-        sources: [NATAL_CLASH_ROOT_SOURCE, STEM_BRANCH_SOURCE],
-        basis: supportedByMonth
-          ? ('water_command_and_wood_diversion' as const)
-          : ('wood_command_and_sole_water_root_diversion' as const),
+        ...memberFunction,
       },
     ];
   });

@@ -278,7 +278,7 @@ function buildPaths(input: {
 function controlElement(target: FiveElement): FiveElement {
   return ELEMENTS.find((element) => CONTROLS[element] === target)!;
 }
-function sourceMedicineCandidates(disease: Omit<BingyakDisease, 'id' | 'priority' | 'state' | 'evidence' | 'relationIds' | 'blockerPathIds'>) {
+function sourceMedicineCandidates(disease: Pick<BingyakDisease, 'sourceElement' | 'targetElement' | 'blockerElement'>) {
   const candidates: { action: MedicineAction; element: FiveElement; explanation: string }[] = [
     { action: 'control_source', element: controlElement(disease.sourceElement), explanation: '병의 근원이 되는 기운을 직접 제어하는 작용' },
     { action: 'drain_source', element: GENERATES[disease.sourceElement], explanation: '병의 근원에서 생겨나는 방향으로 기운을 설기하는 작용' },
@@ -300,6 +300,10 @@ function sourceMedicineCandidates(disease: Omit<BingyakDisease, 'id' | 'priority
     });
   }
   return candidates;
+}
+
+export function deriveExpertNatalBingyakMedicineCandidates(disease: Pick<BingyakDisease, 'sourceElement' | 'targetElement' | 'blockerElement'>) {
+  return sourceMedicineCandidates(disease);
 }
 
 function buildDiseases(paths: readonly BingyakPath[], monthCommandElement: FiveElement): BingyakDisease[] {
