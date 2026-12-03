@@ -1,0 +1,1086 @@
+{
+  "runtimeCommit": "97f1d7dcdb1ccb3aaa00318513711cfbc3988c7d",
+  "measurements": [
+    {
+      "n": 1,
+      "scope": "all",
+      "pair": false,
+      "known": true,
+      "commit": "97f1d7dcdb1ccb3aaa00318513711cfbc3988c7d",
+      "chapters": 34,
+      "linkedSections": 63,
+      "approvals": [
+        {
+          "chapterId": "wealth.acquire",
+          "approval": "existing",
+          "limit": "수입·거래 성사 및 획득 규모는 예측하지 않습니다."
+        },
+        {
+          "chapterId": "wealth.accumulate",
+          "approval": "existing",
+          "limit": "자산 규모나 실제 저축률은 판정하지 않습니다."
+        },
+        {
+          "chapterId": "wealth.manage",
+          "approval": "existing",
+          "limit": "구체적인 자산 배분이나 재무 조언은 제공하지 않습니다."
+        },
+        {
+          "chapterId": "wealth.invest",
+          "approval": "bounded",
+          "limit": "재성 제어·자원 유지·강화·회복·제약에 한정합니다. 유효 보완 작용과 근 자체 손상의 미확보 양성 범위는 유보합니다. 투자 성과·수익률·매매 결정은 판단하지 않습니다."
+        },
+        {
+          "chapterId": "career.aptitude",
+          "approval": "supported",
+          "limit": "전통 직업 기능의 실제 작용과 제약을 탐색합니다. 객관적 직업 능력이나 직업 배정을 확정하지 않습니다."
+        },
+        {
+          "chapterId": "career.employment",
+          "approval": "existing",
+          "limit": "채용·취업일은 제외합니다. 관인·살인의 전체 성립은 원본 판정의 유보를 보존합니다."
+        },
+        {
+          "chapterId": "career.change",
+          "approval": "bounded",
+          "limit": "기존 역할 유지·제약 심화·신규 대안 형성에 한정합니다. 실제 기존 역할 기능의 완전한 소멸은 미검증이며 출처 종료를 역할 소멸로 해석하지 않습니다."
+        },
+        {
+          "chapterId": "career.promotion",
+          "approval": "bounded",
+          "limit": "확인된 국소 책임·지원·제약 및 근 작용에 한정합니다. 시간별 근 지원을 전문 기능 강화·형성이나 전체 복합 연쇄의 감당 및 성립으로 확대하지 않습니다."
+        },
+        {
+          "chapterId": "career.honor",
+          "approval": "existing",
+          "limit": "역사적 관직·공적 책임의 구조만 해석합니다. 현대 평판·수상·대중의 인정 및 지위 획득 사건은 명리학적 판정 범위가 아닙니다."
+        },
+        {
+          "chapterId": "business.aptitude",
+          "approval": "supported",
+          "limit": "주도·산출·자원화의 개별 실제 기능에 한정하며 사업 성공이나 전체 감당을 확정하지 않습니다."
+        },
+        {
+          "chapterId": "business.start",
+          "approval": "existing",
+          "limit": "사업 등록·창업 성사·매출은 제외합니다. 국소 기능이 실제 창업 활동을 뜻하지 않습니다."
+        },
+        {
+          "chapterId": "business.manage",
+          "approval": "existing",
+          "limit": "실제 회사 경영 능력·성과나 재무 상태는 판단하지 않습니다."
+        },
+        {
+          "chapterId": "business.partner",
+          "approval": "supported",
+          "limit": "개별 역할 및 선언된 공동·별도 자원과 국소 양자 비교에 한정합니다. 실제 자원 이전·상대 행동·의존·성공을 확정하지 않습니다."
+        },
+        {
+          "chapterId": "business.expand",
+          "approval": "bounded",
+          "limit": "확인된 국소 생산·자원·책임 기능과 근 작용에 한정합니다. 시간별 근 지원과 전체 전문 기능 강화·형성·복합 감당의 미검증 범위는 유보합니다."
+        },
+        {
+          "chapterId": "romance.new",
+          "approval": "supported",
+          "limit": "원국 대비 정확한 국소 기능 형성·노출만 관찰합니다. 실제 사람의 출현·만남 및 사건 시점을 확정하지 않습니다."
+        },
+        {
+          "chapterId": "romance.develop",
+          "approval": "bounded",
+          "limit": "확인된 동일 성궁 경로의 유지·강화·제약에 한정합니다. 동일 경로의 실제 회복 양성 미확인 범위는 유보합니다."
+        },
+        {
+          "chapterId": "interpersonal.benefactor",
+          "approval": "bounded",
+          "limit": "인성 실제 지원과 제약, 전통 귀인 표지를 구별합니다. 관인상생·구응 단독 성립 및 미확인 시간별 독립 지원 양성은 유보합니다."
+        },
+        {
+          "chapterId": "interpersonal.support",
+          "approval": "bounded",
+          "limit": "인성·비겁의 국소 지원·제약과 공존에 한정합니다. 관인상생·구응 단독 성립 및 미확인 시간별 독립 지원 양성은 유보합니다."
+        },
+        {
+          "chapterId": "interpersonal.cooperate",
+          "approval": "existing",
+          "limit": "실제 타인의 협력 여부를 확정하지 않습니다."
+        },
+        {
+          "chapterId": "interpersonal.compete",
+          "approval": "existing",
+          "limit": "승패·갈등·타인의 행동을 예측하지 않습니다."
+        },
+        {
+          "chapterId": "marriage.spouse",
+          "approval": "existing",
+          "limit": "배우자의 성격·외모·존재·성적 지향을 추정하지 않습니다."
+        },
+        {
+          "chapterId": "marriage.timing",
+          "approval": "supported",
+          "limit": "성궁 직접 연결과 독립 장기 기능의 조건·동기간 공존을 구별합니다. 결혼 사건·날짜를 확정하지 않습니다."
+        },
+        {
+          "chapterId": "marriage.conjugal",
+          "approval": "bounded",
+          "limit": "혼인 특화 성궁 구조 및 검증된 방향별 제약에 한정합니다. 두 명식 간 방향별 확정 보완 양성 미확인 범위는 유보합니다."
+        },
+        {
+          "chapterId": "family.parents",
+          "approval": "existing",
+          "limit": "부모의 실제 건강·재산·생사·행동을 추정하지 않습니다."
+        },
+        {
+          "chapterId": "family.siblings",
+          "approval": "existing",
+          "limit": "형제자매 수·관계 만족도나 실제 행동을 판단하지 않습니다."
+        },
+        {
+          "chapterId": "family.children",
+          "approval": "existing",
+          "limit": "출산 여부·자녀 수·건강·미래를 단정하지 않습니다."
+        },
+        {
+          "chapterId": "family.relations",
+          "approval": "existing",
+          "limit": "가족 전체 화목·불화나 구성원의 행동을 단정하지 않습니다."
+        },
+        {
+          "chapterId": "health.historical",
+          "approval": "existing",
+          "limit": "전통적 구조만 해석하며 의학적 체질·진단·질병 예측을 산출하지 않습니다."
+        },
+        {
+          "chapterId": "health.balance",
+          "approval": "existing",
+          "limit": "전통적 구조만 해석하며 의학적 체질·진단·질병 예측을 산출하지 않습니다."
+        },
+        {
+          "chapterId": "health.time",
+          "approval": "existing",
+          "limit": "전통적 구조만 해석하며 의학적 체질·진단·질병 예측을 산출하지 않습니다."
+        },
+        {
+          "chapterId": "academic.learning",
+          "approval": "existing",
+          "limit": "현대 학습 방식의 탐색 관점에 한정하며 성향의 객관 측정·지능은 제외합니다."
+        },
+        {
+          "chapterId": "academic.exam",
+          "approval": "existing",
+          "limit": "성적·합격은 제외하며 관인·살인 전체 성립 및 문창·학당의 추가 조건 유보를 보존합니다."
+        },
+        {
+          "chapterId": "academic.admission",
+          "approval": "supported",
+          "limit": "기존 학습 기반과 새 교육 단계의 요구 및 확인된 국소 장기 작용을 구별합니다. 진학·합격 사건은 확정하지 않습니다."
+        },
+        {
+          "chapterId": "academic.major",
+          "approval": "supported",
+          "limit": "독립 학문 활동별 전통 기능을 현대 탐색에 제한적으로 적용합니다. 객관적 능력 등급이나 전공 추천 순위를 확정하지 않습니다."
+        }
+      ],
+      "periods": [
+        {
+          "role": "subject",
+          "scenarios": 1,
+          "frames": 2,
+          "fullCoverage": true,
+          "parents": 9,
+          "first": "1986-01-31T15:00:00.000Z",
+          "last": "1986-02-28T15:00:00.000Z"
+        }
+      ],
+      "prepareMs": 3379.6119000000003,
+      "interpretMs": 7375.2715,
+      "archiveMs": 2638.143400000001,
+      "deliveryMs": 4498.265900000001,
+      "logicalPacketCount": 3408,
+      "verifiedMs": 6703.9403999999995,
+      "replayMs": 11.61620000000039,
+      "archiveBytes": 128026916,
+      "compressedBytes": 9213714,
+      "packets": 3497,
+      "totalPacketBytes": 14352464,
+      "maxPacketBytes": 131070,
+      "selectedReads": 43,
+      "fieldStats": {
+        "packets": 5,
+        "maxBytes": 3916
+      },
+      "diskReplay": false,
+      "peakRssKiB": 1804252,
+      "officialIssueAuthorized": false,
+      "maySell": false
+    },
+    {
+      "n": 1,
+      "scope": "selected",
+      "pair": false,
+      "known": true,
+      "commit": "97f1d7dcdb1ccb3aaa00318513711cfbc3988c7d",
+      "chapters": 1,
+      "linkedSections": 7,
+      "approvals": [
+        {
+          "chapterId": "wealth.invest",
+          "approval": "bounded",
+          "limit": "재성 제어·자원 유지·강화·회복·제약에 한정합니다. 유효 보완 작용과 근 자체 손상의 미확보 양성 범위는 유보합니다. 투자 성과·수익률·매매 결정은 판단하지 않습니다."
+        }
+      ],
+      "periods": [
+        {
+          "role": "subject",
+          "scenarios": 1,
+          "frames": 2,
+          "fullCoverage": true,
+          "parents": 9,
+          "first": "1986-01-31T15:00:00.000Z",
+          "last": "1986-02-28T15:00:00.000Z"
+        }
+      ],
+      "prepareMs": 2949.8301,
+      "interpretMs": 854.1079000000004,
+      "archiveMs": 1211.9469,
+      "deliveryMs": 3313.4605,
+      "logicalPacketCount": 208,
+      "verifiedMs": 4366.3626,
+      "replayMs": 2.404000000000451,
+      "archiveBytes": 88888023,
+      "compressedBytes": 6551570,
+      "packets": 283,
+      "totalPacketBytes": 11796836,
+      "maxPacketBytes": 131070,
+      "selectedReads": 33,
+      "fieldStats": {
+        "packets": 99,
+        "maxBytes": 122908
+      },
+      "diskReplay": true,
+      "peakRssKiB": 1608716,
+      "officialIssueAuthorized": false,
+      "maySell": false
+    },
+    {
+      "n": 1,
+      "scope": "all",
+      "pair": true,
+      "known": true,
+      "commit": "97f1d7dcdb1ccb3aaa00318513711cfbc3988c7d",
+      "chapters": 34,
+      "linkedSections": 63,
+      "approvals": [
+        {
+          "chapterId": "wealth.acquire",
+          "approval": "existing",
+          "limit": "수입·거래 성사 및 획득 규모는 예측하지 않습니다."
+        },
+        {
+          "chapterId": "wealth.accumulate",
+          "approval": "existing",
+          "limit": "자산 규모나 실제 저축률은 판정하지 않습니다."
+        },
+        {
+          "chapterId": "wealth.manage",
+          "approval": "existing",
+          "limit": "구체적인 자산 배분이나 재무 조언은 제공하지 않습니다."
+        },
+        {
+          "chapterId": "wealth.invest",
+          "approval": "bounded",
+          "limit": "재성 제어·자원 유지·강화·회복·제약에 한정합니다. 유효 보완 작용과 근 자체 손상의 미확보 양성 범위는 유보합니다. 투자 성과·수익률·매매 결정은 판단하지 않습니다."
+        },
+        {
+          "chapterId": "career.aptitude",
+          "approval": "supported",
+          "limit": "전통 직업 기능의 실제 작용과 제약을 탐색합니다. 객관적 직업 능력이나 직업 배정을 확정하지 않습니다."
+        },
+        {
+          "chapterId": "career.employment",
+          "approval": "existing",
+          "limit": "채용·취업일은 제외합니다. 관인·살인의 전체 성립은 원본 판정의 유보를 보존합니다."
+        },
+        {
+          "chapterId": "career.change",
+          "approval": "bounded",
+          "limit": "기존 역할 유지·제약 심화·신규 대안 형성에 한정합니다. 실제 기존 역할 기능의 완전한 소멸은 미검증이며 출처 종료를 역할 소멸로 해석하지 않습니다."
+        },
+        {
+          "chapterId": "career.promotion",
+          "approval": "bounded",
+          "limit": "확인된 국소 책임·지원·제약 및 근 작용에 한정합니다. 시간별 근 지원을 전문 기능 강화·형성이나 전체 복합 연쇄의 감당 및 성립으로 확대하지 않습니다."
+        },
+        {
+          "chapterId": "career.honor",
+          "approval": "existing",
+          "limit": "역사적 관직·공적 책임의 구조만 해석합니다. 현대 평판·수상·대중의 인정 및 지위 획득 사건은 명리학적 판정 범위가 아닙니다."
+        },
+        {
+          "chapterId": "business.aptitude",
+          "approval": "supported",
+          "limit": "주도·산출·자원화의 개별 실제 기능에 한정하며 사업 성공이나 전체 감당을 확정하지 않습니다."
+        },
+        {
+          "chapterId": "business.start",
+          "approval": "existing",
+          "limit": "사업 등록·창업 성사·매출은 제외합니다. 국소 기능이 실제 창업 활동을 뜻하지 않습니다."
+        },
+        {
+          "chapterId": "business.manage",
+          "approval": "existing",
+          "limit": "실제 회사 경영 능력·성과나 재무 상태는 판단하지 않습니다."
+        },
+        {
+          "chapterId": "business.partner",
+          "approval": "supported",
+          "limit": "개별 역할 및 선언된 공동·별도 자원과 국소 양자 비교에 한정합니다. 실제 자원 이전·상대 행동·의존·성공을 확정하지 않습니다."
+        },
+        {
+          "chapterId": "business.expand",
+          "approval": "bounded",
+          "limit": "확인된 국소 생산·자원·책임 기능과 근 작용에 한정합니다. 시간별 근 지원과 전체 전문 기능 강화·형성·복합 감당의 미검증 범위는 유보합니다."
+        },
+        {
+          "chapterId": "romance.new",
+          "approval": "supported",
+          "limit": "원국 대비 정확한 국소 기능 형성·노출만 관찰합니다. 실제 사람의 출현·만남 및 사건 시점을 확정하지 않습니다."
+        },
+        {
+          "chapterId": "romance.develop",
+          "approval": "bounded",
+          "limit": "확인된 동일 성궁 경로의 유지·강화·제약에 한정합니다. 동일 경로의 실제 회복 양성 미확인 범위는 유보합니다."
+        },
+        {
+          "chapterId": "interpersonal.benefactor",
+          "approval": "bounded",
+          "limit": "인성 실제 지원과 제약, 전통 귀인 표지를 구별합니다. 관인상생·구응 단독 성립 및 미확인 시간별 독립 지원 양성은 유보합니다."
+        },
+        {
+          "chapterId": "interpersonal.support",
+          "approval": "bounded",
+          "limit": "인성·비겁의 국소 지원·제약과 공존에 한정합니다. 관인상생·구응 단독 성립 및 미확인 시간별 독립 지원 양성은 유보합니다."
+        },
+        {
+          "chapterId": "interpersonal.cooperate",
+          "approval": "existing",
+          "limit": "실제 타인의 협력 여부를 확정하지 않습니다."
+        },
+        {
+          "chapterId": "interpersonal.compete",
+          "approval": "existing",
+          "limit": "승패·갈등·타인의 행동을 예측하지 않습니다."
+        },
+        {
+          "chapterId": "marriage.spouse",
+          "approval": "existing",
+          "limit": "배우자의 성격·외모·존재·성적 지향을 추정하지 않습니다."
+        },
+        {
+          "chapterId": "marriage.timing",
+          "approval": "supported",
+          "limit": "성궁 직접 연결과 독립 장기 기능의 조건·동기간 공존을 구별합니다. 결혼 사건·날짜를 확정하지 않습니다."
+        },
+        {
+          "chapterId": "marriage.conjugal",
+          "approval": "bounded",
+          "limit": "혼인 특화 성궁 구조 및 검증된 방향별 제약에 한정합니다. 두 명식 간 방향별 확정 보완 양성 미확인 범위는 유보합니다."
+        },
+        {
+          "chapterId": "family.parents",
+          "approval": "existing",
+          "limit": "부모의 실제 건강·재산·생사·행동을 추정하지 않습니다."
+        },
+        {
+          "chapterId": "family.siblings",
+          "approval": "existing",
+          "limit": "형제자매 수·관계 만족도나 실제 행동을 판단하지 않습니다."
+        },
+        {
+          "chapterId": "family.children",
+          "approval": "existing",
+          "limit": "출산 여부·자녀 수·건강·미래를 단정하지 않습니다."
+        },
+        {
+          "chapterId": "family.relations",
+          "approval": "existing",
+          "limit": "가족 전체 화목·불화나 구성원의 행동을 단정하지 않습니다."
+        },
+        {
+          "chapterId": "health.historical",
+          "approval": "existing",
+          "limit": "전통적 구조만 해석하며 의학적 체질·진단·질병 예측을 산출하지 않습니다."
+        },
+        {
+          "chapterId": "health.balance",
+          "approval": "existing",
+          "limit": "전통적 구조만 해석하며 의학적 체질·진단·질병 예측을 산출하지 않습니다."
+        },
+        {
+          "chapterId": "health.time",
+          "approval": "existing",
+          "limit": "전통적 구조만 해석하며 의학적 체질·진단·질병 예측을 산출하지 않습니다."
+        },
+        {
+          "chapterId": "academic.learning",
+          "approval": "existing",
+          "limit": "현대 학습 방식의 탐색 관점에 한정하며 성향의 객관 측정·지능은 제외합니다."
+        },
+        {
+          "chapterId": "academic.exam",
+          "approval": "existing",
+          "limit": "성적·합격은 제외하며 관인·살인 전체 성립 및 문창·학당의 추가 조건 유보를 보존합니다."
+        },
+        {
+          "chapterId": "academic.admission",
+          "approval": "supported",
+          "limit": "기존 학습 기반과 새 교육 단계의 요구 및 확인된 국소 장기 작용을 구별합니다. 진학·합격 사건은 확정하지 않습니다."
+        },
+        {
+          "chapterId": "academic.major",
+          "approval": "supported",
+          "limit": "독립 학문 활동별 전통 기능을 현대 탐색에 제한적으로 적용합니다. 객관적 능력 등급이나 전공 추천 순위를 확정하지 않습니다."
+        }
+      ],
+      "periods": [
+        {
+          "role": "subject",
+          "scenarios": 1,
+          "frames": 2,
+          "fullCoverage": true,
+          "parents": 9,
+          "first": "1986-01-31T15:00:00.000Z",
+          "last": "1986-02-28T15:00:00.000Z"
+        },
+        {
+          "role": "target",
+          "scenarios": 1,
+          "frames": 2,
+          "fullCoverage": true,
+          "parents": 4,
+          "first": "1986-01-31T15:00:00.000Z",
+          "last": "1986-02-28T15:00:00.000Z"
+        }
+      ],
+      "prepareMs": 4522.8953,
+      "interpretMs": 13926.1682,
+      "archiveMs": 5938.409600000003,
+      "deliveryMs": 8715.723999999995,
+      "logicalPacketCount": 3678,
+      "verifiedMs": 11144.881999999998,
+      "replayMs": 36.712399999996705,
+      "archiveBytes": 138240224,
+      "compressedBytes": 10420590,
+      "packets": 3771,
+      "totalPacketBytes": 15943952,
+      "maxPacketBytes": 131070,
+      "selectedReads": 44,
+      "fieldStats": {
+        "packets": 5,
+        "maxBytes": 3916
+      },
+      "diskReplay": false,
+      "peakRssKiB": 1936740,
+      "officialIssueAuthorized": false,
+      "maySell": false
+    },
+    {
+      "n": 3,
+      "scope": "selected",
+      "pair": false,
+      "known": true,
+      "commit": "97f1d7dcdb1ccb3aaa00318513711cfbc3988c7d",
+      "chapters": 1,
+      "linkedSections": 7,
+      "approvals": [
+        {
+          "chapterId": "wealth.invest",
+          "approval": "bounded",
+          "limit": "재성 제어·자원 유지·강화·회복·제약에 한정합니다. 유효 보완 작용과 근 자체 손상의 미확보 양성 범위는 유보합니다. 투자 성과·수익률·매매 결정은 판단하지 않습니다."
+        }
+      ],
+      "periods": [
+        {
+          "role": "subject",
+          "scenarios": 1,
+          "frames": 6,
+          "fullCoverage": true,
+          "parents": 17,
+          "first": "1986-01-31T15:00:00.000Z",
+          "last": "1986-04-30T15:00:00.000Z"
+        }
+      ],
+      "prepareMs": 10591.095399999998,
+      "interpretMs": 3604.9308,
+      "archiveMs": 3623.4908000000014,
+      "deliveryMs": 10484.1519,
+      "logicalPacketCount": 299,
+      "verifiedMs": 14511.172899999998,
+      "replayMs": 4.334000000002561,
+      "archiveBytes": 189031655,
+      "compressedBytes": 13370504,
+      "packets": 468,
+      "totalPacketBytes": 21528255,
+      "maxPacketBytes": 131063,
+      "selectedReads": 35,
+      "fieldStats": {
+        "packets": 5,
+        "maxBytes": 7472
+      },
+      "diskReplay": false,
+      "peakRssKiB": 2188608,
+      "officialIssueAuthorized": false,
+      "maySell": false
+    },
+    {
+      "n": 3,
+      "scope": "selected",
+      "pair": true,
+      "known": false,
+      "commit": "97f1d7dcdb1ccb3aaa00318513711cfbc3988c7d",
+      "chapters": 1,
+      "linkedSections": 5,
+      "approvals": [
+        {
+          "chapterId": "marriage.conjugal",
+          "approval": "bounded",
+          "limit": "혼인 특화 성궁 구조 및 검증된 방향별 제약에 한정합니다. 두 명식 간 방향별 확정 보완 양성 미확인 범위는 유보합니다."
+        }
+      ],
+      "periods": [
+        {
+          "role": "subject",
+          "scenarios": 1,
+          "frames": 6,
+          "fullCoverage": true,
+          "parents": 8,
+          "first": "2026-11-30T15:00:00.000Z",
+          "last": "2027-02-28T15:00:00.000Z"
+        },
+        {
+          "role": "target",
+          "scenarios": 1,
+          "frames": 6,
+          "fullCoverage": true,
+          "parents": 8,
+          "first": "2026-11-30T15:00:00.000Z",
+          "last": "2027-02-28T15:00:00.000Z"
+        }
+      ],
+      "prepareMs": 4031.5388000000003,
+      "interpretMs": 3307.356100000001,
+      "archiveMs": 573.8044999999984,
+      "deliveryMs": 871.3387999999995,
+      "logicalPacketCount": 303,
+      "verifiedMs": 760.6549000000014,
+      "replayMs": 6.8298999999969965,
+      "archiveBytes": 9258168,
+      "compressedBytes": 1125727,
+      "packets": 310,
+      "totalPacketBytes": 2154418,
+      "maxPacketBytes": 128148,
+      "selectedReads": 25,
+      "fieldStats": {
+        "packets": 5,
+        "maxBytes": 5700
+      },
+      "diskReplay": false,
+      "peakRssKiB": 434068,
+      "officialIssueAuthorized": false,
+      "maySell": false
+    },
+    {
+      "n": 6,
+      "scope": "selected",
+      "pair": false,
+      "known": true,
+      "commit": "97f1d7dcdb1ccb3aaa00318513711cfbc3988c7d",
+      "chapters": 1,
+      "linkedSections": 7,
+      "approvals": [
+        {
+          "chapterId": "wealth.invest",
+          "approval": "bounded",
+          "limit": "재성 제어·자원 유지·강화·회복·제약에 한정합니다. 유효 보완 작용과 근 자체 손상의 미확보 양성 범위는 유보합니다. 투자 성과·수익률·매매 결정은 판단하지 않습니다."
+        }
+      ],
+      "periods": [
+        {
+          "role": "subject",
+          "scenarios": 1,
+          "frames": 12,
+          "fullCoverage": true,
+          "parents": 29,
+          "first": "1986-01-31T15:00:00.000Z",
+          "last": "1986-07-31T15:00:00.000Z"
+        }
+      ],
+      "prepareMs": 33104.320100000004,
+      "interpretMs": 11892.484299999996,
+      "archiveMs": 12671.465199999999,
+      "deliveryMs": 27433.6265,
+      "logicalPacketCount": 512,
+      "verifiedMs": 36774.5925,
+      "replayMs": 4.454800000006799,
+      "archiveBytes": 433411631,
+      "compressedBytes": 29664983,
+      "packets": 850,
+      "totalPacketBytes": 48793481,
+      "maxPacketBytes": 131063,
+      "selectedReads": 35,
+      "fieldStats": {
+        "packets": 5,
+        "maxBytes": 7632
+      },
+      "diskReplay": false,
+      "peakRssKiB": 4426476,
+      "officialIssueAuthorized": false,
+      "maySell": false
+    },
+    {
+      "n": 6,
+      "scope": "selected",
+      "pair": true,
+      "known": false,
+      "commit": "97f1d7dcdb1ccb3aaa00318513711cfbc3988c7d",
+      "chapters": 1,
+      "linkedSections": 5,
+      "approvals": [
+        {
+          "chapterId": "marriage.conjugal",
+          "approval": "bounded",
+          "limit": "혼인 특화 성궁 구조 및 검증된 방향별 제약에 한정합니다. 두 명식 간 방향별 확정 보완 양성 미확인 범위는 유보합니다."
+        }
+      ],
+      "periods": [
+        {
+          "role": "subject",
+          "scenarios": 1,
+          "frames": 12,
+          "fullCoverage": true,
+          "parents": 14,
+          "first": "2026-11-30T15:00:00.000Z",
+          "last": "2027-05-31T15:00:00.000Z"
+        },
+        {
+          "role": "target",
+          "scenarios": 1,
+          "frames": 12,
+          "fullCoverage": true,
+          "parents": 14,
+          "first": "2026-11-30T15:00:00.000Z",
+          "last": "2027-05-31T15:00:00.000Z"
+        }
+      ],
+      "prepareMs": 7564.7669000000005,
+      "interpretMs": 6898.2087999999985,
+      "archiveMs": 820.5947000000015,
+      "deliveryMs": 1172.3053,
+      "logicalPacketCount": 438,
+      "verifiedMs": 1868.745500000001,
+      "replayMs": 2.924699999999575,
+      "archiveBytes": 17214226,
+      "compressedBytes": 2013826,
+      "packets": 460,
+      "totalPacketBytes": 3148501,
+      "maxPacketBytes": 130566,
+      "selectedReads": 25,
+      "fieldStats": {
+        "packets": 5,
+        "maxBytes": 5828
+      },
+      "diskReplay": false,
+      "peakRssKiB": 571716,
+      "officialIssueAuthorized": false,
+      "maySell": false
+    },
+    {
+      "n": 12,
+      "scope": "selected",
+      "pair": false,
+      "known": true,
+      "commit": "97f1d7dcdb1ccb3aaa00318513711cfbc3988c7d",
+      "chapters": 1,
+      "linkedSections": 7,
+      "approvals": [
+        {
+          "chapterId": "wealth.invest",
+          "approval": "bounded",
+          "limit": "재성 제어·자원 유지·강화·회복·제약에 한정합니다. 유효 보완 작용과 근 자체 손상의 미확보 양성 범위는 유보합니다. 투자 성과·수익률·매매 결정은 판단하지 않습니다."
+        }
+      ],
+      "periods": [
+        {
+          "role": "subject",
+          "scenarios": 1,
+          "frames": 24,
+          "fullCoverage": true,
+          "parents": 53,
+          "first": "1986-01-31T15:00:00.000Z",
+          "last": "1987-01-31T15:00:00.000Z"
+        }
+      ],
+      "prepareMs": 52484.4805,
+      "interpretMs": 19378.248199999995,
+      "archiveMs": 19973.7702,
+      "deliveryMs": 44575.28210000002,
+      "logicalPacketCount": 927,
+      "verifiedMs": 57215.8057,
+      "replayMs": 4.845399999991059,
+      "archiveBytes": 920004639,
+      "compressedBytes": 62218511,
+      "packets": 1592,
+      "totalPacketBytes": 101861311,
+      "maxPacketBytes": 131064,
+      "selectedReads": 37,
+      "fieldStats": {
+        "packets": 5,
+        "maxBytes": 7764
+      },
+      "diskReplay": false,
+      "peakRssKiB": 8761872,
+      "officialIssueAuthorized": false,
+      "maySell": false
+    },
+    {
+      "n": 12,
+      "scope": "selected",
+      "pair": true,
+      "known": false,
+      "commit": "97f1d7dcdb1ccb3aaa00318513711cfbc3988c7d",
+      "chapters": 1,
+      "linkedSections": 5,
+      "approvals": [
+        {
+          "chapterId": "marriage.conjugal",
+          "approval": "bounded",
+          "limit": "혼인 특화 성궁 구조 및 검증된 방향별 제약에 한정합니다. 두 명식 간 방향별 확정 보완 양성 미확인 범위는 유보합니다."
+        }
+      ],
+      "periods": [
+        {
+          "role": "subject",
+          "scenarios": 1,
+          "frames": 24,
+          "fullCoverage": true,
+          "parents": 26,
+          "first": "2026-11-30T15:00:00.000Z",
+          "last": "2027-11-30T15:00:00.000Z"
+        },
+        {
+          "role": "target",
+          "scenarios": 1,
+          "frames": 24,
+          "fullCoverage": true,
+          "parents": 26,
+          "first": "2026-11-30T15:00:00.000Z",
+          "last": "2027-11-30T15:00:00.000Z"
+        }
+      ],
+      "prepareMs": 13939.768,
+      "interpretMs": 11086.466499999999,
+      "archiveMs": 2221.112399999998,
+      "deliveryMs": 2286.980300000003,
+      "logicalPacketCount": 699,
+      "verifiedMs": 2920.635900000001,
+      "replayMs": 3.4910000000018044,
+      "archiveBytes": 34126646,
+      "compressedBytes": 3987546,
+      "packets": 722,
+      "totalPacketBytes": 6312606,
+      "maxPacketBytes": 130739,
+      "selectedReads": 26,
+      "fieldStats": {
+        "packets": 5,
+        "maxBytes": 5828
+      },
+      "diskReplay": false,
+      "peakRssKiB": 1081324,
+      "officialIssueAuthorized": false,
+      "maySell": false
+    },
+    {
+      "n": 36,
+      "scope": "selected",
+      "pair": false,
+      "known": false,
+      "commit": "97f1d7dcdb1ccb3aaa00318513711cfbc3988c7d",
+      "chapters": 1,
+      "linkedSections": 6,
+      "approvals": [
+        {
+          "chapterId": "wealth.invest",
+          "approval": "bounded",
+          "limit": "재성 제어·자원 유지·강화·회복·제약에 한정합니다. 유효 보완 작용과 근 자체 손상의 미확보 양성 범위는 유보합니다. 투자 성과·수익률·매매 결정은 판단하지 않습니다."
+        }
+      ],
+      "periods": [
+        {
+          "role": "subject",
+          "scenarios": 1,
+          "frames": 72,
+          "fullCoverage": true,
+          "parents": 76,
+          "first": "2026-11-30T15:00:00.000Z",
+          "last": "2029-11-30T15:00:00.000Z"
+        }
+      ],
+      "prepareMs": 16121.555,
+      "interpretMs": 350.3970999999983,
+      "archiveMs": 1781.684000000001,
+      "deliveryMs": 2052.0407000000014,
+      "logicalPacketCount": 427,
+      "verifiedMs": 2708.7212,
+      "replayMs": 3.0604000000021188,
+      "archiveBytes": 52490145,
+      "compressedBytes": 5488153,
+      "packets": 442,
+      "totalPacketBytes": 8537967,
+      "maxPacketBytes": 130710,
+      "selectedReads": 34,
+      "fieldStats": null,
+      "diskReplay": false,
+      "peakRssKiB": 858736,
+      "officialIssueAuthorized": false,
+      "maySell": false
+    },
+    {
+      "n": 60,
+      "scope": "selected",
+      "pair": false,
+      "known": false,
+      "commit": "97f1d7dcdb1ccb3aaa00318513711cfbc3988c7d",
+      "chapters": 1,
+      "linkedSections": 6,
+      "approvals": [
+        {
+          "chapterId": "wealth.invest",
+          "approval": "bounded",
+          "limit": "재성 제어·자원 유지·강화·회복·제약에 한정합니다. 유효 보완 작용과 근 자체 손상의 미확보 양성 범위는 유보합니다. 투자 성과·수익률·매매 결정은 판단하지 않습니다."
+        }
+      ],
+      "periods": [
+        {
+          "role": "subject",
+          "scenarios": 1,
+          "frames": 120,
+          "fullCoverage": true,
+          "parents": 126,
+          "first": "2026-11-30T15:00:00.000Z",
+          "last": "2031-11-30T15:00:00.000Z"
+        }
+      ],
+      "prepareMs": 31086.7238,
+      "interpretMs": 678.2475000000013,
+      "archiveMs": 3970.924700000003,
+      "deliveryMs": 4367.221099999999,
+      "logicalPacketCount": 653,
+      "verifiedMs": 5518.917199999996,
+      "replayMs": 4.077499999999418,
+      "archiveBytes": 86980894,
+      "compressedBytes": 8985954,
+      "packets": 672,
+      "totalPacketBytes": 14170557,
+      "maxPacketBytes": 129432,
+      "selectedReads": 35,
+      "fieldStats": null,
+      "diskReplay": false,
+      "peakRssKiB": 1251688,
+      "officialIssueAuthorized": false,
+      "maySell": false
+    },
+    {
+      "n": 120,
+      "scope": "selected",
+      "pair": false,
+      "known": false,
+      "commit": "97f1d7dcdb1ccb3aaa00318513711cfbc3988c7d",
+      "chapters": 1,
+      "linkedSections": 6,
+      "approvals": [
+        {
+          "chapterId": "wealth.invest",
+          "approval": "bounded",
+          "limit": "재성 제어·자원 유지·강화·회복·제약에 한정합니다. 유효 보완 작용과 근 자체 손상의 미확보 양성 범위는 유보합니다. 투자 성과·수익률·매매 결정은 판단하지 않습니다."
+        }
+      ],
+      "periods": [
+        {
+          "role": "subject",
+          "scenarios": 1,
+          "frames": 240,
+          "fullCoverage": true,
+          "parents": 251,
+          "first": "2026-11-30T15:00:00.000Z",
+          "last": "2036-11-30T15:00:00.000Z"
+        }
+      ],
+      "prepareMs": 106155.5964,
+      "interpretMs": 3116.4841000000015,
+      "archiveMs": 10397.896099999998,
+      "deliveryMs": 10296.881700000013,
+      "logicalPacketCount": 1216,
+      "verifiedMs": 14835.312000000005,
+      "replayMs": 34.023199999995995,
+      "archiveBytes": 173254493,
+      "compressedBytes": 17472194,
+      "packets": 1244,
+      "totalPacketBytes": 28284163,
+      "maxPacketBytes": 130871,
+      "selectedReads": 37,
+      "fieldStats": null,
+      "diskReplay": false,
+      "peakRssKiB": 1589832,
+      "officialIssueAuthorized": false,
+      "maySell": false
+    },
+    {
+      "n": 120,
+      "scope": "selected",
+      "pair": true,
+      "known": false,
+      "commit": "97f1d7dcdb1ccb3aaa00318513711cfbc3988c7d",
+      "chapters": 1,
+      "linkedSections": 5,
+      "approvals": [
+        {
+          "chapterId": "marriage.conjugal",
+          "approval": "bounded",
+          "limit": "혼인 특화 성궁 구조 및 검증된 방향별 제약에 한정합니다. 두 명식 간 방향별 확정 보완 양성 미확인 범위는 유보합니다."
+        }
+      ],
+      "periods": [
+        {
+          "role": "subject",
+          "scenarios": 1,
+          "frames": 240,
+          "fullCoverage": true,
+          "parents": 251,
+          "first": "2026-11-30T15:00:00.000Z",
+          "last": "2036-11-30T15:00:00.000Z"
+        },
+        {
+          "role": "target",
+          "scenarios": 1,
+          "frames": 240,
+          "fullCoverage": true,
+          "parents": 251,
+          "first": "2026-11-30T15:00:00.000Z",
+          "last": "2036-11-30T15:00:00.000Z"
+        }
+      ],
+      "prepareMs": 65276.392100000005,
+      "interpretMs": 75949.33840000001,
+      "archiveMs": 18044.258199999982,
+      "deliveryMs": 19957.867800000036,
+      "logicalPacketCount": 5421,
+      "verifiedMs": 29477.026899999997,
+      "replayMs": 41.69900000002235,
+      "archiveBytes": 446854757,
+      "compressedBytes": 63451416,
+      "packets": 5490,
+      "totalPacketBytes": 62173186,
+      "maxPacketBytes": 131064,
+      "selectedReads": 45,
+      "fieldStats": null,
+      "diskReplay": false,
+      "peakRssKiB": 2952580,
+      "officialIssueAuthorized": false,
+      "maySell": false
+    }
+  ],
+  "v2Parity": {
+    "pass": true,
+    "raw": "0bafa19d1731ef2d1cf6e971e832148bb4777354cd17726e6c11223608381905",
+    "source": "7feb0e03b61cb6a98b5f8407538c09e177f6b892fdbbdf3258dedc5b11f2633f",
+    "directory": "7466532d237e5e443bc0a068430835244d5158fbf65f0a2cdda536196056b0af",
+    "packetKeys": "2e0774b33417106f91227be60fc24b2650ed98c324c4134f2a4fdb5c3bdeaa56",
+    "legacy": [
+      [
+        "wealth.acquire",
+        "e0d325a99461e4ddbe8aa8ed0ba456a3bdfe2e12609337ead220b094bcabf452"
+      ],
+      [
+        "wealth.accumulate",
+        "ea5cfe92bc9d25df1987f7882729b5a0576135ebe9bc381288045a1aab2ca607"
+      ],
+      [
+        "wealth.manage",
+        "2efd4bc8a42d4be380d4567472983a5dcecf5e4d71c5d0095ce3eeed860ed925"
+      ],
+      [
+        "career.employment",
+        "586d4e4754720f63cc6bdb32f05b94210b352bc6e0862ae81d1558c62386d3d7"
+      ],
+      [
+        "career.honor",
+        "641cfb8f0dc39a448d848e8b126efad8b13550e8f043bd4a66c251fd0cdb1775"
+      ],
+      [
+        "business.start",
+        "abf2ff43f92e25ae8d5f006276f84e7d0d39fce615e75726a00e3e5bd1474184"
+      ],
+      [
+        "business.manage",
+        "e1558b5ceff742940ce79909a3a6754c96c6f3b49a54b85eece7824c345c9580"
+      ],
+      [
+        "interpersonal.cooperate",
+        "ce9e917519f238dc82ccdc837bc2e43317bae28648e79fdaf2165fae4dac2350"
+      ],
+      [
+        "interpersonal.compete",
+        "2375453344ab26ff05f5e88bf2bf493ac1683ad4eb08a2d1cec099c4ba9eb222"
+      ],
+      [
+        "marriage.spouse",
+        "21f2c4aeeb265b16f85f446e790e54177ac6a8a45c45ad932dd0074545660255"
+      ],
+      [
+        "family.parents",
+        "d6a2ca3b0992fa87de417990952d6bf80b317dbb7c4704c18e13ad39334328f2"
+      ],
+      [
+        "family.siblings",
+        "911e2aeed6c57b16da48cd86f61d4bedcad0be1f2ba8762103b33c503d8e7c25"
+      ],
+      [
+        "family.children",
+        "f64d9664e0dd0d618faf0c7af3bb8d6b9fe105c1f1bbcc772fda57b2bbd81f0f"
+      ],
+      [
+        "family.relations",
+        "1933110ea2c1705ad0fd7046e7ad9e174de4f8a7e747aa983941df77e0d0cd0d"
+      ],
+      [
+        "health.historical",
+        "f55c4ce8012af3229a8e02fb6118a6744feec5a91aef4ac1d4cf5c3ba4b9b8e3"
+      ],
+      [
+        "health.balance",
+        "cafc924884ca4617d8786ac1adfdda492c30aab963a0d3de1e0040577f2e9915"
+      ],
+      [
+        "health.time",
+        "4054414fadbdd2b95223ad93a458881e484168162ac7fdbe845ccb0cee90c9b3"
+      ],
+      [
+        "academic.learning",
+        "0bc45a01cbbdb78a3fa01422e545c5a1aa434479e5f50bb51ee70d9011719c0e"
+      ],
+      [
+        "academic.exam",
+        "eb44a4f934138538f05963401dd14d083cc051d82504660ac38d2e3236441315"
+      ]
+    ],
+    "chapters": 34,
+    "maxPacketBytes": 130881
+  },
+  "regression": {
+    "initialPassed": 54,
+    "initialTimeouts": 2,
+    "targetedRerunPassed": 2,
+    "fullSuiteRerun": false
+  },
+  "hold": true
+}
