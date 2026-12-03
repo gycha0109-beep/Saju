@@ -144,3 +144,28 @@ export class DiskPacketMap{
  [Symbol.iterator](){return this.entries()}
  seal(){const p=join(this.directory,'packets.json');writeNew(p+'.tmp',JSON.stringify([...this.ids]));renameSync(p+'.tmp',p)}
 }
+
+// Exact JSON.stringify sorted-key digest, emitted in bounded pieces.
+// Canonical object property order retains ECMAScript array-index ordering.
+export function hashCanonicalJson(value){
+ const h=createHash('sha256'),ancestors=new Set();let parts=[],length=0;
+ function flush(){if(parts.length){h.update(parts.join(''),'utf8');parts=[];length=0}}
+ function emit(s){if(length+s.length>262144)flush();parts.push(s);length+=s.length}
+ function normalized(v,key){return v&&typeof v==='object'&&typeof v.toJSON==='function'?v.toJSON(key):v}
+ const index=k=>/^(0|[1-9]\d*)$/.test(k)&&Number(k)<4294967295;
+ const absent=v=>v===undefined||typeof v==='function'||typeof v==='symbol';
+ function visit(v){
+  if(v===null||typeof v!=='object'){const json=JSON.stringify(v);check(json!==undefined,'INVALID_CANONICAL_VALUE');emit(json);return}
+  check(!ancestors.has(v),'CYCLIC_CANONICAL_VALUE');ancestors.add(v);
+  if(Array.isArray(v)){
+   emit('[');for(let i=0;i<v.length;i++){if(i)emit(',');const x=normalized(v[i],String(i));visit(absent(x)?null:x)}emit(']');
+  }else{
+   const keys=Object.keys(v),ordered=[...keys.filter(index),...keys.filter(k=>!index(k)).sort()];
+   emit('{');let first=true;
+   for(const k of ordered){const x=normalized(v[k],k);if(absent(x))continue;if(!first)emit(',');first=false;emit(JSON.stringify(k));emit(':');visit(x)}
+   emit('}');
+  }
+  ancestors.delete(v);
+ }
+ visit(normalized(value,''));flush();return h.digest('hex');
+}

@@ -7,8 +7,8 @@ import console from 'node:console';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {dirname,join} from 'node:path';
-import {mkdirSync,writeFileSync,readFileSync} from 'node:fs';
-import {encodeStoredArchive,openStoredArchive,archiveParts,openPagedNativeGraph,DiskPacketMap} from './expert-v11-service-storage.mjs';
+import {mkdirSync,writeFileSync,readFileSync,existsSync} from 'node:fs';
+import {encodeStoredArchive,openStoredArchive,archiveParts,openPagedNativeGraph,DiskPacketMap,hashCanonicalJson} from './expert-v11-service-storage.mjs';
 import {executeUnsignedExpertSource,verifySourceStructure,buildNativeGraph} from './expert-v11-service-handoff.mjs';
 import {buildPacketSet,createPacketReader,graphFieldToken,selectedRefs,openNativeGraph,MAX_DELIVERY_BYTES} from './expert-v11-service-delivery.mjs';
 import {expertProductChapterRegistry} from '../dist/reading/expert-reading-registry.js';
@@ -158,7 +158,7 @@ export function decodeServiceArchive(raw){
 }
 
 function sourcePayload(q,t,a,source,archiveDigest){
- return {version:SERVICE_DELIVERY_VERSION,authority:'isolated_test_only',issuer:t.issuer,audience:t.audience,keyId:t.keyId,engineCommit:t.engineCommit,engineVersion:t.engineVersion,requestId:q.requestId,attemptId:q.attemptId,requestHash:digest(q),authorizationHash:digest(a),nativeGraphHash:archiveDigest??hashServiceArchive(source.raw),readerSourceHash:digest(source.readerSource),officialIssueAuthorized:false,productReleaseAuthorized:false,maySell:false,mayGenerateNewMeaning:false};
+ return {version:SERVICE_DELIVERY_VERSION,authority:'isolated_test_only',issuer:t.issuer,audience:t.audience,keyId:t.keyId,engineCommit:t.engineCommit,engineVersion:t.engineVersion,requestId:q.requestId,attemptId:q.attemptId,requestHash:digest(q),authorizationHash:digest(a),nativeGraphHash:archiveDigest??hashServiceArchive(source.raw),readerSourceHash:hashCanonicalJson(source.readerSource),officialIssueAuthorized:false,productReleaseAuthorized:false,maySell:false,mayGenerateNewMeaning:false};
 }
 
 function verifyPeriodProjection(source,graph){
@@ -214,7 +214,7 @@ async function generate(q,t,a,signingKey,reserveAttempt,directory){
  const payload={...sourcePayload(q,t,a,source,opened?.hash),directoryRoot:built.directoryRoot,indexRoot:built.indexRoot};
  const receipt={payload,signature:signature(DOMAIN,payload,signingKey)};profile('receipt-signed');
  check(bytes(receipt)<=MAX_DELIVERY_BYTES,'RECEIPT_OVER_LIMIT');
- if(directory){const start=performance.now();built.packets.seal();writeFileSync(join(directory,'source.json'),JSON.stringify(source.readerSource),{flag:'wx',mode:0o600});writeFileSync(join(directory,'receipt.json'),JSON.stringify(receipt),{flag:'wx',mode:0o600});profile('stored-delivery-sealed');profile('stored-persistence-'+Math.round(performance.now()-start)+'ms')}
+ if(directory){const start=performance.now();built.packets.seal();encodeStoredArchive(source.readerSource,join(directory,'source'),stage=>profile('source-'+stage));writeFileSync(join(directory,'receipt.json'),JSON.stringify(receipt),{flag:'wx',mode:0o600});profile('stored-delivery-sealed');profile('stored-persistence-'+Math.round(performance.now()-start)+'ms')}
  return {archive:{raw:source.raw,readerSource:source.readerSource},delivery:{receipt,packets:built.packets,domainPackets:built.domainPackets,chapterPackets:built.chapterPackets},metrics:{...source.metrics,deliveryMs:performance.now()-start-source.metrics.prepareMs-source.metrics.interpretMs-source.metrics.archiveMs,logicalPacketCount:built.logicalPacketCount}};
 }
 export function verifyServiceReceipt(receipt,q,t,a){
@@ -225,6 +225,7 @@ export function verifyServiceReceipt(receipt,q,t,a){
  }catch{return false}
 }
 function openInternal(receipt,q,t,a,read){
+ receipt=globalThis.structuredClone(receipt);q=globalThis.structuredClone(q);a=globalThis.structuredClone(a);t={...t};
  check(verifyServiceReceipt(receipt,q,t,a),'UNVERIFIED_SERVICE_RECEIPT');
  const store=openTransport(read),p=receipt.payload;
  const directory=store.logical(p.directoryRoot),index=store.index(p.indexRoot);
@@ -257,12 +258,16 @@ function openInternal(receipt,q,t,a,read){
  return {store,directory,index,reader,allowedRef,publicReader:{selectChapter,resolveMetadata,periodFrames}};
 }
 export function openServiceDeliveryReader(receipt,q,t,a,read){return openInternal(receipt,q,t,a,read).publicReader}
+export function openStoredServiceDelivery(directory){const receipt=JSON.parse(readFileSync(join(directory,'receipt.json'),'utf8'));return {receipt,packets:new DiskPacketMap(join(directory,'packets'))}}
 export function openStoredServiceArchive(directory){
- const receipt=JSON.parse(readFileSync(join(directory,'receipt.json'),'utf8'));
- return {archive:{raw:openStoredArchive(join(directory,'archive')),readerSource:JSON.parse(readFileSync(join(directory,'source.json'),'utf8'))},delivery:{receipt,packets:new DiskPacketMap(join(directory,'packets'))}};
+ const delivery=openStoredServiceDelivery(directory),raw=openStoredArchive(join(directory,'archive'));
+ let readerSource;
+ if(existsSync(join(directory,'source','archive.json'))){const {graph}=openPagedNativeGraph(openStoredArchive(join(directory,'source')));readerSource=graph.decode(graph.rootField([]))}
+ else readerSource=JSON.parse(readFileSync(join(directory,'source.json'),'utf8'));
+ return {archive:{raw,readerSource},delivery};
 }
 function verifyArchiveGraph(receipt,packets,archive,q,t,a){
- check(verifyServiceReceipt(receipt,q,t,a)&&digest(archive.readerSource)===receipt.payload.readerSourceHash&&verifySourceStructure(archive.readerSource,q),'UNVERIFIED_SERVICE_SOURCE');
+ check(verifyServiceReceipt(receipt,q,t,a)&&hashCanonicalJson(archive.readerSource)===receipt.payload.readerSourceHash&&verifySourceStructure(archive.readerSource,q),'UNVERIFIED_SERVICE_SOURCE');
  profile('verification-start');
  const opened=archive.raw.storage==='disk-gzip-v1'?openPagedNativeGraph(archive.raw,receipt.payload.nativeGraphHash):null;
  if(!opened)check(hashServiceArchive(archive.raw)===receipt.payload.nativeGraphHash,'ARCHIVE_INTEGRITY');
@@ -277,6 +282,7 @@ export function verifyServiceArchive(receipt,packets,archive,q,t,a){
  try{verifyArchiveGraph(receipt,packets,archive,q,t,a);return true}catch{return false}
 }
 export function openVerifiedServiceDelivery(receipt,packets,archive,q,t,a){
+ receipt=globalThis.structuredClone(receipt);q=globalThis.structuredClone(q);a=globalThis.structuredClone(a);t={...t};
  let graph;try{graph=verifyArchiveGraph(receipt,packets,archive,q,t,a)}catch(e){throw Error('UNVERIFIED_SERVICE_ARCHIVE',{cause:e})}
  const r=openInternal(receipt,q,t,a,h=>packets.get(h));profile('verified-reader-open');
  function resolve(chapterId,ref){r.allowedRef(chapterId,ref);return {metadata:r.reader.resolveMetadata(ref),value:graph.decode(graphFieldToken(graph,ref))}}

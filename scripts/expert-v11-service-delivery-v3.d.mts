@@ -35,6 +35,7 @@ export function authorizeServiceRequest(q:ServiceRequest,t:ServiceTrust,key:KeyO
 export function verifyServiceAuthorization(q:ServiceRequest,t:ServiceTrust,a:ServiceAuthorization):boolean;
 export function generateServiceDelivery(q:ServiceRequest,t:ServiceTrust,a:ServiceAuthorization,signingKey:KeyObject,reserveAttempt:AttemptReservation):Promise<{archive:ServiceArchive;delivery:ServiceDelivery;metrics:{prepareMs:number;interpretMs:number;archiveMs:number;deliveryMs:number;logicalPacketCount:number}}>;
 export function generateStoredServiceDelivery(q:ServiceRequest,t:ServiceTrust,a:ServiceAuthorization,signingKey:KeyObject,reserveAttempt:AttemptReservation,directory:string):ReturnType<typeof generateServiceDelivery>;
+export function openStoredServiceDelivery(directory:string):Pick<ServiceDelivery,'receipt'|'packets'>;
 export function openStoredServiceArchive(directory:string):{archive:ServiceArchive;delivery:Pick<ServiceDelivery,'receipt'|'packets'>};
 export function verifyServiceReceipt(receipt:ServiceReceipt,q:ServiceRequest,t:ServiceTrust,a:ServiceAuthorization):boolean;
 export function openServiceDeliveryReader(receipt:ServiceReceipt,q:ServiceRequest,t:ServiceTrust,a:ServiceAuthorization,read:ReadPacket):ServiceReader;
