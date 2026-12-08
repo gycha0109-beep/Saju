@@ -7,6 +7,10 @@ import { createHash } from 'node:crypto';
 import { analyzePhotoThreeDivisionsResearch } from '../.face-reading-dist/photo-three-divisions-research.js';
 import { FR26_MEDIAPIPE_FACE_LANDMARKER_MODEL } from '../.face-reading-dist/mediapipe-face-landmarker-runtime-fr26.js';
 import { consumePhotoMetricEvidence } from '../.face-reading-dist/photo-metric-evidence.js';
+import {
+  assertPhotoHairlineReview,
+  assertPhotoHairlineReviewBinding,
+} from '../.face-reading-dist/photo-hairline-review.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const cache = resolve(root, '.cache/face-reading');
@@ -32,6 +36,7 @@ export async function runLocalFacePhotoResearch(args) {
   let labels;
   let referenceFile;
   let metricFile;
+  let hairlineReviewFile;
   for (let index = 0; index < args.length; index++) {
     const arg = args[index];
     const value = args[++index];
@@ -43,6 +48,8 @@ export async function runLocalFacePhotoResearch(args) {
       referenceFile = privateOutput(value);
     else if (arg === '--metric-evidence' && metricFile === undefined)
       metricFile = privateOutput(value);
+    else if (arg === '--hairline-review' && hairlineReviewFile === undefined)
+      hairlineReviewFile = privateOutput(value);
     else throw new Error('unsupported photo argument');
   }
   if (imagePath === undefined) throw new Error('image required');
@@ -66,6 +73,15 @@ export async function runLocalFacePhotoResearch(args) {
     labels = referenceBinding.labels;
   }
   let metricEvidence;
+  let hairlineReview;
+  if (hairlineReviewFile !== undefined) {
+    if ((await stat(hairlineReviewFile)).size > 262144)
+      throw new Error('hairline review resource limit');
+    hairlineReview = JSON.parse(await readFile(hairlineReviewFile, 'utf8'));
+    assertPhotoHairlineReview(hairlineReview);
+    if (hairlineReview.sourceImageSha256 !== actualDigest)
+      throw new Error('hairline review capture mismatch');
+  }
   if (metricFile !== undefined) {
     if ((await stat(metricFile)).size > 4 * 1024 * 1024)
       throw new Error('metric evidence resource limit');
@@ -120,7 +136,26 @@ export async function runLocalFacePhotoResearch(args) {
         referenceBinding.height !== observation.height)
     )
       throw new Error('image label dimensions mismatch');
-    const result = analyzePhotoThreeDivisionsResearch(observation, labels, metricEvidence);
+    if (hairlineReview) {
+      if (observation.faceLandmarks.length !== 1 || !observation.hairline)
+        throw new Error('review candidate unavailable');
+      assertPhotoHairlineReviewBinding(hairlineReview, {
+        sourceImageSha256: actualDigest,
+        candidateBoundarySha256:
+          'sha256:' +
+          createHash('sha256')
+            .update(JSON.stringify(observation.hairline.boundaryPoints))
+            .digest('hex'),
+        width: observation.width,
+        height: observation.height,
+      });
+    }
+    const result = analyzePhotoThreeDivisionsResearch(
+      observation,
+      labels,
+      metricEvidence,
+      hairlineReview,
+    );
     const report = {
       ...result,
       imageLabelCaptureBinding: referenceBinding

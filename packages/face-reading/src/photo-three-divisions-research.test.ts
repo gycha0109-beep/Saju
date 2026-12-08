@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import type { PhotoHairlineReview } from './photo-hairline-review.js';
+import { renderPhotoResearchReport } from './photo-research-report.js';
 import {
   analyzePhotoThreeDivisionsResearch,
   type FacePhotoObservation,
@@ -46,6 +48,71 @@ const labels: FacePhotoImageReferenceLabels = {
 };
 
 describe('one-photo research observation and source-specific three-divisions report', () => {
+  it('keeps automatic local material hints separate from anatomical and human review evidence', () => {
+    const input = observation();
+    const local = {
+      schemaVersion: 'hairline-local-edge-scope-hints-v1',
+      pointStates: ['locally_supported_material_edge', 'ambiguous_material_edge'],
+      anatomicalHairlineAdjudicated: false,
+      originalCandidateUnchanged: true,
+    } as const;
+    const result = analyzePhotoThreeDivisionsResearch({
+      ...input,
+      hairline: { ...input.hairline!, localEdgeEvidence: local },
+    });
+    expect(result.hairline?.localEdgeEvidence).toMatchObject({
+      locallySupportedMaterialEdgePointCount: 1,
+      ambiguousMaterialEdgePointCount: 1,
+      anatomicalHairlineAdjudicated: false,
+      supportedMaterialEdgeMayStillBeFringe: true,
+    });
+    expect(result.hairline?.scopeReview.visibleInterfaceAssertedPointCount).toBe(0);
+    expect(result.stages.B.complete).toBe(false);
+    expect(() =>
+      analyzePhotoThreeDivisionsResearch({
+        ...input,
+        hairline: { ...input.hairline!, localEdgeEvidence: { ...local, pointStates: [] } },
+      }),
+    ).toThrow();
+  });
+  it.each(['partial', 'rejected'] as const)(
+    'keeps middle/lower image gaps with %s hairline, without a full upper span or personal interpretation',
+    (decision) => {
+      const review: PhotoHairlineReview = {
+        schemaVersion: 'face-photo-private-hairline-review-v1',
+        assertionAuthority: 'human_review_assertion',
+        sourceImageSha256: `sha256:${'a'.repeat(64)}`,
+        candidateBoundarySha256: `sha256:${'b'.repeat(64)}`,
+        methodId: 'adaptive_skin_edge_texture_continuity',
+        methodVersion: '0.4.0',
+        width: 100,
+        height: 200,
+        coordinateFrame: 'encoded_raster_top_left_no_exif_rotation',
+        decision,
+        notes: 'synthetic review only',
+        regions: [],
+        wholeHairlineMeasurementAuthorized: false,
+      };
+      const result = analyzePhotoThreeDivisionsResearch(observation(), labels, undefined, review);
+      expect(result.imageLabelDiagnostics?.lengths).toEqual({ upper: null, middle: 40, lower: 60 });
+      expect(result.imageLabelDiagnostics?.relativeOrder).toBeNull();
+      expect(result.stages).toMatchObject({
+        A: { complete: true },
+        B: { complete: false },
+        C: { complete: false },
+      });
+      expect(result.hairline?.candidatePointCount).toBe(2);
+      expect(result.hairline?.scopeReview.visibleInterfaceAssertedPointCount).toBe(0);
+      expect(result.mayiCandidates.every((c) => c.evaluation.output === null)).toBe(true);
+      const text = renderPhotoResearchReport(result);
+      expect(text).toContain('| 상부 | 보류 | 보류 |');
+      expect(text).toContain('| 중부 | 40 | 보류 |');
+      expect(text).toContain('| 下停長 | 少吉祥 | 보류:');
+      expect(text).toContain('methodology_mismatch');
+      expect(text).toContain('method.mayi.face_three_divisions.fr261@0.3.0');
+      expect(text).not.toContain('sha256:');
+    },
+  );
   it('runs existing provider probes and retains numerical observations without inventing traditional anchors', () => {
     const result = analyzePhotoThreeDivisionsResearch(observation());
     expect(result.imageObservation.status).toBe('processed');

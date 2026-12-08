@@ -13,9 +13,20 @@ try {
     );
   } else if (process.argv[2] === '--image') {
     const { runLocalFacePhotoResearch } = await import('./local-face-photo-research.mjs');
-    process.stdout.write(
-      `${JSON.stringify(await runLocalFacePhotoResearch(process.argv.slice(2)))}\n`,
-    );
+    const args = process.argv.slice(2);
+    const formatIndex = args.indexOf('--format');
+    let markdown = false;
+    if (formatIndex !== -1) {
+      if (args[formatIndex + 1] !== 'markdown') throw new Error('unsupported photo format');
+      args.splice(formatIndex, 2);
+      markdown = true;
+    }
+    const report = await runLocalFacePhotoResearch(args);
+    if (markdown) {
+      const { renderPhotoResearchReport } =
+        await import('../.face-reading-dist/photo-research-report.js');
+      process.stdout.write(renderPhotoResearchReport(report));
+    } else process.stdout.write(`${JSON.stringify(report)}\n`);
   } else {
     const selfCheck = process.argv.length === 3 && process.argv[2] === '--self-check';
     if (process.argv.length !== 2 && !selfCheck) throw new Error('unsupported arguments');

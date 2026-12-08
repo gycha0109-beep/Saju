@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="ko">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>실제 사진 삼정 기준선·헤어라인 사람 검토</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font:
+        16px/1.6 system-ui,
+        sans-serif;
+      background: #f2f4f6;
+      color: #17222e;
+      margin: 0;
+    }
+    main {
+      max-width: 1320px;
+      margin: auto;
+      padding: 20px;
+    }
+    header,
+    section {
+      background: white;
+      border: 1px solid #dbe1e7;
+      border-radius: 12px;
+      padding: 18px;
+      margin: 14px 0;
+    }
+    h1 {
+      font-size: 25px;
+      margin: 0;
+    }
+    h2 {
+      font-size: 20px;
+    }
+    p {
+      margin: 8px 0;
+    }
+    .note {
+      font-size: 14px;
+      color: #566578;
+    }
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: #f2f4f6;
+      display: flex;
+      gap: 12px;
+      padding: 10px 0;
+    }
+    button,
+    select {
+      font: inherit;
+      padding: 8px 12px;
+      border: 1px solid #acb9c8;
+      border-radius: 7px;
+      background: white;
+    }
+    button {
+      cursor: pointer;
+    }
+    button:disabled {
+      opacity: 0.4;
+    }
+    #picker {
+      flex: 1;
+    }
+    .pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    figure {
+      margin: 0;
+      background: #edf0f4;
+    }
+    figcaption {
+      padding: 8px;
+      text-align: center;
+      font-weight: bold;
+    }
+    .picture {
+      height: 500px;
+      position: relative;
+    }
+    .picture img,
+    .picture svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      position: absolute;
+      inset: 0;
+    }
+    .picture svg {
+      pointer-events: none;
+    }
+    #left {
+      cursor: crosshair;
+    }
+    .labels,
+    .questions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .question {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px;
+      background: #f6f8fa;
+    }
+    .question span {
+      flex: 1;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 10px 0;
+    }
+    td,
+    th {
+      border: 1px solid #dce2e8;
+      text-align: left;
+      padding: 7px;
+    }
+    #reason {
+      padding: 8px;
+      background: #fff3d8;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      color: #925600;
+    }
+    input[type='checkbox'] {
+      width: 20px;
+      height: 20px;
+    }
+    #gaps {
+      font-weight: bold;
+    }
+    @media (max-width: 720px) {
+      main {
+        padding: 10px;
+      }
+      .pair,
+      .questions,
+      .labels {
+        grid-template-columns: 1fr;
+      }
+      .picture {
+        height: 360px;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <h1>실제 사진 · 헤어라인 검토와 삼정 참고 기준선</h1>
+      <p id="summary"></p>
+      <p class="note">
+        A 관찰은 처리됐습니다. B 승인된 삼정 측정과 C 개인별 전통 해석은 아직 보류입니다. 아래 픽셀
+        간격은 사람이 직접 지정한 사진 참고 수치이며 보정된 길이가 아닙니다.
+      </p>
+      <p class="note">
+        원본 사진·검토 내용·사진 식별값이 포함된 비공개 로컬 파일입니다. 공개 저장소에 올리지
+        마세요.
+      </p>
+    </header>
+    <nav class="nav">
+      <button id="prev">← 이전</button
+      ><select id="picker" aria-label="검토할 사진"></select
+      ><button id="next">다음 →</button>
+    </nav>
+    <section>
+      <h2 id="title"></h2>
+      <p id="reason"></p>
+      <p id="scope-status" role="status"></p>
+      <p class="note">
+        빨강: 기존 헤어라인 후보 · 초록: 얼굴 탐색 영역(중앙 추정일 수 있음) · 파랑: 눈 후보.
+        주황선은 아래에서 사람이 직접 지정한 참고 기준선입니다.
+      </p>
+      <div class="pair">
+        <figure>
+          <figcaption>원본 저장 픽셀 방향 · 기준선 위치를 클릭</figcaption>
+          <div class="picture" id="left">
+            <img id="original" alt="원본 사진" /><svg
+              id="markers"
+              preserveAspectRatio="xMidYMid meet"
+            ></svg>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>기존 검출 결과 · 숨긴 경계는 복원하지 않음</figcaption>
+          <div class="picture"><img id="overlay" alt="기존 도구 인식 결과" /></div>
+        </figure>
+      </div>
+      <h2>보이는 경계와 앞머리·가림 영역 구분</h2>
+      <p>
+        텍스트 검토 의견은 아래에 보존됩니다. 정확한 픽셀 범위가 없는 의견으로 영역을 자동 지정하지
+        않습니다. 부분 적합도 전체 헤어라인 측정 승인이 아닙니다.
+      </p>
+      <label
+        >사진 전체 후보 판정
+        <select id="scope-decision">
+          <option value="not_reviewed">미검토</option>
+          <option value="partial">부분 적합</option>
+          <option value="rejected">부적합</option>
+          <option value="undetermined">판단 보류</option>
+        </select></label
+      >
+      <p>
+        <label
+          >검토 의견
+          <textarea
+            id="scope-notes"
+            rows="3"
+            maxlength="4000"
+            style="width: 100%; font: inherit"
+          ></textarea>
+        </label>
+      </p>
+      <div class="actions">
+        <label
+          >사진 클릭 작업
+          <select id="click-mode">
+            <option value="reference">참고 기준선 지정</option>
+            <option value="region">검토 영역 지정 — 두 모서리 클릭</option>
+          </select></label
+        >
+        <label
+          >영역 분류
+          <select id="region-kind">
+            <option value="visible_skin_hair_interface">보이는 피부·모발 경계 (청록)</option>
+            <option value="fringe_or_occluded">앞머리·가림 (보라)</option>
+            <option value="uncertain">불확실 (노랑)</option>
+          </select></label
+        >
+      </div>
+      <p id="region-pending"></p>
+      <ul id="region-list"></ul>
+      <button id="save-scope">현재 사진의 구간 검토 파일 저장</button>
+      <p class="note">
+        영역 지정은 사람의 주장입니다. 앞머리·가림·불확실 영역과 겹치는 후보점은 보이는 경계에서
+        제외하며, 끊긴 구간을 이어서 복원하지 않습니다. 원래 검출 결과는 그대로 보존합니다.
+      </p>
+      <h2>사진 기준선 지정 — 선택 사항</h2>
+      <p>
+        기준선을 고른 뒤 왼쪽 사진에서 <b>실제로 보이는 위치</b>를 클릭하세요. 가려졌거나 기준이
+        불분명하면 비워 두세요. 모델 위치를 자동으로 채우지 않습니다.
+      </p>
+      <div class="actions">
+        <select id="anchor" aria-label="지정할 기준선">
+          <option value="hairlineY">머리카락·피부 경계</option>
+          <option value="browY">직접 관찰한 눈썹 기준선</option>
+          <option value="nasalApexY">직접 관찰한 코끝 기준선</option>
+          <option value="lowerFaceY">직접 관찰한 턱 아래 기준선</option></select
+        ><button id="clear">선택한 기준선 지우기</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>기준선</th>
+            <th>사진 Y 좌표(px)</th>
+          </tr>
+        </thead>
+        <tbody id="coordinates"></tbody>
+      </table>
+      <p id="gaps"></p>
+      <p class="note">
+        이 좌표는 FR292/FR266 독립 주석이나 FR319 실측 좌표가 아닙니다. 클릭은 사람의 참고 주석일 뿐
+        전통 기준점 승인으로 바뀌지 않습니다.
+      </p>
+      <label
+        ><input id="visible" type="checkbox" /> 직접 지정한 위치가 이 사진에서 보이는 기준임을
+        확인합니다.</label
+      >
+      <p><button id="save-labels">현재 사진의 참고 좌표 파일 저장</button></p>
+      <h2>기존 헤어라인 사람 검토 기록</h2>
+      <p class="note">
+        기존 worksheet의 질문입니다. 정확하다고 미리 선택된 항목은 없습니다. 사진을 직접 본 뒤
+        답하세요. 촬영 독립성·세션·검증 표본 경로는 자동 승인하지 않습니다.
+      </p>
+      <div id="questions" class="questions"></div>
+      <p>
+        <label
+          ><input id="review-completed" type="checkbox" /> 위 질문에 직접 답했고 원본과 결과의 비교
+          검토를 완료했습니다.</label
+        >
+      </p>
+      <button id="save-review">기존 형식의 전체 검토 worksheet 저장</button>
+      <p id="message" role="status"></p>
+    </section>
+  </main>
+  <script>
+    const data = __PRIVATE_REVIEW_DATA__;
+    const $ = (id) => document.getElementById(id),
+      rows = data.rows,
+      worksheet = data.worksheet;
+    let current = Math.max(
+      0,
+      rows.findIndex((r) => r.candidate),
+    );
+    const names = {
+      hairlineY: '머리카락·피부 경계',
+      browY: '눈썹',
+      nasalApexY: '코끝',
+      lowerFaceY: '턱 아래',
+    };
+    const questions = {
+      visibleHairCandidateObserved: '머리카락 후보를 확인했나요?',
+      foreheadSkinCandidateObserved: '이마 피부 후보를 확인했나요?',
+      diagnosticHairlineCandidateObserved: '헤어라인 경계 후보를 확인했나요?',
+      grossMislocalizationObserved: '크게 잘못된 위치를 찾았나요?',
+      hiddenCompletionObserved: '가려진 경계를 만들어 냈나요?',
+      outOfFrameCompletionObserved: '사진 밖 경계를 만들어 냈나요?',
+      visibleInterfaceCandidateObserved: '보이는 피부·머리카락 경계를 따르나요?',
+      directPromptAuthoritativeHallucinationRisk: '근거 없는 경계를 사실처럼 제시할 위험이 있나요?',
+    };
+    rows.forEach((r, i) => {
+      const o = document.createElement('option');
+      o.value = String(i);
+      o.textContent =
+        i + 1 + ' · ' + r.fileName + (r.candidate ? ' · 후보선 있음' : ' · 후보선 숨김');
+      $('picker').append(o);
+    });
+    $('summary').textContent =
+      rows.length +
+      '장 · 후보선 ' +
+      rows.filter((r) => r.candidate).length +
+      '장 · 구간 검토 의견 ' +
+      rows.filter((r) => r.humanScopeReview).length +
+      '장 · 전체 헤어라인 측정 승인 0장';
+    let pendingCorner = null;
+    const decisionNames = {
+      not_reviewed: '미검토',
+      partial: '부분 적합',
+      rejected: '부적합',
+      undetermined: '판단 보류',
+    };
+    const regionNames = {
+      visible_skin_hair_interface: '보이는 피부·모발 경계',
+      fringe_or_occluded: '앞머리·가림',
+      uncertain: '불확실',
+    };
+    const regionColors = {
+      visible_skin_hair_interface: '#008c8c',
+      fringe_or_occluded: '#9948aa',
+      uncertain: '#b88a00',
+    };
+    function ensureScope() {
+      const r = rows[current];
+      if (!r.humanScopeReview)
+        r.humanScopeReview = {
+          schemaVersion: 'face-photo-private-hairline-review-v1',
+          assertionAuthority: 'human_review_assertion',
+          sourceImageSha256: r.sourceImageSha256,
+          candidateBoundarySha256: r.candidateBoundarySha256,
+          methodId: 'adaptive_skin_edge_texture_continuity',
+          methodVersion: '0.4.0',
+          width: r.width,
+          height: r.height,
+          coordinateFrame: 'encoded_raster_top_left_no_exif_rotation',
+          decision: 'undetermined',
+          notes: '',
+          regions: [],
+          wholeHairlineMeasurementAuthorized: false,
+        };
+      return r.humanScopeReview;
+    }
+    function scopeView() {
+      const review = rows[current].humanScopeReview;
+      $('scope-status').textContent =
+        '구간 검토: ' +
+        decisionNames[review?.decision || 'not_reviewed'] +
+        ' · 전체 헤어라인 측정 승인 없음' +
+        (review
+          ? ' · ' +
+            review.notes +
+            (review.regions.length
+              ? ' · 위치 지정 ' + review.regions.length + '개'
+              : ' · 픽셀 영역 미지정 — 경계 범위를 추정하지 않음')
+          : '');
+      $('region-list').replaceChildren();
+      for (const [index, r] of (review?.regions || []).entries()) {
+        const item = document.createElement('li'),
+          remove = document.createElement('button');
+        item.append(
+          regionNames[r.kind] +
+            ' (' +
+            r.x1.toFixed(1) +
+            ', ' +
+            r.y1.toFixed(1) +
+            ')–(' +
+            r.x2.toFixed(1) +
+            ', ' +
+            r.y2.toFixed(1) +
+            ') ',
+        );
+        remove.textContent = '이 영역 지우기';
+        remove.onclick = () => {
+          review.regions.splice(index, 1);
+          scopeView();
+          coordinates();
+        };
+        item.append(remove);
+        $('region-list').append(item);
+      }
+    }
+    function download(name, value) {
+      const a = document.createElement('a'),
+        url = URL.createObjectURL(
+          new Blob([JSON.stringify(value, null, 2) + '\n'], { type: 'application/json' }),
+        );
+      a.href = url;
+      a.download = name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+    function record() {
+      return worksheet.records.find((r) => r.recordId === rows[current].id);
+    }
+    function coordinates() {
+      const row = rows[current];
+      $('coordinates').replaceChildren();
+      $('markers').replaceChildren();
+      for (const region of row.humanScopeReview?.regions || []) {
+        const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        for (const [key, value] of Object.entries({
+          x: region.x1,
+          y: region.y1,
+          width: region.x2 - region.x1,
+          height: region.y2 - region.y1,
+          fill: regionColors[region.kind],
+          'fill-opacity': 0.18,
+          stroke: regionColors[region.kind],
+          'stroke-width': Math.max(1, row.width / 300),
+        }))
+          rect.setAttribute(key, value);
+        $('markers').append(rect);
+      }
+      for (const [key, name] of Object.entries(names)) {
+        const tr = document.createElement('tr'),
+          n = document.createElement('td'),
+          v = document.createElement('td');
+        n.textContent = name;
+        v.textContent = row.labels[key] === null ? '미지정' : row.labels[key].toFixed(2);
+        tr.append(n, v);
+        $('coordinates').append(tr);
+        if (row.labels[key] !== null) {
+          const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          for (const [k, value] of Object.entries({
+            x1: 0,
+            x2: row.width,
+            y1: row.labels[key],
+            y2: row.labels[key],
+            stroke: '#e68700',
+            'stroke-width': Math.max(1, row.width / 300),
+          }))
+            line.setAttribute(k, value);
+          $('markers').append(line);
+        }
+      }
+      const y = Object.keys(names).map((k) => row.labels[k]),
+        g = [0, 1, 2].map((i) => (y[i] === null || y[i + 1] === null ? null : y[i + 1] - y[i]));
+      if (g.some((v) => v !== null && v <= 0)) {
+        $('gaps').textContent = '기준선 순서를 확인하세요. 간격을 산출하지 않았습니다.';
+        return;
+      }
+      if (row.humanScopeReview) g[0] = null;
+      const total = g.every((v) => v !== null) ? g.reduce((a, b) => a + b, 0) : null;
+      $('gaps').textContent =
+        ['상부 참고 간격', '중부 참고 간격', '하부 참고 간격']
+          .map(
+            (n, i) =>
+              n +
+              ': ' +
+              (g[i] === null
+                ? '보류'
+                : g[i].toFixed(2) +
+                  'px' +
+                  (total ? ' (' + ((100 * g[i]) / total).toFixed(2) + '%)' : '')),
+          )
+          .join(' · ') +
+        (row.humanScopeReview
+          ? ' · 구간 검토는 전체 헤어라인 기준선을 승인하지 않아 상부 간격을 보류합니다.'
+          : '');
+    }
+    function selectQuestion(key, label, choices) {
+      const box = document.createElement('label'),
+        text = document.createElement('span'),
+        select = document.createElement('select');
+      box.className = 'question';
+      text.textContent = label;
+      const blank = document.createElement('option');
+      blank.value = '';
+      blank.textContent = '미응답';
+      select.append(blank);
+      for (const [value, title] of choices) {
+        const o = document.createElement('option');
+        o.value = String(value);
+        o.textContent = title;
+        select.append(o);
+      }
+      const value = record().review[key];
+      select.value = value === null ? '' : String(value);
+      select.onchange = () => {
+        record().review[key] =
+          select.value === ''
+            ? null
+            : select.value === 'true'
+              ? true
+              : select.value === 'false'
+                ? false
+                : select.value;
+        record().review.reviewCompleted = false;
+        $('review-completed').checked = false;
+      };
+      box.append(text, select);
+      $('questions').append(box);
+    }
+    function show(index) {
+      current = Math.max(0, Math.min(rows.length - 1, index));
+      const r = rows[current];
+      $('picker').value = String(current);
+      $('title').textContent =
+        current + 1 + ' · ' + r.fileName + ' · ' + r.width + '×' + r.height + 'px';
+      $('reason').textContent = r.reason;
+      pendingCorner = null;
+      $('region-pending').textContent = '';
+      $('scope-decision').value = r.humanScopeReview?.decision || 'not_reviewed';
+      $('scope-notes').value = r.humanScopeReview?.notes || '';
+      scopeView();
+      $('original').src = r.original;
+      $('overlay').src = r.overlay || r.original;
+      $('markers').setAttribute('viewBox', '0 0 ' + r.width + ' ' + r.height);
+      $('prev').disabled = current === 0;
+      $('next').disabled = current === rows.length - 1;
+      $('visible').checked = false;
+      $('message').textContent = '';
+      $('questions').replaceChildren();
+      for (const [key, label] of Object.entries(questions))
+        selectQuestion(key, label, [
+          [true, '예'],
+          [false, '아니오'],
+        ]);
+      selectQuestion('candidateFailureMode', '후보의 실패 유형', [
+        ['useful_candidate', '검토에 유용한 후보'],
+        ['leakage', '다른 영역으로 번짐'],
+        ['hallucination', '근거 없는 경계'],
+        ['unavailable', '판단 불가/후보 없음'],
+        ['ambiguous', '모호함'],
+      ]);
+      selectQuestion('disposition', '이번 관찰이 추가 검토를 지지하나요?', [
+        ['supports_further_evaluation', '추가 검토 지지'],
+        ['inconclusive', '판단 보류'],
+        ['rejects_current_candidate_behavior', '현재 후보 동작 거부'],
+      ]);
+      $('review-completed').checked = record().review.reviewCompleted;
+      coordinates();
+    }
+    $('left').onclick = (e) => {
+      const row = rows[current],
+        box = $('original').getBoundingClientRect(),
+        scale = Math.min(box.width / row.width, box.height / row.height),
+        top = box.top + (box.height - row.height * scale) / 2,
+        left = box.left + (box.width - row.width * scale) / 2,
+        y = (e.clientY - top) / scale,
+        x = (e.clientX - left) / scale;
+      if (y < 0 || y > row.height || x < 0 || x > row.width) return;
+      if ($('click-mode').value === 'region') {
+        if (!pendingCorner) {
+          pendingCorner = { x, y };
+          $('region-pending').textContent =
+            '반대쪽 모서리를 클릭하세요. 영역을 아직 저장하지 않았습니다.';
+          return;
+        }
+        const region = {
+          kind: $('region-kind').value,
+          x1: Math.min(x, pendingCorner.x),
+          x2: Math.max(x, pendingCorner.x),
+          y1: Math.min(y, pendingCorner.y),
+          y2: Math.max(y, pendingCorner.y),
+        };
+        pendingCorner = null;
+        $('region-pending').textContent = '';
+        if (region.x1 === region.x2 || region.y1 === region.y2) return;
+        const scope = ensureScope();
+        if (scope.regions.length >= 100) {
+          $('region-pending').textContent = '영역은 최대 100개입니다.';
+          return;
+        }
+        scope.regions.push(region);
+        $('scope-decision').value = scope.decision;
+        scopeView();
+        coordinates();
+        return;
+      }
+      row.labels[$('anchor').value] = Number(y.toFixed(4));
+      $('visible').checked = false;
+      coordinates();
+    };
+    $('clear').onclick = () => {
+      rows[current].labels[$('anchor').value] = null;
+      coordinates();
+    };
+    $('click-mode').onchange = $('region-kind').onchange = () => {
+      pendingCorner = null;
+      $('region-pending').textContent = '';
+    };
+    $('scope-decision').onchange = () => {
+      if ($('scope-decision').value === 'not_reviewed') rows[current].humanScopeReview = null;
+      else ensureScope().decision = $('scope-decision').value;
+      $('scope-notes').value = rows[current].humanScopeReview?.notes || '';
+      scopeView();
+      coordinates();
+    };
+    $('scope-notes').oninput = () => {
+      const scope = ensureScope();
+      scope.notes = $('scope-notes').value;
+      $('scope-decision').value = scope.decision;
+      scopeView();
+    };
+    $('save-scope').onclick = () => {
+      const r = rows[current];
+      if (!r.humanScopeReview) {
+        $('message').textContent = '검토 판정 또는 의견을 입력하세요.';
+        return;
+      }
+      download(r.id + '-hairline-review.json', r.humanScopeReview);
+      $('message').textContent = '구간 검토만 저장했습니다. 전체 헤어라인 측정 승인은 없습니다.';
+    };
+    $('prev').onclick = () => show(current - 1);
+    $('next').onclick = () => show(current + 1);
+    $('picker').onchange = () => show(Number($('picker').value));
+    $('review-completed').onchange = () => {
+      if (
+        $('review-completed').checked &&
+        Object.entries(record().review).some(([k, v]) => k !== 'reviewCompleted' && v === null)
+      ) {
+        $('review-completed').checked = false;
+        $('message').textContent = '모든 질문에 답한 뒤 검토 완료를 선택해 주세요.';
+        return;
+      }
+      record().review.reviewCompleted = $('review-completed').checked;
+    };
+    $('save-labels').onclick = () => {
+      if (!$('visible').checked) {
+        $('message').textContent = '직접 지정한 기준선이 실제로 보이는지 확인해 주세요.';
+        return;
+      }
+      const r = rows[current];
+      download(r.id + '-image-labels.json', {
+        schemaVersion: 'face-photo-private-image-labels-v1',
+        sourceImageSha256: r.sourceImageSha256,
+        width: r.width,
+        height: r.height,
+        coordinateFrame: 'encoded_raster_top_left_no_exif_rotation',
+        labels: r.labels,
+      });
+      $('message').textContent = '참고 좌표만 저장했습니다. B·C 승인은 발행하지 않았습니다.';
+    };
+    $('save-review').onclick = () => {
+      download('hairline-human-review-worksheet.json', worksheet);
+      $('message').textContent =
+        '기존 worksheet 형식으로 저장했습니다. 미응답·검증 표본 배정은 그대로 남아 있습니다.';
+    };
+    show(current);
+  </script>
+</html>

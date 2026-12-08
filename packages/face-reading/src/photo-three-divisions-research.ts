@@ -15,6 +15,7 @@ import {
   pendingMayiCandidateEvaluations,
 } from './mayi-three-divisions-rule-candidates.js';
 import type { consumePhotoMetricEvidence } from './photo-metric-evidence.js';
+import { summarizePhotoHairlineReview, type PhotoHairlineReview } from './photo-hairline-review.js';
 
 /** Private, per-invocation output of observe_local_photo.py; not a governed artifact. */
 export interface FacePhotoObservation extends MediaPipeFaceLandmarkerResultFR25V1 {
@@ -34,6 +35,17 @@ export interface FacePhotoObservation extends MediaPipeFaceLandmarkerResultFR25V
     readonly candidateBoundaryExposed: boolean;
     readonly boundaryPoints: readonly (readonly [number, number])[];
     readonly humanReviewed: false;
+    readonly localEdgeEvidence?: {
+      readonly schemaVersion: 'hairline-local-edge-scope-hints-v1';
+      readonly pointStates: readonly (
+        | 'locally_supported_material_edge'
+        | 'ambiguous_material_edge'
+        | 'fringe_or_occlusion_risk'
+        | 'unavailable'
+      )[];
+      readonly anatomicalHairlineAdjudicated: false;
+      readonly originalCandidateUnchanged: true;
+    };
   };
 }
 
@@ -94,6 +106,7 @@ export function analyzePhotoThreeDivisionsResearch(
   observation: FacePhotoObservation,
   labels?: FacePhotoImageReferenceLabels,
   metricEvidence?: ReturnType<typeof consumePhotoMetricEvidence>,
+  hairlineReview?: PhotoHairlineReview,
 ) {
   if (
     observation.schemaVersion !== 'face-photo-observation-v1' ||
@@ -105,6 +118,13 @@ export function analyzePhotoThreeDivisionsResearch(
     if (!Number.isSafeInteger(size) || size < 1 || size > 16000) fail();
   if (!Array.isArray(observation.faceLandmarks) || observation.faceLandmarks.length > 2) fail();
   const faceCount = observation.faceLandmarks.length;
+  if (
+    hairlineReview &&
+    (faceCount !== 1 ||
+      hairlineReview.width !== observation.width ||
+      hairlineReview.height !== observation.height)
+  )
+    fail();
   let providerMeasurements = null;
   let hairline = null;
   if (faceCount === 1) {
@@ -165,6 +185,25 @@ export function analyzePhotoThreeDivisionsResearch(
         fail();
     }
     const ys = h.boundaryPoints.map((point) => point[1]);
+    const local = h.localEdgeEvidence;
+    if (
+      local &&
+      (local.schemaVersion !== 'hairline-local-edge-scope-hints-v1' ||
+        local.anatomicalHairlineAdjudicated !== false ||
+        local.originalCandidateUnchanged !== true ||
+        !Array.isArray(local.pointStates) ||
+        local.pointStates.length !== ys.length ||
+        local.pointStates.some(
+          (s) =>
+            ![
+              'locally_supported_material_edge',
+              'ambiguous_material_edge',
+              'fringe_or_occlusion_risk',
+              'unavailable',
+            ].includes(s),
+        ))
+    )
+      fail();
     hairline = {
       methodId: h.methodId,
       methodVersion: h.methodVersion,
@@ -172,15 +211,49 @@ export function analyzePhotoThreeDivisionsResearch(
       candidatePointCount: ys.length,
       imagePixelYRange: ys.length ? [Math.min(...ys), Math.max(...ys)] : null,
       humanReviewed: false,
+      humanScopeReviewRecorded: hairlineReview !== undefined,
       admittedMetricReference: false,
+      scopeReview: summarizePhotoHairlineReview(h.boundaryPoints, hairlineReview),
+      localEdgeEvidence: local
+        ? {
+            schemaVersion: local.schemaVersion,
+            locallySupportedMaterialEdgePointCount: local.pointStates.filter(
+              (s) => s === 'locally_supported_material_edge',
+            ).length,
+            ambiguousMaterialEdgePointCount: local.pointStates.filter(
+              (s) => s === 'ambiguous_material_edge',
+            ).length,
+            fringeOrOcclusionRiskPointCount: local.pointStates.filter(
+              (s) => s === 'fringe_or_occlusion_risk',
+            ).length,
+            unavailablePointCount: local.pointStates.filter((s) => s === 'unavailable').length,
+            anatomicalHairlineAdjudicated: false,
+            supportedMaterialEdgeMayStillBeFringe: true,
+            originalCandidateUnchanged: true,
+          }
+        : null,
     };
   }
   const method = getReviewedMayiThreeDivisionsMethodology();
   const methodologyRef = `${method.methodologyId}@${method.version}`;
   const observationBlockers =
     faceCount === 1 ? [] : [faceCount === 0 ? 'no_face_detected' : 'multiple_faces_detected'];
+  const imageDiagnostics =
+    faceCount === 1 ? imageLabelDiagnostics(labels, observation.height) : null;
+  // A coarse partial/rejected review never authenticates a supplied full-width
+  // hairline Y. Independent brow/nose/lower-face image gaps can still be shown.
+  const reviewedImageDiagnostics =
+    imageDiagnostics && hairlineReview
+      ? {
+          ...imageDiagnostics,
+          lengths: { ...imageDiagnostics.lengths, upper: null },
+          relativeOrder: null,
+          upperBlockedReason: 'scope_review_does_not_admit_a_whole_hairline_reference',
+        }
+      : imageDiagnostics;
   const blockedReasons = [
     ...observationBlockers,
+    ...(hairline?.scopeReview.blockedReasons ?? []),
     'fr313_representative_hairline_human_review_missing',
     'fr314_admitted_local_hairline_observation_missing',
     'fr316_exact_capture_m3_registration_missing',
@@ -246,8 +319,7 @@ export function analyzePhotoThreeDivisionsResearch(
         reason: 'face_oval_extremum_is_not_governed_lower_face_contour_fr301',
       },
     ],
-    imageLabelDiagnostics:
-      faceCount === 1 ? imageLabelDiagnostics(labels, observation.height) : null,
+    imageLabelDiagnostics: reviewedImageDiagnostics,
     methodology: {
       ref: methodologyRef,
       reviewStatus: method.reviewStatus,
@@ -264,6 +336,7 @@ export function analyzePhotoThreeDivisionsResearch(
         faceCount === 1 && metricEvidence
           ? [
               ...metricEvidence.blockedReasons,
+              ...(hairline?.scopeReview.blockedReasons ?? []),
               'mayi_qualitative_rule_conditions_and_personal_execution_not_admitted',
             ]
           : blockedReasons,

@@ -48,7 +48,7 @@ def main():
         from run_multisignal_visible_hairline_candidate import _extract_record
         record = {'recordId': 'image', 'experimentTag': 'local_photo_research', 'qaOverlay': False}
         output = Path(args.work)
-        _extract_record(Path(args.image), record, output)
+        _extract_record(Path(args.image), record, output, include_local_edge_evidence=True)
         detailed = json.loads((output / 'image' / 'candidate.json').read_text(encoding='utf-8'))
         hairline = {
             'methodId': detailed['method']['id'],
@@ -57,6 +57,7 @@ def main():
             'candidateBoundaryExposed': detailed['candidateBoundaryExposed'],
             'boundaryPoints': detailed['boundaryPoints'],
             'humanReviewed': False,
+            'localEdgeEvidence': detailed['localEdgeEvidence'],
         }
     print(json.dumps({
         'schemaVersion': 'face-photo-observation-v1',

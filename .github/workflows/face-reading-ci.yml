@@ -13,6 +13,7 @@ on:
       - 'scripts/local-face-photo-research.mjs'
       - 'scripts/prepare-face-photo-review.mjs'
       - 'tools/face-reading/observe_local_photo.py'
+      - 'tools/face-reading/photo-review-template.html'
       - 'tools/face-reading/requirements-photo-research.txt'
       - 'test/local-face-photo-research.node.mjs'
       - 'test/fixtures/face-static-research-snapshot.json'
@@ -74,7 +75,7 @@ jobs:
         working-directory: target
         run: |
           npx vitest run packages/face-reading/src/rule-evaluation.test.ts packages/face-reading/src/static-research-rule-runtime.test.ts
-          npx vitest run packages/face-reading/src/photo-three-divisions-research.test.ts packages/face-reading/src/photo-metric-evidence.test.ts packages/face-reading/src/mayi-three-divisions-rule-candidates.test.ts
+          npx vitest run packages/face-reading/src/photo-three-divisions-research.test.ts packages/face-reading/src/photo-hairline-review.test.ts packages/face-reading/src/photo-metric-evidence.test.ts packages/face-reading/src/mayi-three-divisions-rule-candidates.test.ts
           npx vitest run packages/face-reading/src/semantic-projection.test.ts
           node scripts/run-face-static-research-rules.mjs --self-check
           node scripts/run-face-static-research-rules.mjs --self-check-mayi

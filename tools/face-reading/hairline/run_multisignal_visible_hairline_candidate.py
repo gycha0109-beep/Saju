@@ -323,7 +323,27 @@ def _candidate_path(score: Any, continuity_penalty: float = 0.14) -> tuple[Any, 
     return path, path_scores
 
 
-def _extract_record(image_path: Path, record: dict[str, Any], output_dir: Path) -> dict[str, Any]:
+def _local_edge_scope_hint(*, material_transition: float, path_supported: bool,
+                          relative_path_level: float, path_coverage: float,
+                          face_basis_stable: bool) -> str:
+    """Per-column diagnostic, NOT anatomical hairline vs fringe adjudication.
+
+    Reuses frozen engineering cutoffs. Texture contrast alone cannot establish
+    a skin/material interface. A supported material edge may still be bangs.
+    """
+    if not face_basis_stable:
+        return "unavailable"
+    if (relative_path_level >= EXPOSURE_GUARD_THRESHOLDS["low_fringe_relative_path_min"]
+            and path_coverage < EXPOSURE_GUARD_THRESHOLDS["low_fringe_path_coverage_max"]):
+        return "fringe_or_occlusion_risk"
+    if (not path_supported
+            or material_transition < EXPOSURE_GUARD_THRESHOLDS["material_transition_min"]):
+        return "ambiguous_material_edge"
+    return "locally_supported_material_edge"
+
+
+def _extract_record(image_path: Path, record: dict[str, Any], output_dir: Path,
+                    *, include_local_edge_evidence: bool = False) -> dict[str, Any]:
     try:
         import cv2
         import numpy as np
@@ -812,6 +832,33 @@ def _extract_record(image_path: Path, record: dict[str, Any], output_dir: Path) 
         "automaticAdmissionAuthorized": False,
         "neutralRuntimeHairlineObservationAuthorized": False,
     }
+    if include_local_edge_evidence:
+        # Additive diagnostics only: original v0.4.0 path, exposure and receipt
+        # identity stay unchanged. Never reveal paths suppressed by v0.4.0.
+        point_states = []
+        if _candidate_boundary_exposed(preview_state):
+            for column, path_row in enumerate(path_y.tolist()):
+                a0, a1 = max(0, path_row - local_band), max(0, path_row - 1)
+                b0 = min(skin_conf.shape[0], path_row + 2)
+                b1 = min(skin_conf.shape[0], path_row + local_band + 1)
+                if a1 <= a0 or b1 <= b0:
+                    point_states.append("unavailable")
+                    continue
+                local_transition = max(0.0, float(np.mean(skin_conf[b0:b1, column]))
+                                       - float(np.mean(skin_conf[a0:a1, column])))
+                point_states.append(_local_edge_scope_hint(
+                    material_transition=local_transition,
+                    path_supported=bool(path_support[column]),
+                    relative_path_level=(float(global_y[column]) - y) / max(1.0, float(h)),
+                    path_coverage=path_coverage,
+                    face_basis_stable=face_basis_stable,
+                ))
+        detailed["localEdgeEvidence"] = {
+            "schemaVersion": "hairline-local-edge-scope-hints-v1",
+            "pointStates": point_states,
+            "anatomicalHairlineAdjudicated": False,
+            "originalCandidateUnchanged": True,
+        }
     (record_dir / "candidate.json").write_text(
         json.dumps(detailed, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
@@ -1002,6 +1049,13 @@ def run_actual(manifest_path: Path, output_path: Path) -> None:
 
 
 def self_check() -> None:
+    local_args = dict(material_transition=0.4, path_supported=True,
+                      relative_path_level=-0.1, path_coverage=0.4,
+                      face_basis_stable=True)
+    assert _local_edge_scope_hint(**local_args) == "locally_supported_material_edge"
+    assert _local_edge_scope_hint(**{**local_args, "material_transition": 0.1}) == "ambiguous_material_edge"
+    assert _local_edge_scope_hint(**{**local_args, "relative_path_level": 0.2}) == "fringe_or_occlusion_risk"
+    assert _local_edge_scope_hint(**{**local_args, "face_basis_stable": False}) == "unavailable"
     visible = classify_preview(
         PreviewSignals(
             0.62,
