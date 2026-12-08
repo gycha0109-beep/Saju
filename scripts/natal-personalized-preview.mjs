@@ -449,8 +449,8 @@ function renderCareerMultifactorInMainReport(report) {
     '<details><summary>실제 명식 근거 및 Claim·Rule·Source</summary><p>' +
     escapeHtml(section.calculatedPositions.join(' · ')) + '</p><p>' +
     escapeHtml(section.calculatedFactPaths.join(' · ')) + '</p><p>' +
-    escapeHtml(section.upstreamClaimIds.join(' · ')) + '</p><p>' +
-    escapeHtml(section.ruleId) + '</p><p>' +
+    escapeHtml(section.upstreamClaimIds.join(' · ')) + '</p><p>선택된 T8 Claim: ' + escapeHtml(section.claimId) + '</p><p>' +
+    escapeHtml(section.ruleId) + '@' + escapeHtml(section.ruleVersion) + '</p><p>방법론: ' + escapeHtml(section.methodologyId) + '@' + escapeHtml(section.methodologyVersion) + '</p><p>' +
     escapeHtml(section.sourceIds.join(' · ')) + '</p></details></article>'
   ).join('');
   return '<section class="domain research-scope"><div class="domain-heading">' +
@@ -476,8 +476,10 @@ function renderGeneralMultifactorInMainReport(report) {
     '<p>'+escapeHtml(item.paragraph)+'</p><details><summary>실제 명식 근거 및 Claim·Rule·Source</summary>'+
     '<p>'+escapeHtml(item.observedPositions.join(' · '))+'</p>'+
     '<p>'+escapeHtml(item.observedFactPaths.join(' · '))+'</p>'+
+    '<p>선택된 T8 Claim: '+escapeHtml(item.claimId)+'</p>'+
     '<p>'+escapeHtml(item.upstreamClaimIds.join(' · '))+'</p>'+
-    '<p>'+escapeHtml(item.ruleId)+'</p>'+
+    '<p>'+escapeHtml(item.ruleId)+'@'+escapeHtml(item.ruleVersion)+'</p>'+
+    '<p>방법론: '+escapeHtml(item.methodologyId)+'@'+escapeHtml(item.methodologyVersion)+'</p>'+
     '<p>'+escapeHtml(item.sourceIds.join(' · '))+'</p></details></article>'
   ).join('');
   return '<section class="domain research-scope"><div class="domain-heading">'+
@@ -503,10 +505,49 @@ function renderWealthMultifactorInMainReport(report) {
     '<p>'+escapeHtml(item.paragraph)+'</p><details><summary>실제 명식 근거 및 Claim·Rule·Source</summary>'+
     '<p>'+escapeHtml(item.observedPositions.join(' · '))+'</p>'+
     '<p>'+escapeHtml(item.observedFactPaths.join(' · '))+'</p>'+
+    '<p>선택된 T8 Claim: '+escapeHtml(item.claimId)+'</p>'+
     '<p>'+escapeHtml(item.upstreamClaimIds.join(' · '))+'</p>'+
-    '<p>'+escapeHtml(item.ruleId)+'</p>'+
+    '<p>'+escapeHtml(item.ruleId)+'@'+escapeHtml(item.ruleVersion)+'</p>'+
+    '<p>방법론: '+escapeHtml(item.methodologyId)+'@'+escapeHtml(item.methodologyVersion)+'</p>'+
     '<p>'+escapeHtml(item.sourceIds.join(' · '))+'</p></details></article>'
   ).join('');
+  const selectedIds = new Set(report.sections.map(item => item.claimId));
+  const seenIds = new Set();
+  if ((report.state === 'insufficient' && report.eligibleAlternatives.length) ||
+      report.eligibleAlternatives.some(item => {
+        if (selectedIds.has(item.claimId) || seenIds.has(item.claimId) ||
+            !item.claimType.startsWith('WEALTH_NATAL_MULTIFACTOR_') ||
+            !item.ruleId || !item.ruleVersion || !item.methodologyId ||
+            !item.methodologyVersion || !item.sourceIds?.length ||
+            !item.upstreamClaimIds?.length || !item.observedFactPaths?.length ||
+            item.observedPositions?.length !== item.observedFactPaths.length ||
+            !item.paragraph || !item.headline || !item.unselectedExplanation ||
+            !['already_represented_axis','no_additional_fact_path',
+              'three_axes_already_selected','independent_evidence_priority']
+              .includes(item.unselectedReason)) return true;
+        seenIds.add(item.claimId);
+        return false;
+      })) {
+    throw new TypeError('Research Wealth alternatives must remain eligible source-owned unselected Claims');
+  }
+  const alternatives = report.eligibleAlternatives.length
+    ? '<details class="wealth-eligible-alternatives"><summary>추가 확인된 기존 재물 연구 풀이 ' +
+      report.eligibleAlternatives.length + '건 (본문 미선택)</summary>' +
+      '<p class="limited">해당 명식에서 실제 발행된 적격 T8 해석입니다. 서로 독립적인 근거를 우선한 본문에 선택되지 않았으며, ' +
+      '이를 합산하거나 완성도·수입·미래 재물운으로 판단하지 않습니다.</p>' +
+      report.eligibleAlternatives.map(item =>
+        '<article class="reader-paragraph"><h3>' + escapeHtml(item.headline) + '</h3>' +
+        '<p>본문 미선택 사유: ' + escapeHtml(item.unselectedExplanation) + '</p>' +
+        '<p>' + escapeHtml(item.paragraph) + '</p>' +
+        '<details><summary>미선택 T8 Claim·원본 출처</summary>' +
+        '<p>Claim: ' + escapeHtml(item.claimId) + '</p>' +
+        '<p>Rule: ' + escapeHtml(item.ruleId) + '@' + escapeHtml(item.ruleVersion) + '</p>' +
+        '<p>Methodology: ' + escapeHtml(item.methodologyId) + '@' + escapeHtml(item.methodologyVersion) + '</p>' +
+        '<p>Upstream T5: ' + escapeHtml(item.upstreamClaimIds.join(' · ')) + '</p>' +
+        '<p>관측 위치: ' + escapeHtml(item.observedPositions.join(' · ')) + '</p>' +
+        '<p>Fact 경로: ' + escapeHtml(item.observedFactPaths.join(' · ')) + '</p>' +
+        '<p>Source: ' + escapeHtml(item.sourceIds.join(' · ')) + '</p></details></article>'
+      ).join('') + '</details>' : '';
   return '<section class="domain research-scope"><div class="domain-heading">'+
     '<h2>나의 재물·자원: 서로 다른 명식 근거를 연결한 구조 풀이</h2>'+
     '<span>새 Wealth T8 연구 실험 · 공식 풀이 아님</span></div>'+
@@ -523,6 +564,7 @@ function renderWealthMultifactorInMainReport(report) {
         '</p><p>규칙: '+escapeHtml(item.ruleId)+
         '</p><p>출처: '+escapeHtml(item.sourceIds.join(' · '))+
         '</p></details>').join('') + '</article>')+
+    alternatives +
     (report.missing.length ? '<p class="limited">부족한 근거: '+
       escapeHtml(report.missing.join(' · '))+'</p>' : '')+
     '<details><summary>명식별 해석의 한계 및 권한</summary>'+
@@ -539,8 +581,10 @@ function renderRelationshipMultifactorInMainReport(report) {
     '<p>'+escapeHtml(item.paragraph)+'</p><details><summary>실제 명식 근거 및 Claim·Rule·Source</summary>'+
     '<p>'+escapeHtml(item.observedPositions.join(' · '))+'</p>'+
     '<p>'+escapeHtml(item.observedFactPaths.join(' · '))+'</p>'+
+    '<p>선택된 T8 Claim: '+escapeHtml(item.claimId)+'</p>'+
     '<p>'+escapeHtml(item.upstreamClaimIds.join(' · '))+'</p>'+
-    '<p>'+escapeHtml(item.ruleId)+'</p>'+
+    '<p>'+escapeHtml(item.ruleId)+'@'+escapeHtml(item.ruleVersion)+'</p>'+
+    '<p>방법론: '+escapeHtml(item.methodologyId)+'@'+escapeHtml(item.methodologyVersion)+'</p>'+
     '<p>'+escapeHtml(item.sourceIds.join(' · '))+'</p></details></article>'
   ).join('');
   return '<section class="domain research-scope"><div class="domain-heading">'+
@@ -566,8 +610,10 @@ function renderBusinessMultifactorInMainReport(report) {
     '<p>'+escapeHtml(item.paragraph)+'</p><details><summary>실제 명식 근거 및 Claim·Rule·Source</summary>'+
     '<p>'+escapeHtml(item.observedPositions.join(' · '))+'</p>'+
     '<p>'+escapeHtml(item.observedFactPaths.join(' · '))+'</p>'+
+    '<p>선택된 T8 Claim: '+escapeHtml(item.claimId)+'</p>'+
     '<p>'+escapeHtml(item.upstreamClaimIds.join(' · '))+'</p>'+
-    '<p>'+escapeHtml(item.ruleId)+'</p>'+
+    '<p>'+escapeHtml(item.ruleId)+'@'+escapeHtml(item.ruleVersion)+'</p>'+
+    '<p>방법론: '+escapeHtml(item.methodologyId)+'@'+escapeHtml(item.methodologyVersion)+'</p>'+
     '<p>'+escapeHtml(item.sourceIds.join(' · '))+'</p></details></article>'
   ).join('');
   return '<section class="domain research-scope"><div class="domain-heading">'+

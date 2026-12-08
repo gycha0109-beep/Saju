@@ -70,6 +70,9 @@ describe('real-calculated monthly Korean research consumer preview', () => {
       expect(section.text).toContain('특정 사건이나 결과를 확정하지 않습니다');
       expect(section.sourceIds.length).toBeGreaterThan(0);
       expect(section.ruleIds.length).toBeGreaterThan(0);
+      const emitted = execution.claims.find(claim => claim.claimId === section.claimId);
+      expect(section.ruleVersions).toEqual(emitted?.ruleRefs.map(ref => ref.version));
+      expect(section.methodologyVersion).toBe(emitted?.methodologyRef.version);
       expect(section.factPaths.length).toBeGreaterThanOrEqual(3);
       expect(execution.claims.some(claim => claim.claimId === section.claimId &&
         claim.sourceRefs.some(id => section.sourceIds.includes(id)))).toBe(true);
@@ -115,6 +118,40 @@ describe('real-calculated monthly Korean research consumer preview', () => {
     expect(html).toContain('선택한 달 밖에 있습니다');
     expect(html).toContain('절입 전');
     expect(html).toContain('절입 이후');
+  });
+
+  it('fails closed at the standalone HTML boundary for a forged active Claim or reference interval', () => {
+    const { report } = run(9);
+    expect(report.referenceReading.state).toBe('in_period');
+    const otherPhase = report.sections.find(section =>
+      section.kind === 'theme' && section.segmentId !== report.referenceReading.segmentId);
+    expect(otherPhase).toBeDefined();
+    if (!otherPhase) throw new Error('Expected two separate source-owned intervals');
+    expect(() => renderGeneralMonthlyExplorationHtml({
+      ...report,
+      referenceReading: { ...report.referenceReading, theme: otherPhase },
+    })).toThrow('HTML cannot display a foreign current monthly T9 Claim');
+    expect(() => renderGeneralMonthlyExplorationHtml({
+      ...report,
+      referenceReading: {
+        ...report.referenceReading,
+        theme: { ...report.referenceReading.theme!, claimId: 'forged-T9-claim' },
+      },
+    })).toThrow('HTML cannot display a foreign current monthly T9 Claim');
+    expect(() => renderGeneralMonthlyExplorationHtml({
+      ...report,
+      referenceReading: {
+        ...report.referenceReading,
+        referenceDateTime: new Date(Date.parse(report.jeolBoundary.at) + 400 * 86400000).toISOString(),
+      },
+    })).toThrow('HTML cannot display a foreign current monthly T9 Claim');
+    expect(() => renderGeneralMonthlyExplorationHtml({
+      ...report,
+      referenceReading: {
+        referenceDateTime: report.referenceReading.referenceDateTime,
+        state: 'outside_target_month',
+      },
+    })).toThrow('HTML cannot display a foreign current monthly T9 Claim');
   });
 
   it('changes source-linked Korean phase interpretations across different actual months and is deterministic for the same month', () => {
@@ -179,6 +216,41 @@ describe('real-calculated monthly Korean research consumer preview', () => {
     expect(() => buildGeneralMonthlyExplorationReport(
       natal, tampered, x.execution, x.registry, x.request,
     )).toThrow('unresolved or foreign monthly tension');
+  });
+
+  it('rejects a tampered selected T9 semantic value, registered source or matched evaluation', () => {
+    const fixture = run(9);
+    const selected = fixture.execution.claims.find(claim =>
+      claim.claimId === fixture.report.referenceReading.theme?.claimId);
+    expect(selected).toBeDefined();
+    if (!selected) throw new Error('Expected one selected source-owned T9 Claim');
+    const mutated = [
+      { ...selected, value: { ...(selected.value as Record<string, unknown>),
+        semanticKey: 'UNREGISTERED_MONTHLY_SEMANTIC' } },
+      { ...selected, methodologyRef: { ...selected.methodologyRef, id: 'forged-monthly-method' } },
+      { ...selected, sourceRefs: ['FORGED-MONTHLY-SOURCE'] },
+      { ...selected, factRefs: selected.factRefs.filter(path => path !== 'temporal.jeolBoundary.at') },
+      { ...selected, ruleRefs: selected.ruleRefs.map(ref => ({ ...ref, evaluationId: 'forged-evaluation' })) },
+    ];
+    for (const replacement of mutated) {
+      const claims = fixture.execution.claims.map(claim =>
+        claim.claimId === selected.claimId ? replacement : claim);
+      expect(() => buildGeneralMonthlyExplorationReport(
+        fixture.natal, fixture.facts,
+        { ...fixture.execution, claims },
+        fixture.registry, fixture.request,
+      )).toThrow();
+    }
+    const evaluation = fixture.execution.evaluations.find(item =>
+      item.emittedClaimIds.includes(selected.claimId));
+    expect(evaluation?.status).toBe('matched');
+    expect(() => buildGeneralMonthlyExplorationReport(
+      fixture.natal, fixture.facts,
+      { ...fixture.execution, evaluations: fixture.execution.evaluations.map(item =>
+        item.evaluationId === evaluation?.evaluationId
+          ? { ...item, status: 'not_matched' as const } : item) },
+      fixture.registry, fixture.request,
+    )).toThrow('monthly selected T9 Claim must match');
   });
 
   it('refuses a different person or a different target month instead of reusing foreign T9 copy', () => {

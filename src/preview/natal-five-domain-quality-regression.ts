@@ -121,9 +121,12 @@ function reportDetails(reports: NatalFiveDomainMultifactorReports) {
       missing: report.missing,
       limitations: report.limitations,
       sections: report.sections.map(section => ({
+        claimId: section.claimId,
         claimType: section.claimType, pattern: section.pattern, axis: section.axis,
         channel: section.channel, headline: section.headline, paragraph: section.paragraph,
         sourceIds: section.sourceIds, ruleId: section.ruleId,
+        ruleVersion: section.ruleVersion,
+        methodologyId: section.methodologyId, methodologyVersion: section.methodologyVersion,
         upstreamClaimIds: section.upstreamClaimIds,
         positions: 'calculatedPositions' in section
           ? section.calculatedPositions : section.observedPositions,
@@ -201,7 +204,9 @@ export function runNatalS6QualityRegression(): {
       requireEvidence(new Set(domain.sections.map(s => s.axis)).size === domain.sections.length,
         caseId + '/' + domain.domain + ': repeated axis substituted for distinct evidence');
       for (const section of domain.sections) {
-        requireEvidence(section.sourceIds.length > 0 && section.upstreamClaimIds.length >= 2 &&
+        requireEvidence(section.claimId.length > 0 &&
+          section.methodologyId.length > 0 &&
+          section.sourceIds.length > 0 && section.upstreamClaimIds.length >= 2 &&
           section.ruleId === 'RULE-' + section.claimType &&
           section.positions.length >= 2 &&
           section.positions.length === section.factPaths.length &&

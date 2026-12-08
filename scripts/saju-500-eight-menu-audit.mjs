@@ -87,17 +87,31 @@ function natalEntry(report) {
   row.evidenceComponents = sections.map(s => ({
     claimType: s.claimType,
     pattern: s.pattern,
+    meaningValue: s.claimMeaningValue,
     axis: s.axis,
     channel: s.channel,
     ruleId: s.ruleId,
+    ruleVersion: s.ruleVersion,
     methodologyId: s.methodologyId ?? null,
+    methodologyVersion: s.methodologyVersion,
     sourceIds: [...(s.sourceIds ?? [])].sort(),
-    factPaths: [...(s.observedFactPaths ?? [])].sort(),
+    factPaths: [...(s.observedFactPaths ?? s.calculatedFactPaths ?? [])].sort(),
     // Qualified chart observations are part of the explanation. They are not
     // counted as new methodology, rank, luck score, or guaranteed life event.
-    observedPositions: [...(s.observedPositions ?? [])].sort(),
+    observedPositions: [...(s.observedPositions ?? s.calculatedPositions ?? [])].sort(),
   }));
   row.evidenceSignature = digest(JSON.stringify(row.evidenceComponents));
+  // Exact emitted Claim identities are provenance, never semantic uniqueness.
+  row.selectedClaimLineage = sections.map(section => ({
+    claimId: section.claimId,
+    claimType: section.claimType,
+    ruleId: section.ruleId,
+    ruleVersion: section.ruleVersion,
+    methodologyId: section.methodologyId,
+    methodologyVersion: section.methodologyVersion,
+    sourceIds: [...section.sourceIds].sort(),
+    factPaths: [...(section.observedFactPaths ?? section.calculatedFactPaths ?? [])].sort(),
+  }));
   row.coverageExplanation = Array.isArray(report.missing)
     ? report.missing.filter(x => typeof x === 'string').join(' ')
     : '';
@@ -127,15 +141,37 @@ function natalEntry(report) {
       })),
     };
   }
-  row.eligibleAlternatives = (report.eligibleAlternatives ?? []).map(alt => ({
-    claimType: alt.claimType,
-    axis: alt.axis,
-    channel: alt.channel,
-    ruleId: alt.ruleId,
-    methodologyId: alt.methodologyId ?? null,
-    sourceIds: [...alt.sourceIds],
-    factPaths: [...alt.observedFactPaths],
-  }));
+  const shownIds = new Set(report.sections.map(section => section.claimId));
+  const alternateIds = new Set();
+  row.eligibleAlternatives = (report.eligibleAlternatives ?? []).map(alt => {
+    if (report.state === 'insufficient' || shownIds.has(alt.claimId) ||
+        alternateIds.has(alt.claimId) || !alt.claimId ||
+        !alt.claimType.startsWith('WEALTH_NATAL_MULTIFACTOR_') ||
+        !alt.ruleVersion || !alt.methodologyVersion ||
+        !alt.sourceIds.length || alt.upstreamClaimIds.length < 2 ||
+        alt.observedPositions.length !== alt.observedFactPaths.length ||
+        !alt.headline || !alt.paragraph || !alt.unselectedExplanation) {
+      throw new Error('An eligible T8 alternative cannot replace selected MUR meaning');
+    }
+    alternateIds.add(alt.claimId);
+    return {
+      claimId: alt.claimId, claimType: alt.claimType,
+      claimMeaningValue: alt.claimMeaningValue,
+      axis: alt.axis, channel: alt.channel,
+      headline: alt.headline, paragraph: alt.paragraph,
+      ruleId: alt.ruleId, ruleVersion: alt.ruleVersion,
+      methodologyId: alt.methodologyId,
+      methodologyVersion: alt.methodologyVersion,
+      upstreamClaimIds: [...alt.upstreamClaimIds],
+      sourceIds: [...alt.sourceIds],
+      factPaths: [...alt.observedFactPaths],
+      observedPositions: [...alt.observedPositions],
+      selectedAsMUR: false,
+      researchOnly: true,
+      unselectedReason: alt.unselectedReason,
+      unselectedExplanation: alt.unselectedExplanation,
+    };
+  });
   return row;
 }
 function temporalEntries(result) {
@@ -197,6 +233,187 @@ function temporalEntries(result) {
   }));
   a.compositionEvidence = compositionEvidence;
   m.compositionEvidence = compositionEvidence;
+  const zipingDirection=report.zipingAnnualDirection;
+  if(!zipingDirection?.researchOnly || zipingDirection.generalizedDirectionAuthorized ||
+      zipingDirection.eventsOrOutcomesAuthorized || zipingDirection.mayIssueT8T9Claim ||
+      zipingDirection.mayPublish || zipingDirection.maySell ||
+      zipingDirection.witnesses.some(w=>!w.classicalInterpretationOnly ||
+        w.scientificallyValidatedEventPrediction || w.mayIssueT8T9Claim ||
+        w.mayPublish || w.maySell)) {
+    throw new Error('Source-owned annual stem match cannot promote classical luck direction');
+  }
+  const classicalDirectionEvidence={
+    source:zipingDirection.source,
+    observationStatus:zipingDirection.observationStatus,
+    witnesses:zipingDirection.witnesses,
+    generalizedDirectionAuthorized:zipingDirection.generalizedDirectionAuthorized,
+    eventsOrOutcomesAuthorized:zipingDirection.eventsOrOutcomesAuthorized,
+    mayIssueT8T9Claim:zipingDirection.mayIssueT8T9Claim,
+    mayPublish:zipingDirection.mayPublish,
+    maySell:zipingDirection.maySell,
+  };
+  a.zipingClassicalDirectionEvidence=classicalDirectionEvidence;
+  m.zipingClassicalDirectionEvidence=classicalDirectionEvidence;
+  const monthCommand = report.zipingMonthCommand;
+  if (!monthCommand?.researchOnly || monthCommand.monthCommandUsefulDeityEstablished ||
+      monthCommand.patternEstablished || monthCommand.successFailureRescueEstablished ||
+      monthCommand.strengthOrRootEffectEstablished || monthCommand.temporalDirectionAuthorized ||
+      monthCommand.mayIssueT8T9Claim || monthCommand.mayPublish || monthCommand.maySell) {
+    throw new Error('ZiPing month-command observation cannot issue T8/T9 interpretation');
+  }
+  const monthCommandEvidence = {
+    version:monthCommand.version,
+    status:monthCommand.status,
+    monthBranch:monthCommand.monthBranch,
+    dayStem:monthCommand.dayStem,
+    monthBranchTenGod:monthCommand.monthBranchTenGod,
+    hiddenStemCandidates:monthCommand.hiddenStemCandidates,
+    exactYinMonthWitness:monthCommand.exactYinMonthWitness,
+    monthPeerExceptionRequiresOtherPillars:monthCommand.monthPeerExceptionRequiresOtherPillars,
+    unresolved:monthCommand.unresolved,
+    sourceFactPaths:monthCommand.sourceFactPaths,
+    patternEstablished:monthCommand.patternEstablished,
+    mayIssueT8T9Claim:monthCommand.mayIssueT8T9Claim,
+  };
+  a.zipingMonthCommandEvidence=monthCommandEvidence;
+  m.zipingMonthCommandEvidence=monthCommandEvidence;
+  const rescue=report.zipingRescueDirection;
+  if(!rescue?.researchOnly || rescue.snapshotId!==report.snapshotId ||
+      rescue.calculationHash!==report.calculationHash ||
+      rescue.monthCommandPatternConfirmed || rescue.effectiveProtectionConfirmed ||
+      rescue.allChartSuccessFailureResolved || rescue.dayunOutcomePredictionAuthorized ||
+      rescue.annualMonthlyExtensionAuthorized || rescue.mayIssueT8T9Claim ||
+      rescue.mayPublish || rescue.maySell ||
+      rescue.candidates.some(c=>c.monthCommandPatternConfirmed ||
+        c.effectiveProtectionConfirmed || c.successFailureSettled) ||
+      rescue.periods.some(p=>p.annualMonthlyExtensionAuthorized ||
+        p.dayunConditionalCases.some(c=>c.effectiveFortuneAuthorized))) {
+    throw new Error('ZiPing classical rescue cannot become T8/T9 outcome');
+  }
+  const rescueEvidence={
+    version:rescue.version,candidates:rescue.candidates,
+    periods:rescue.periods,unresolved:rescue.unresolved,
+    classicalConditionalReadingAvailable:rescue.classicalConditionalReadingAvailable,
+    mayIssueT8T9Claim:rescue.mayIssueT8T9Claim,
+  };
+  a.zipingRescueDirectionEvidence=rescueEvidence;
+  m.zipingRescueDirectionEvidence=rescueEvidence;
+  const qualified=report.zipingRescueQualification;
+  if(!qualified?.researchOnly || qualified.snapshotId!==report.snapshotId ||
+      qualified.calculationHash!==report.calculationHash ||
+      qualified.settledRescueEffectAuthorized || qualified.settledCrossLayerDirectionAuthorized ||
+      qualified.t8T9ClaimAuthority || qualified.mayPublish || qualified.maySell ||
+      qualified.sealFormationClauseReview?.patternEstablished ||
+      qualified.sealFormationClauseReview?.formationOrFailureEstablished ||
+      qualified.sealFormationClauseReview?.sourceClauseAsDirectFateClaimAuthorized ||
+      qualified.sealFormationClauseReview?.mayIssueT8T9Claim ||
+      qualified.sealFormationClauseReview?.structuralKillSealWealthChain
+        ?.actualGenerationOrDestructionEffectEstablished ||
+      qualified.sealFormationClauseReview?.structuralKillSealWealthChain
+        ?.actualSealPatternOrSuccessFailureEstablished ||
+      qualified.sealFormationClauseReview?.structuralKillSealWealthChain
+        ?.canonicalRootStrengthEstablished ||
+      qualified.sealFormationClauseReview?.structuralKillSealWealthChain
+        ?.annualMonthlyFortuneAuthorized ||
+      qualified.sealFormationClauseReview?.structuralKillSealWealthChain
+        ?.mayIssueT8T9Claim ||
+      qualified.sealFormationClauseReview?.structuralKillSealWealthChain
+        ?.relations.some(r=>r.effectiveActionEstablished) ||
+      qualified.sealFormationClauseReview?.clauses.some(c=>
+        c.canAssertThisSourceClauseAsActualFormationOrFailure) ||
+      qualified.natalCases.some(c=>c.monthPatternEstablished ||
+        c.localRescueEffectEstablished || c.fullChartOutcomeEstablished ||
+        c.canonicalOperandFunctionObservations.some(o=>
+          o.actualClassicalRescueEffectAuthorized) ||
+        c.observedAlternativeAndContaminationScenarios.some(s=>
+          s.sourceEffectEstablished || s.globalPrecedenceAuthorized)) ||
+      qualified.groupedDayunCorrespondences.some(g=>
+        !g.sourceAntecedentCorrespondenceEstablished ||
+        g.settlementAndFortuneEstablished || g.annualMonthlyMeaningAuthorized ||
+        g.sealFormationFailureAntecedents.some(c=>
+          c.canAssertThisSourceClauseAsActualFormationOrFailure) ||
+        g.canonicalOperandFunctionObservations.some(o=>
+          o.actualClassicalRescueEffectAuthorized)) ||
+      qualified.groupedDayunCorrespondences.reduce((sum,g)=>
+        sum+g.observedMonthSlices.length,0)!==qualified.sourceConditionCorrespondenceIntervals ||
+      qualified.groupedDayunCorrespondences.length!==qualified.distinctMatchingPeriodKeys.length ||
+      qualified.periodGates.some(g=>g.qualifiedSourceDirectionEstablished ||
+        g.personalLuckOrEventAuthorized ||
+        g.dayunNatalStemCombinationCandidates.some(x=>x.effectivenessEstablished))) {
+    throw new Error('R133 classical scenario and counterexamples cannot be promoted to fate outcomes');
+  }
+  const r133QualificationEvidence={
+    version:qualified.version,sourceId:qualified.sourceId,
+    natalCases:qualified.natalCases,periodGates:qualified.periodGates,
+    sealFormationClauseReview:qualified.sealFormationClauseReview,
+    groupedDayunCorrespondences:qualified.groupedDayunCorrespondences,
+    sourceConditionCorrespondenceIntervals:qualified.sourceConditionCorrespondenceIntervals,
+    distinctMatchingPeriodKeys:qualified.distinctMatchingPeriodKeys,
+    t8T9ClaimAuthority:qualified.t8T9ClaimAuthority,
+  };
+  a.zipingRescueQualificationEvidence=r133QualificationEvidence;
+  m.zipingRescueQualificationEvidence=r133QualificationEvidence;
+  const lee = composition.lee2026NatalStructure;
+  if (!lee.researchOnly || lee.combinationEstablishmentMethodQualified ||
+      lee.rootEffectMethodQualified || lee.annualMonthlySemanticAuthority ||
+      lee.natalStemCandidates.some(c => c.transformationEstablished ||
+        c.effectiveRootEstablished || c.competitionEffectEstablished ||
+        c.distanceEffectEstablished)) {
+    throw new Error('Lee2026 cannot issue temporal meaning or natal 合化/通根');
+  }
+  const leeEvidence = {
+    source:lee.source,
+    natalStemCandidates:lee.natalStemCandidates.map(candidate=>({
+      participants:candidate.participants,
+      interveningPillars:candidate.interveningPillars,
+      sameStemCompetingPillars:candidate.sameStemCompetingPillars,
+      hiddenStemMembership:candidate.hiddenStemMembership,
+      sourceFactPaths:candidate.sourceFactPaths,
+      status:candidate.status,
+      transformationEstablished:candidate.transformationEstablished,
+      effectiveRootEstablished:candidate.effectiveRootEstablished,
+    })),
+    natalUnavailablePillars:lee.natalUnavailablePillars,
+    hiddenStemUnavailablePillars:lee.hiddenStemUnavailablePillars,
+    slices:composition.slices.map(slice=>({
+      segmentId:slice.segmentId,
+      startsAt:slice.startsAt,
+      endsAtExclusive:slice.endsAtExclusive,
+      overlaps:slice.unresolvedClashCombinationOverlaps.map(overlap=>({
+        participant:overlap.participant,
+        clashWith:overlap.clashWith,
+        sixCombinationWith:overlap.sixCombinationWith,
+        sourceIds:overlap.sourceIds,
+        status:overlap.status,
+        resultOrEventEstablished:overlap.resultOrEventEstablished,
+      })),
+    })),
+    interpretationClaimEmissionAuthorized:false,
+    mayPublish:false,
+    maySell:false,
+  };
+  a.lee2026StructuralEvidence=leeEvidence;
+  m.lee2026StructuralEvidence=leeEvidence;
+  const ziping = composition.zipingNatalQualification;
+  if (!ziping.researchOnly || ziping.T8T9InterpretationClaimAuthorized ||
+      ziping.generalizedPositiveCombinationResolverAuthorized ||
+      ziping.effectiveRootResolverAuthorized || ziping.crossLayerPriorityAuthorized ||
+      ziping.mayPublish || ziping.maySell ||
+      ziping.qualifications.length !== lee.natalStemCandidates.length ||
+      ziping.qualifications.some(q=>q.rootEffectQualified ||
+        q.transformationQualified || q.fortuneOrLifeOutcomeAuthorized)) {
+    throw new Error('Ziping witness cannot grant canonical 合化/通根 or new T9 authority');
+  }
+  const zipingEvidence = {
+    source:ziping.source,
+    scope:ziping.scope,
+    qualifications:ziping.qualifications,
+    T8T9InterpretationClaimAuthorized:ziping.T8T9InterpretationClaimAuthorized,
+    mayPublish:ziping.mayPublish,
+    maySell:ziping.maySell,
+  };
+  a.zipingSchoolWitnessEvidence=zipingEvidence;
+  m.zipingSchoolWitnessEvidence=zipingEvidence;
   const evidenceFocus = t9Links.referenceEvidenceFocus;
   const focusedLink = evidenceFocus.activeLink;
   const instant = Date.parse(evidenceFocus.referenceDateTime);
@@ -227,6 +444,12 @@ function temporalEntries(result) {
     endsAtExclusive: link.endsAtExclusive,
     existingT9ClaimId: link.existingT9ClaimId,
     existingT9MethodologyId: link.existingT9MethodologyId,
+    existingT9MethodologyVersion: link.existingT9MethodologyVersion,
+    existingT9RuleIds: [...link.existingT9RuleIds],
+    existingT9RuleVersions: [...link.existingT9RuleVersions],
+    existingT9SourceIds: [...link.existingT9SourceIds],
+    originalT9EvidencePaths: [...link.originalT9EvidencePaths],
+    premiseAssessment: link.premiseAssessment,
     existingT9Link: link.existingT9Link,
     annualDayunRelation: link.annualDayunRelation,
     observationStatus: link.observationStatus,
@@ -275,6 +498,9 @@ function temporalEntries(result) {
       segmentId: s.segmentId,
       tenGod: s.tenGod,
       claimId: s.claimId,
+      methodologyId: s.methodologyId,
+      methodologyVersion: s.methodologyVersion,
+      ruleVersions: [...s.ruleVersions],
       sourceIds: [...s.sourceIds],
       ruleIds: [...s.ruleIds],
       factPaths: [...s.factPaths],
@@ -294,6 +520,9 @@ function temporalEntries(result) {
       kind: section.kind,
       segmentId: section.segmentId,
       tenGod: section.tenGod,
+      methodologyId: section.methodologyId,
+      methodologyVersion: section.methodologyVersion,
+      ruleVersions: section.ruleVersions,
       sourceIds: section.sourceIds,
       ruleIds: section.ruleIds,
       factPaths: section.factPaths,
@@ -466,8 +695,15 @@ export function runFiveHundredSajuAudit() {
           consumedMeaning: row.meaningComponents,
           selectedEvidenceSignature: row.evidenceSignature ?? null,
           selectedEvidence: row.evidenceComponents ?? null,
+          selectedClaimLineage: row.selectedClaimLineage ?? null,
           calculatedStructure: row.calculatedStructure ?? null,
           compositionEvidence: row.compositionEvidence ?? null,
+          lee2026StructuralEvidence: row.lee2026StructuralEvidence ?? null,
+          zipingSchoolWitnessEvidence: row.zipingSchoolWitnessEvidence ?? null,
+          zipingClassicalDirectionEvidence: row.zipingClassicalDirectionEvidence ?? null,
+          zipingMonthCommandEvidence: row.zipingMonthCommandEvidence ?? null,
+          zipingRescueDirectionEvidence: row.zipingRescueDirectionEvidence ?? null,
+          zipingRescueQualificationEvidence: row.zipingRescueQualificationEvidence ?? null,
           compositionAuthority: row.compositionAuthority ?? null,
           existingT9EvidenceLinks: row.existingT9EvidenceLinks ?? null,
           currentT9Evidence: row.currentT9Evidence ?? null,

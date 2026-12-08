@@ -10,6 +10,14 @@ import {
   resolveDayunTemporalContext,
   DAYUN_TEMPORAL_CONTEXT_POLICY,
 } from '../reading/dayun-temporal-context.js';
+import {
+  buildLee2026NatalStructureObservation, findLee2026BranchOverlaps,
+  type Lee2026StructuralObservation, type BranchClashCombinationOverlap,
+} from './lee2026-temporal-structure-observations.js';
+import {
+  buildZipingNatalStemQualification,
+  type ZipingNatalQualification,
+} from './ziping-natal-stem-qualification.js';
 import type { AnnualInterpretationFacts } from '../reading/annual-interpretation-facts.js';
 import type { MonthlyInterpretationFacts, MonthlySegmentId } from '../reading/monthly-interpretation-facts.js';
 
@@ -57,6 +65,8 @@ export interface CompositionSlice {
   dayunReason: string | null;
   natalUnavailableSlots: readonly PillarSlot[];
   relations: readonly CompositionRelation[];
+  /** Simultaneous clash and combination sharing an exact branch participant. */
+  unresolvedClashCombinationOverlaps: readonly BranchClashCombinationOverlap[];
   relationshipContext: 'coexisting_structural_matches_unranked';
   koreanExplanation: string;
 }
@@ -73,6 +83,9 @@ export interface TemporalCompositionContext {
   dayunPolicyId: typeof DAYUN_TEMPORAL_CONTEXT_POLICY.policyId;
   jeolAt: string;
   slices: readonly CompositionSlice[];
+  /** Existing natal stem pairing and hidden-stem memberships, never a 合化 or 通根 decision. */
+  lee2026NatalStructure: Lee2026StructuralObservation;
+  zipingNatalQualification: ZipingNatalQualification;
   sourceFactPaths: readonly string[];
   blockers: readonly string[];
   interpretationAuthorityGranted: false;
@@ -102,6 +115,7 @@ function korean(slice: {
   dayunStatus: 'resolved' | 'unavailable';
   relations: readonly CompositionRelation[];
   natalUnavailableSlots: readonly PillarSlot[];
+  unresolvedClashCombinationOverlaps: readonly BranchClashCombinationOverlap[];
 }): string {
   const label = (part: CompositionBranch): string =>
     (part.layer === 'natal' ? '원국 ' + ({
@@ -120,7 +134,11 @@ function korean(slice: {
       '원국 ' + slice.natalUnavailableSlots.join('·') + '주 미확정',
     ] : []),
   ];
-  return match + (missing.length ? ' 미확정 항목: ' + missing.join(', ') + '.' : '') +
+  return match +
+    (slice.unresolvedClashCombinationOverlaps.length ?
+      ' 같은 지지가 충과 육합에 동시에 참여하는 관계가 ' +
+      slice.unresolvedClashCombinationOverlaps.length + '곳 관측되지만 충·합 상쇄나 우선순위는 미확정입니다.' : '') +
+    (missing.length ? ' 미확정 항목: ' + missing.join(', ') + '.' : '') +
     ' 여러 관계가 동시에 존재해도 우세한 작용·합화·길흉을 결정하지 않습니다.' +
     ' 원국의 조건과 대운·세운·월운의 해석을 종합하는 직접 규칙이 확인되기 전에는 사건을 예측하지 않습니다.';
 }
@@ -215,11 +233,16 @@ export function buildTemporalCompositionConditionalContext(
           ? dayun.reasonCode : 'no_dayun_segment_for_this_interval',
         natalUnavailableSlots,
         relations,
+        unresolvedClashCombinationOverlaps: findLee2026BranchOverlaps(relations),
         relationshipContext: 'coexisting_structural_matches_unranked' as const,
       };
       slices.push({...row,koreanExplanation:korean(row)});
     }
   }
+  const lee2026NatalStructure=buildLee2026NatalStructureObservation(snapshot);
+  const zipingNatalQualification=buildZipingNatalStemQualification(
+    snapshot,lee2026NatalStructure,
+  );
   return {
     version: TEMPORAL_COMPOSITION_CONTEXT_VERSION,
     scope: 'research_structural_conditions_only',
@@ -233,6 +256,8 @@ export function buildTemporalCompositionConditionalContext(
     dayunPolicyId: DAYUN_TEMPORAL_CONTEXT_POLICY.policyId,
     jeolAt: monthly.jeolBoundary.at,
     slices,
+    lee2026NatalStructure,
+    zipingNatalQualification,
     sourceFactPaths: [
       'pillars.year.value.branch.value', 'pillars.month.value.branch.value',
       'pillars.day.value.branch.value', 'pillars.hour.value.branch.value',
@@ -244,6 +269,9 @@ export function buildTemporalCompositionConditionalContext(
     blockers: [
       'No source-qualified precedence for competing annual/dayun/monthly relationships',
       'No permission to infer transformation from branch-six-combination alone',
+      'Lee2026 stem pairing, competing visible stems and hidden membership do not establish 合化 or effective 通根',
+      'Concurrent branch clashes and six-combinations cannot cancel, rank or select a winner',
+      'Ziping original 甲–庚–己 intervening witness is a source-specific negative example; converse 合/化 success is not established',
       'No admission of event prediction, severity, life domain, or general luck',
     ],
     interpretationAuthorityGranted: false,

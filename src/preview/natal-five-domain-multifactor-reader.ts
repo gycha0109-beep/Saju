@@ -50,13 +50,16 @@ function escapeHtml(value: string): string {
 function renderList(items: readonly string[]): string {
   return '<ul>' + items.map(value => '<li>' + escapeHtml(value) + '</li>').join('') + '</ul>';
 }
-function renderSection(section: ResearchSection): string {
+function renderSection(section: ResearchSection, selected: boolean): string {
   const positions = 'calculatedPositions' in section
     ? section.calculatedPositions : section.observedPositions;
   const paths = 'calculatedFactPaths' in section
     ? section.calculatedFactPaths : section.observedFactPaths;
-  guard(section.headline.trim().length > 0 && section.paragraph.trim().length > 0 &&
-    section.ruleId.trim().length > 0 && section.sourceIds.length > 0 &&
+  guard(section.claimId.trim().length > 0 &&
+    section.headline.trim().length > 0 && section.paragraph.trim().length > 0 &&
+    section.ruleId.trim().length > 0 && section.ruleVersion.trim().length > 0 &&
+    section.methodologyId.trim().length > 0 && section.methodologyVersion.trim().length > 0 &&
+    section.sourceIds.length > 0 &&
     section.upstreamClaimIds.length >= 2 && positions.length >= 2 &&
     paths.length === positions.length && paths.every(path => FACT_PATH.test(path)) &&
     positions.every(position => section.paragraph.includes(position)),
@@ -65,9 +68,11 @@ function renderSection(section: ResearchSection): string {
     '<p>' + escapeHtml(section.paragraph) + '</p>' +
     '<details><summary>명식 근거와 출처 확인</summary><p>확인 위치</p>' +
     renderList(positions) + '<p>계산 근거 경로</p>' + renderList(paths) +
+    '<p>' + (selected ? '선택된 연구 T8 Claim: ' : '원본 연구 T8 Claim (본문 미선택): ') + escapeHtml(section.claimId) + '</p>' +
     '<p>상위 십신 근거</p>' + renderList(section.upstreamClaimIds) +
     '<p>전통 출처</p>' + renderList(section.sourceIds) +
-    '<p>적용 규칙: ' + escapeHtml(section.ruleId) + '</p></details></section>';
+    '<p>적용 규칙: ' + escapeHtml(section.ruleId) + '@' + escapeHtml(section.ruleVersion) + '</p>' +
+    '<p>방법론: ' + escapeHtml(section.methodologyId) + '@' + escapeHtml(section.methodologyVersion) + '</p></details></section>';
 }
 /**
  * A reader-first table of contents. These are the SAME T8-authored titles used
@@ -280,7 +285,9 @@ function renderFirstScreenSelectedInterpretations(
     if (guide === undefined || scoped.sections.length === 0) return '';
     const sections = scoped.sections;
     guard(sections[0]?.claimType === guide.sourceClaimType &&
-      sections.every(section => section.sourceIds.length > 0 &&
+      sections.every(section => section.claimId.length > 0 &&
+        section.methodologyId.length > 0 &&
+        section.sourceIds.length > 0 &&
         section.upstreamClaimIds.length >= 2 && section.paragraph.trim().length > 0 &&
         guide.sourceIds.every(id => id.trim().length > 0)),
       'General first-screen reading requires exact selected T8 evidence');
@@ -321,6 +328,35 @@ function renderFirstScreenSelectedInterpretations(
     (domain === 'business' ? '사업' : '관계') + ' 명식별 풀이 본문">' +
     '<h3>이 명식에서 먼저 읽을 실제 풀이</h3>' + items +
     '<p class="bounded-note">' + escapeHtml(scope) + '</p></section>';
+}
+
+function renderWealthEligibleAlternatives(report: WealthNatalMultifactorReport): string {
+  const alternatives = report.eligibleAlternatives;
+  if (alternatives.length === 0) return '';
+  const selected = new Set(report.sections.map(section => section.claimId));
+  const alternativeIds = new Set<string>();
+  guard(report.state !== 'insufficient' && report.sections.length > 0 &&
+    report.researchOnly && !report.mayPublish && !report.maySell &&
+    alternatives.every(section => {
+      if (selected.has(section.claimId) || alternativeIds.has(section.claimId) ||
+          !section.claimType.startsWith('WEALTH_NATAL_MULTIFACTOR_')) return false;
+      alternativeIds.add(section.claimId);
+      return section.unselectedExplanation.trim().length > 0 &&
+        ['already_represented_axis','no_additional_fact_path',
+          'three_axes_already_selected','independent_evidence_priority']
+          .includes(section.unselectedReason);
+    }),
+    'Wealth alternate Claims cannot replace selected T8 or bypass MUR');
+  return '<details class="wealth-eligible-alternatives">' +
+    '<summary>추가로 확인된 기존 재물 연구 풀이 ' + alternatives.length +
+    '건 (현재 본문에는 미선택)</summary>' +
+    '<p>아래는 같은 명식에서 실제 발행되고 기존 T8 규칙과 출처가 확인된 풀이입니다. ' +
+    '현재 본문에서는 서로 독립적인 근거를 우선해 선택했으므로 추가 결과로 합산하거나 ' +
+    '완성도·금전 성과·미래 재물운 판단에 사용하지 않습니다.</p>' +
+    alternatives.map(section =>
+      '<p class="bounded-note">본문 미선택 사유: ' +
+      escapeHtml(section.unselectedExplanation) + '</p>' +
+      renderSection(section, false)).join('') + '</details>';
 }
 
 function renderWealthInsufficientEvidence(report: WealthNatalMultifactorReport): string {
@@ -364,7 +400,7 @@ function renderDomain(domain: string, label: string, report: ResearchReport, bir
       section.ruleId === 'RULE-' + section.claimType) &&
     (birthTimeKnown || report.state === 'insufficient' && report.sections.length === 0),
     'a domain is not a bounded source-qualified research reading');
-  const originalText = report.sections.map(renderSection).join('') ||
+  const originalText = report.sections.map(section => renderSection(section, true)).join('') ||
     '<p>현재 이 명식에서 근거가 확인된 해석 문단은 없습니다.</p>';
   const missing = report.missing.length > 0
     ? '<section class="missing"><h3>아직 설명하지 못하는 부분</h3>' + renderList(report.missing) + '</section>'
@@ -380,6 +416,8 @@ function renderDomain(domain: string, label: string, report: ResearchReport, bir
   const firstMeaning = renderFirstScreenSelectedInterpretations(domain, report);
   const insufficientEvidence = domain === 'wealth'
     ? renderWealthInsufficientEvidence(report as WealthNatalMultifactorReport) : '';
+  const eligibleAlternatives = domain === 'wealth'
+    ? renderWealthEligibleAlternatives(report as WealthNatalMultifactorReport) : '';
   const details = firstMeaning === '' ? readingGuide + originalText
     : '<details class="full-claim-evidence"><summary>원국 풀이의 상세 설명·명식 근거와 출처</summary>' +
       readingGuide + originalText + '</details>';
@@ -387,7 +425,7 @@ function renderDomain(domain: string, label: string, report: ResearchReport, bir
     '<h2 id="domain-' + domain + '">' + escapeHtml(label) + '</h2>' +
     '<p><strong>' + escapeHtml(STATE_LABELS[report.state]) + '</strong></p>' +
     '<p>' + escapeHtml(report.introduction) + '</p>' +
-    firstMeaning + insufficientEvidence + details + missing +
+    firstMeaning + insufficientEvidence + details + eligibleAlternatives + missing +
     '<section class="limitations"><h3>해석 범위와 한계</h3>' +
     renderList(report.limitations) + '</section></article>';
 }

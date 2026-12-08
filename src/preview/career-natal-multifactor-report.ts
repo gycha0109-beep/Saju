@@ -19,6 +19,10 @@ const AXIS_LABELS: Readonly<Record<Axis, string>> = {
 type Status = 'complete' | 'partial' | 'insufficient';
 
 export interface CareerMultifactorReportSection {
+  /** Original emitted research T8 Claim ID, not an interpretation signature. */
+  claimId: string;
+  /** Exact registered T8 Claim.value; IDs, dates and observations stay outside meaning. */
+  claimMeaningValue: Readonly<Record<string, unknown>>;
   claimType: string;
   pattern: string;
   axis: Axis;
@@ -28,6 +32,10 @@ export interface CareerMultifactorReportSection {
   upstreamClaimIds: readonly string[];
   sourceIds: readonly string[];
   ruleId: string;
+  ruleVersion: string;
+  /** Exact methodology ID of the matched source-owned T8 Claim. */
+  methodologyId: string;
+  methodologyVersion: string;
   calculatedPositions: readonly string[];
   calculatedFactPaths: readonly string[];
 }
@@ -202,6 +210,8 @@ function entry(claim: InterpretationClaim, snapshot: CanonicalSajuSnapshot,
   const channelName = value.channel === 'visible_stems' ? '천간' : '지지 대표 십신';
   const headline = profileText(claim.claimType, 'headline');
   return {
+    claimId: claim.claimId,
+    claimMeaningValue: value,
     claimType: claim.claimType,
     pattern: value.pattern,
     axis: value.axis as Axis,
@@ -211,6 +221,9 @@ function entry(claim: InterpretationClaim, snapshot: CanonicalSajuSnapshot,
     upstreamClaimIds: [...claim.upstreamClaimRefs],
     sourceIds: [...claim.sourceRefs],
     ruleId: rule.ruleId,
+    ruleVersion: rule.version,
+    methodologyId: claim.methodologyRef.id,
+    methodologyVersion: claim.methodologyRef.version,
     calculatedPositions: locations.map(x => x.display),
     calculatedFactPaths: locations.map(x => x.factPath),
   };

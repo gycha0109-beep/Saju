@@ -24,7 +24,9 @@ export interface ExistingT9CompositionEvidenceLink {
   /** Original T9 Research Claim, never a claim issued by this module. */
   existingT9ClaimId: string | null;
   existingT9MethodologyId: string | null;
+  existingT9MethodologyVersion: string | null;
   existingT9RuleIds: readonly string[];
+  existingT9RuleVersions: readonly string[];
   existingT9SourceIds: readonly string[];
   originalT9EvidencePaths: readonly string[];
   existingT9Link: 'matched_source_owned_theme' | 'missing_original_theme';
@@ -35,6 +37,14 @@ export interface ExistingT9CompositionEvidenceLink {
   annualDayunStructuralSources: readonly string[];
   sourceMethodPrerequisites: readonly string[];
   observationStatus: 'facts_observed' | 'incomplete';
+  /** Separate actually observed prerequisites from authority no research has admitted. */
+  premiseAssessment: Readonly<{
+    natalDayMasterFact: 'resolved' | 'unavailable';
+    dayunIntervalFact: 'resolved' | 'unavailable';
+    originalMonthlyT9: 'matched' | 'missing';
+    methodQualifiedNatalInterpretation: 'not_established';
+    annualDayunMonthlySemanticAuthority: 'not_established';
+  }>;
   compositionMeaningState: 'not_admitted';
   newlyEmittedT9Claims: 0;
   rankOrOutcomeEstablished: false;
@@ -156,7 +166,9 @@ export function buildAnnualDayunExistingT9ClaimLinks(
       Date.parse(slice.endsAtExclusive) <= Date.parse(section.calculatedInterval.endsAt));
     if (themes.length > 1) throw new TypeError('A temporal slice has ambiguous original T9 themes.');
     const theme = themes[0];
-    if (theme && (!theme.claimId || !theme.methodologyId ||
+    if (theme && (!theme.claimId || !theme.methodologyId || !theme.methodologyVersion ||
+        theme.ruleVersions.length !== theme.ruleIds.length ||
+        theme.ruleVersions.some(version => !version) ||
         !theme.sourceIds.length || !theme.ruleIds.length ||
         !theme.factPaths.includes('temporal.jeolBoundary.at') ||
         !theme.factPaths.includes(
@@ -169,6 +181,12 @@ export function buildAnnualDayunExistingT9ClaimLinks(
       (rel.left.layer === 'annual' && rel.right.layer === 'natal'));
     const observed = theme !== undefined && slice.dayunStatus === 'resolved' &&
       report.observedStructuralContext.natalDayStem !== null;
+    const missingFacts = [
+      ...(report.observedStructuralContext.natalDayStem === null
+        ? ['원국 일간 미확정'] : []),
+      ...(slice.dayunStatus !== 'resolved' ? ['대운 적용 구간 미확정'] : []),
+      ...(theme === undefined ? ['기존 월운 T9 Claim 없음'] : []),
+    ];
     const stateText = state === 'branch_clash_observed'
       ? '연운 지지와 대운 지지 사이의 충이 관측됩니다.'
       : state === 'branch_six_combination_observed'
@@ -182,7 +200,9 @@ export function buildAnnualDayunExistingT9ClaimLinks(
       endsAtExclusive: slice.endsAtExclusive,
       existingT9ClaimId: theme?.claimId ?? null,
       existingT9MethodologyId: theme?.methodologyId ?? null,
+      existingT9MethodologyVersion: theme?.methodologyVersion ?? null,
       existingT9RuleIds: theme?.ruleIds ?? [],
+      existingT9RuleVersions: theme?.ruleVersions ?? [],
       existingT9SourceIds: theme?.sourceIds ?? [],
       originalT9EvidencePaths: theme?.factPaths ?? [],
       existingT9Link: theme ? 'matched_source_owned_theme' : 'missing_original_theme',
@@ -193,15 +213,29 @@ export function buildAnnualDayunExistingT9ClaimLinks(
       sourceMethodPrerequisites: REQUIRED.map(id =>
         R153_LAYER_REQUIREMENT_ROWS.find(row => row.requirementId === id)!.rowId),
       observationStatus: observed ? 'facts_observed' : 'incomplete',
+      premiseAssessment: {
+        natalDayMasterFact: report.observedStructuralContext.natalDayStem === null
+          ? 'unavailable' : 'resolved',
+        dayunIntervalFact: slice.dayunStatus === 'resolved'
+          ? 'resolved' : 'unavailable',
+        originalMonthlyT9: theme === undefined ? 'missing' : 'matched',
+        methodQualifiedNatalInterpretation: 'not_established',
+        annualDayunMonthlySemanticAuthority: 'not_established',
+      },
       compositionMeaningState: 'not_admitted',
       newlyEmittedT9Claims: 0,
       rankOrOutcomeEstablished: false,
       koreanExplanation:
         (theme ? '기존 월운 T9 연구 Claim ' + theme.claimId + '의 적용 구간입니다. '
           : '이 구간에 출처가 연결된 기존 월운 T9 연구 Claim이 없습니다. ') +
-        stateText + ' 원국과 연운 지지 사이에는 충·육합 관계가 ' +
+        stateText + (missingFacts.length
+          ? ' 확정되지 않은 필수 관측 사실: ' + missingFacts.join(' · ') + '. '
+          : ' 원국 일간·대운 구간·기존 월운 T9 근거가 확인됐습니다. ') +
+        ' 원국과 연운 지지 사이에는 충·육합 관계가 ' +
         natalAnnual.length + '건 관측되었습니다. ' +
         '이는 관계의 성립 여부만 나타내며 우세·길흉·사건을 판단하지 않습니다. ' +
+        '관측 사실이 모두 있어도 학파·방법론별 원국 전제와 ' +
+        '원국×대운×연운×월운 종합 의미의 직접 출처가 확립되지 않았습니다. ' +
         'R153·R154의 합성 의미 발행 권한이 없어 새로운 T9 풀이를 만들지 않습니다.',
     });
   }

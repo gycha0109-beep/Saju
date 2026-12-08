@@ -21,6 +21,9 @@ export interface TemporalResearchMenuSection {
   researchProfileKey?: string;
   researchPolicySourceId?: string;
   methodologyId?: string;
+  methodologyVersion?: string;
+  ruleIds?: readonly string[];
+  ruleVersions?: readonly string[];
   sourceIds: readonly string[];
   factPaths: readonly string[];
   /** A measured temporal-to-natal clash, not a new outcome or T9 synthesis. */
@@ -188,8 +191,29 @@ export function buildTemporalResearchMenuReadings(
             link.startsAt !== slice.startsAt || link.endsAtExclusive !== slice.endsAtExclusive ||
             link.newlyEmittedT9Claims !== 0 || link.compositionMeaningState !== 'not_admitted' ||
             link.rankOrOutcomeEstablished ||
+            link.premiseAssessment.natalDayMasterFact !==
+              (joined.observedStructuralContext.natalDayStem === null ? 'unavailable' : 'resolved') ||
+            link.premiseAssessment.dayunIntervalFact !==
+              (slice.dayunStatus === 'resolved' ? 'resolved' : 'unavailable') ||
+            link.premiseAssessment.originalMonthlyT9 !==
+              (themes[0] === undefined ? 'missing' : 'matched') ||
+            link.premiseAssessment.methodQualifiedNatalInterpretation !== 'not_established' ||
+            link.premiseAssessment.annualDayunMonthlySemanticAuthority !== 'not_established' ||
+            link.observationStatus !== (themes[0] !== undefined &&
+              slice.dayunStatus === 'resolved' &&
+              joined.observedStructuralContext.natalDayStem !== null
+              ? 'facts_observed' : 'incomplete') ||
             link.existingT9ClaimId !== (themes[0]?.claimId ?? null) ||
             link.existingT9MethodologyId !== (themes[0]?.methodologyId ?? null) ||
+            link.existingT9MethodologyVersion !== (themes[0]?.methodologyVersion ?? null) ||
+            JSON.stringify(link.existingT9RuleIds) !==
+              JSON.stringify(themes[0]?.ruleIds ?? []) ||
+            JSON.stringify(link.existingT9RuleVersions) !==
+              JSON.stringify(themes[0]?.ruleVersions ?? []) ||
+            JSON.stringify(link.existingT9SourceIds) !==
+              JSON.stringify(themes[0]?.sourceIds ?? []) ||
+            JSON.stringify(link.originalT9EvidencePaths) !==
+              JSON.stringify(themes[0]?.factPaths ?? []) ||
             themes.length > 1;
         })) {
       throw new TypeError('Temporal menu bridge rejects an official or mixed-period research report.');
@@ -247,6 +271,9 @@ export function buildTemporalResearchMenuReadings(
       evidenceKind: 'monthly_t9_research_claim' as const,
       claimId: section.claimId,
       methodologyId: section.methodologyId,
+      methodologyVersion: section.methodologyVersion,
+      ruleIds: [...section.ruleIds],
+      ruleVersions: [...section.ruleVersions],
       sourceIds: [...section.sourceIds],
       factPaths: [...section.factPaths],
       ...(section.observedClash && section.relatedPillar ? {

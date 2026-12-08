@@ -3,7 +3,7 @@ import type { CanonicalSajuSnapshot, EarthlyBranch, PillarSlot } from '../contra
 import type { ReadingRequest } from '../contracts/reading.js';
 import type { InterpretationClaim } from '../contracts/interpretation.js';
 import type { InterpretationExecutionResult } from '../interpretation/interpretation-engine.js';
-import type { ResolvedRuleRegistrySnapshot } from '../interpretation/rule-registry.js';
+import { deterministicContentHash, type ResolvedRuleRegistrySnapshot } from '../interpretation/rule-registry.js';
 import { buildReadingCompositionEvidence } from '../reading/reading-intent-composition.js';
 import type { MonthlyInterpretationFacts, MonthlySegmentId } from '../reading/monthly-interpretation-facts.js';
 import { GENERAL_MONTHLY_CLAIM_NARRATIVE_PROFILES } from '../research/general-monthly-narrative-profiles.js';
@@ -31,7 +31,9 @@ export interface GeneralMonthlyExplorationSection {
   tenGod: string;
   claimId: string;
   ruleIds: readonly string[];
+  ruleVersions: readonly string[];
   methodologyId: string;
+  methodologyVersion: string;
   sourceIds: readonly string[];
   factPaths: readonly string[];
   relatedPillar?: PillarSlot;
@@ -84,6 +86,65 @@ function claimValue(claim: InterpretationClaim): {
   return value as { segmentId: MonthlySegmentId; semanticKey: string; tenGod?: string; natalPillar?: PillarSlot };
 }
 
+/**
+ * Fail closed at the monthly consumer boundary. Selection and the validity of
+ * the original run are not authority to substitute a different T9 meaning.
+ */
+function requireOriginalMonthlyClaim(
+  claim: InterpretationClaim,
+  execution: InterpretationExecutionResult,
+  registry: ResolvedRuleRegistrySnapshot,
+): void {
+  const ref = claim.ruleRefs[0];
+  const rule = registry.rules.find(item =>
+    item.ruleId === ref?.ruleId && item.version === ref?.version);
+  const evaluation = execution.evaluations.find(item =>
+    item.evaluationId === ref?.evaluationId);
+  const method = registry.methodologies.find(item =>
+    item.methodologyId === claim.methodologyRef.id &&
+    item.version === claim.methodologyRef.version);
+  const sourceIds = rule?.sourceRefs.map(item => item.sourceId).sort() ?? [];
+  const actualSources = [...claim.sourceRefs].sort();
+  const ruleFacts = rule?.inputs
+    .filter(item => item.source === 'temporal_fact')
+    .map(item => 'temporal.' + item.pathOrClaimType) ?? [];
+  requireEvidence(
+    claim.ruleRefs.length === 1 &&
+    claim.upstreamClaimRefs.length === 0 &&
+    claim.taxonomy.tier === 'T9' &&
+    claim.taxonomy.category === 'general' &&
+    claim.taxonomy.subcategory === 'monthly' &&
+    rule !== undefined &&
+    rule.status === 'research' &&
+    rule.taxonomy.tier === 'T9' &&
+    rule.taxonomy.category === 'general' &&
+    rule.taxonomy.subcategory === 'monthly' &&
+    rule.output.claimType === claim.claimType &&
+    rule.output.subject === claim.subject &&
+    rule.output.predicate === claim.predicate &&
+    deterministicContentHash(rule.output.value) === deterministicContentHash(claim.value) &&
+    rule.methodologyRef.id === claim.methodologyRef.id &&
+    rule.methodologyRef.version === claim.methodologyRef.version &&
+    method?.status === 'research' &&
+    evaluation?.status === 'matched' &&
+    evaluation.snapshotId === claim.snapshotId &&
+    evaluation.scenarioRef === claim.scenarioRef &&
+    evaluation.ruleRef.id === rule.ruleId &&
+    evaluation.ruleRef.version === rule.version &&
+    evaluation.interpretationPackRef.id === registry.pack.packId &&
+    evaluation.interpretationPackRef.version === registry.pack.version &&
+    evaluation.emittedClaimIds.includes(claim.claimId) &&
+    actualSources.length > 0 &&
+    actualSources.length === sourceIds.length &&
+    sourceIds.every((id,index) => id === actualSources[index] &&
+      registry.sources.some(source => source.sourceId === id)) &&
+    ruleFacts.length > 0 &&
+    ruleFacts.every(path => claim.factRefs.includes(path)) &&
+    claim.factRefs.every(path => ruleFacts.includes(path)),
+    'monthly selected T9 Claim must match its exact registered rule, evaluation, methodology, sources and facts',
+  );
+}
+
 function researchCopy(claim: InterpretationClaim): { title: string; text: string } {
   const key = claimValue(claim).semanticKey;
   const matching = GENERAL_MONTHLY_CLAIM_NARRATIVE_PROFILES.filter(profile =>
@@ -134,6 +195,7 @@ export function buildGeneralMonthlyExplorationReport(
     claim.taxonomy.subcategory === 'monthly' &&
     (claim.claimType === GENERAL_MONTHLY_THEME_CLAIM_TYPE.claimType ||
       claim.claimType === GENERAL_MONTHLY_TENSION_CLAIM_TYPE.claimType));
+  for (const claim of claims) requireOriginalMonthlyClaim(claim, execution, registry);
   const sections: GeneralMonthlyExplorationSection[] = [];
   const missing: string[] = [];
   const themeCount = new Set<MonthlySegmentId>();
@@ -166,7 +228,9 @@ export function buildGeneralMonthlyExplorationReport(
       tenGod: segment.monthlyStemTenGod,
       claimId: theme.claimId,
       ruleIds: theme.ruleRefs.map(x => x.ruleId),
+      ruleVersions: theme.ruleRefs.map(x => x.version),
       methodologyId: theme.methodologyRef.id,
+      methodologyVersion: theme.methodologyRef.version,
       sourceIds: theme.sourceRefs,
       factPaths: theme.factRefs,
     });
@@ -201,7 +265,9 @@ export function buildGeneralMonthlyExplorationReport(
       tenGod: segment.monthlyStemTenGod,
       claimId: claim.claimId,
       ruleIds: claim.ruleRefs.map(x => x.ruleId),
+      ruleVersions: claim.ruleRefs.map(x => x.version),
       methodologyId: claim.methodologyRef.id,
+      methodologyVersion: claim.methodologyRef.version,
       sourceIds: claim.sourceRefs,
       factPaths: claim.factRefs,
       relatedPillar: slot,
@@ -280,7 +346,25 @@ function kst(instant: string): string {
 /** Internal-only HTML: every displayed interpretive sentence is original profile copy. */
 export function renderGeneralMonthlyExplorationHtml(report: GeneralMonthlyExplorationReport): string {
   const reference = report.referenceReading;
-  const theme = reference.state === 'in_period' ? reference.theme : undefined;
+  const instant = Date.parse(reference.referenceDateTime);
+  const kstMonth = Number.isFinite(instant)
+    ? new Date(instant + 9 * 60 * 60 * 1000).toISOString().slice(0,7) : '';
+  const isTargetCivilMonth = kstMonth === `${report.targetYear}-${String(report.targetMonth).padStart(2,'0')}`;
+  const matchedThemes = report.sections.filter(section => section.kind === 'theme' &&
+    Number.isFinite(instant) &&
+    Date.parse(section.calculatedInterval.startsAt) <= instant &&
+    instant < Date.parse(section.calculatedInterval.endsAt));
+  requireEvidence(Number.isFinite(instant) && matchedThemes.length <= 1 &&
+    (reference.state === 'outside_target_month' ? !isTargetCivilMonth : isTargetCivilMonth) &&
+    (reference.state === 'in_period'
+      ? matchedThemes.length === 1 &&
+        reference.theme !== undefined &&
+        reference.segmentId === matchedThemes[0]?.segmentId &&
+        deterministicContentHash(reference.theme) === deterministicContentHash(matchedThemes[0])
+      : matchedThemes.length === 0 && reference.theme === undefined &&
+        (reference.state === 'outside_target_month' || reference.state === 'insufficient_evidence')),
+  'HTML cannot display a foreign current monthly T9 Claim or Jeol interval');
+  const theme = reference.state === 'in_period' ? matchedThemes[0] : undefined;
   const focus = theme !== undefined
     ? '<p class="muted">실제 적용 구간: ' + escapeHtml(SEGMENT_KO[theme.segmentId]) +
       ' · ' + kst(theme.calculatedInterval.startsAt) + '부터 ' +
@@ -288,8 +372,8 @@ export function renderGeneralMonthlyExplorationHtml(report: GeneralMonthlyExplor
       '<h3>' + escapeHtml(theme.title) + '</h3><p>' + escapeHtml(theme.text) + '</p>' +
       '<details><summary>이 구간의 기존 Claim·규칙·출처</summary>' +
       '<p>Claim: ' + escapeHtml(theme.claimId) + '</p>' +
-      '<p>규칙: ' + escapeHtml(theme.ruleIds.join(' · ')) +
-      ' / 방법론: ' + escapeHtml(theme.methodologyId) + '</p>' +
+      '<p>규칙: ' + escapeHtml(theme.ruleIds.map((id,i) => id + '@' + theme.ruleVersions[i]).join(' · ')) +
+      ' / 방법론: ' + escapeHtml(theme.methodologyId + '@' + theme.methodologyVersion) + '</p>' +
       '<p>출처: ' + escapeHtml(theme.sourceIds.join(' · ')) +
       '</p></details>'
     : reference.state === 'insufficient_evidence'
@@ -308,7 +392,7 @@ export function renderGeneralMonthlyExplorationHtml(report: GeneralMonthlyExplor
         <details><summary>계산 근거와 출처</summary>
           <p>십신: ${escapeHtml(section.tenGod)} / 주장: ${escapeHtml(section.claimId)}</p>
           <p>근거: ${escapeHtml(section.factPaths.join(' · '))}</p>
-          <p>규칙: ${escapeHtml(section.ruleIds.join(' · '))} / 방법론: ${escapeHtml(section.methodologyId)}</p>
+          <p>규칙: ${escapeHtml(section.ruleIds.map((id,i) => id + '@' + section.ruleVersions[i]).join(' · '))} / 방법론: ${escapeHtml(section.methodologyId + '@' + section.methodologyVersion)}</p>
           <p>출처: ${escapeHtml(section.sourceIds.join(' · '))}</p>
         </details>
       </article>`).join('');

@@ -55,6 +55,11 @@ describe('one-person annual to monthly source-bound research reading', () => {
     expect(report.conditionalComposition.scope).toBe('research_structural_conditions_only');
     expect(report.conditionalComposition.interpretationAuthorityGranted).toBe(false);
     expect(report.conditionalComposition.snapshotId).toBe(natal.snapshotId);
+    const lee = report.conditionalComposition.lee2026NatalStructure;
+    expect(lee.researchOnly).toBe(true);
+    expect(lee.combinationEstablishmentMethodQualified).toBe(false);
+    expect(lee.rootEffectMethodQualified).toBe(false);
+    expect(lee.annualMonthlySemanticAuthority).toBe(false);
     expect(report.conditionalComposition.slices.length).toBeGreaterThanOrEqual(2);
     expect(report.observedStructuralContext.scope).toBe('calculated_relation_identity_only');
     expect(report.observedStructuralContext.interpretationAuthorityGranted).toBe(false);
@@ -103,6 +108,78 @@ describe('one-person annual to monthly source-bound research reading', () => {
     expect(html).toContain('명하 내부 연구 정책, 독립 고전 근거 아님');
     expect(html).toContain('검증 전 연구 가설');
     expect(html).toContain('원국·대운·세운·월운의 조건부 구조 관계');
+    expect(html).toContain('이재승(2026) 원문 조건: 천간오합·지장간·합충 중첩');
+    expect(html).toContain('『자평진전』 학파 전용 합불합 반례');
+    expect(html).toContain('『자평진전』 월령 취용 선행 조건 (연구)');
+    expect(report.zipingMonthCommand.researchOnly).toBe(true);
+    expect(report.zipingMonthCommand.mayIssueT8T9Claim).toBe(false);
+    expect(report.zipingRescueDirection.mayIssueT8T9Claim).toBe(false);
+    expect(report.zipingRescueDirection.periods.length).toBe(report.conditionalComposition.slices.length);
+    expect(report.zipingRescueQualification.sourceId).toContain('R133');
+    expect(report.zipingRescueQualification.t8T9ClaimAuthority).toBe(false);
+    expect(html).toContain('원국 구응·대기 반례와 대운 조건의 성립 검토');
+    expect(report.zipingRescueQualification.sealFormationClauseReview
+      .structuralKillSealWealthChain.mayIssueT8T9Claim).toBe(false);
+    // This fixture has no R133 seal rescue path, so no case-specific paragraph is emitted.
+    expect(html).not.toContain('칠살·재성·인성의 생극 방향');
+    expect(() => renderGeneralAnnualMonthlyExplorationHtml({
+      ...report,zipingRescueQualification:{
+        ...report.zipingRescueQualification,
+        sealFormationClauseReview:{
+          ...report.zipingRescueQualification.sealFormationClauseReview,
+          structuralKillSealWealthChain:{
+            ...report.zipingRescueQualification.sealFormationClauseReview
+              .structuralKillSealWealthChain,
+            actualGenerationOrDestructionEffectEstablished:true as never,
+          },
+        },
+      },
+    })).toThrow('cannot become effective fate');
+    expect(()=>renderGeneralAnnualMonthlyExplorationHtml({
+      ...report,zipingRescueQualification:{
+        ...report.zipingRescueQualification,settledRescueEffectAuthorized:true as never,
+      },
+    })).toThrow('cannot be promoted to actual settled fate');
+    expect(html).toContain('『자평진전』 원국 구응과 실제 대운간 대조');
+    expect(html).toContain('연운·월운에 대운의 길흉을 자동 전이하지 않습니다');
+    expect(() => renderGeneralAnnualMonthlyExplorationHtml({
+      ...report,zipingRescueDirection:{
+        ...report.zipingRescueDirection,allChartSuccessFailureResolved:true as never,
+      },
+    })).toThrow('cannot be promoted to predictive T8/T9');
+    expect(report.zipingMonthCommand.sourceFactPaths).toContain('derivedFacts.hiddenStems.month');
+    expect(() => renderGeneralAnnualMonthlyExplorationHtml({
+      ...report,
+      zipingMonthCommand:{...report.zipingMonthCommand,patternEstablished:true as never},
+    })).toThrow('monthly command cannot authorize');
+    expect(html).toContain('반례가 없어도 합화 성립이 입증된 것은 아닙니다');
+    expect(report.conditionalComposition.zipingNatalQualification.T8T9InterpretationClaimAuthorized)
+      .toBe(false);
+    expect(() => renderGeneralAnnualMonthlyExplorationHtml({
+      ...report,
+      conditionalComposition:{
+        ...report.conditionalComposition,
+        zipingNatalQualification:{
+          ...report.conditionalComposition.zipingNatalQualification,
+          T8T9InterpretationClaimAuthorized:true as never,
+        },
+      },
+    })).toThrow('ZiPing school example cannot authorize');
+    expect(html).toContain('통근 효력');
+    for(const item of lee.natalStemCandidates) {
+      expect(html).toContain(item.participants[0].stem);
+      expect(html).toContain(item.participants[1].stem);
+      expect(html).toContain('합화 성립 여부는 미확정입니다');
+    }
+    expect(() => renderGeneralAnnualMonthlyExplorationHtml({
+      ...report,
+      conditionalComposition:{
+        ...report.conditionalComposition,
+        lee2026NatalStructure:{
+          ...lee,combinationEstablishmentMethodQualified:true as never,
+        },
+      },
+    })).toThrow('Lee2026 observations cannot authorize');
     for(const slice of report.conditionalComposition.slices) {
       expect(html).toContain(slice.koreanExplanation);
     }
@@ -117,6 +194,8 @@ describe('one-person annual to monthly source-bound research reading', () => {
       expect(html).toContain(item.title);
       expect(html).toContain(item.text);
       expect(html).toContain(item.sourceIds[0]!);
+      expect(html).toContain(item.methodologyId + '@' + item.methodologyVersion);
+      expect(html).toContain(item.ruleIds[0] + '@' + item.ruleVersions[0]);
     }
     expect(html).toContain('계산 근거와 출처');
     expect(html).toContain('Official Reading, 공개 또는 판매 권한을 부여하지 않습니다');

@@ -40,11 +40,22 @@ describe('R153 R154 annual/Dayun structural prerequisites for existing monthly T
       expect(exact).toHaveLength(1);
       expect(item.existingT9ClaimId).toBe(exact[0]?.claimId);
       expect(item.existingT9MethodologyId).toBe(exact[0]?.methodologyId);
+      expect(item.existingT9MethodologyVersion).toBe(exact[0]?.methodologyVersion);
+      expect(item.existingT9RuleVersions).toEqual(exact[0]?.ruleVersions);
       expect(item.existingT9RuleIds).toEqual(exact[0]?.ruleIds);
       expect(item.existingT9SourceIds).toEqual(exact[0]?.sourceIds);
       expect(item.startsAt).toBe(slice.startsAt);
       expect(item.endsAtExclusive).toBe(slice.endsAtExclusive);
       expect(item.sourceMethodPrerequisites).toHaveLength(6);
+      expect(item.premiseAssessment).toEqual({
+        natalDayMasterFact: reading.observedStructuralContext.natalDayStem === null
+          ? 'unavailable' : 'resolved',
+        dayunIntervalFact: slice.dayunStatus === 'resolved' ? 'resolved' : 'unavailable',
+        originalMonthlyT9: exact[0] === undefined ? 'missing' : 'matched',
+        methodQualifiedNatalInterpretation: 'not_established',
+        annualDayunMonthlySemanticAuthority: 'not_established',
+      });
+      expect(item.koreanExplanation).toContain('종합 의미의 직접 출처가 확립되지 않았습니다');
       expect(item.newlyEmittedT9Claims).toBe(0);
       expect(item.compositionMeaningState).toBe('not_admitted');
       expect(item.rankOrOutcomeEstablished).toBe(false);
@@ -151,5 +162,30 @@ describe('R153 R154 annual/Dayun structural prerequisites for existing monthly T
         t9EvidenceLinks:{...current.t9EvidenceLinks,existingT9ClaimLinks:forged},
       },
     })).toThrow('Temporal menu bridge rejects');
+    const wrongVersion = current.t9EvidenceLinks.existingT9ClaimLinks.map((link,i) =>
+      i === 0 ? { ...link, existingT9MethodologyVersion: 'forged-version' } : link);
+    expect(() => buildTemporalResearchMenuReadings({
+      annualMonthly: { ...current, t9EvidenceLinks: {
+        ...current.t9EvidenceLinks, existingT9ClaimLinks: wrongVersion,
+      }},
+    })).toThrow('Temporal menu bridge rejects');
+    for (const mismatch of [
+      { existingT9SourceIds:['FORGED-SOURCE'] },
+      { originalT9EvidencePaths:['temporal.forged'] },
+      { existingT9RuleVersions:['forged-version'] },
+      { premiseAssessment: {
+        ...current.t9EvidenceLinks.existingT9ClaimLinks[0]!.premiseAssessment,
+        methodQualifiedNatalInterpretation:'resolved' as never,
+      }},
+    ]) {
+      const altered = current.t9EvidenceLinks.existingT9ClaimLinks.map((link,i)=>
+        i===0 ? { ...link, ...mismatch } : link);
+      expect(()=>buildTemporalResearchMenuReadings({
+        annualMonthly:{
+          ...current,
+          t9EvidenceLinks:{...current.t9EvidenceLinks,existingT9ClaimLinks:altered},
+        },
+      })).toThrow('Temporal menu bridge rejects');
+    }
   });
 });

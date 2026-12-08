@@ -15,6 +15,10 @@ type Axis = 'core' | 'creation' | 'management' | 'planning' | 'tension' | 'conte
 type Status = 'complete' | 'partial' | 'insufficient';
 type Channel = 'visible_stems' | 'branches';
 export interface WealthNatalMultifactorSection {
+  /** Original emitted research T8 Claim ID, not an interpretation signature. */
+  claimId: string;
+  /** Exact registered T8 Claim.value; IDs, dates and observations stay outside meaning. */
+  claimMeaningValue: Readonly<Record<string, unknown>>;
   claimType: string;
   pattern: string;
   axis: Axis;
@@ -24,7 +28,9 @@ export interface WealthNatalMultifactorSection {
   upstreamClaimIds: readonly string[];
   sourceIds: readonly string[];
   ruleId: string;
+  ruleVersion: string;
   methodologyId: string;
+  methodologyVersion: string;
   observedPositions: readonly string[];
   observedFactPaths: readonly string[];
 }
@@ -67,8 +73,12 @@ export interface WealthNatalMultifactorReport {
   sections: readonly WealthNatalMultifactorSection[];
   /** Matched and source-qualified T8 interpretations omitted from the
    * short first-screen narrative. Omission is not negative evidence. */
-  eligibleAlternatives: readonly Pick<WealthNatalMultifactorSection,
-    'claimType' | 'axis' | 'channel' | 'ruleId' | 'methodologyId' | 'sourceIds' | 'observedFactPaths'>[];
+  /** Emitted T8 meanings omitted from the MUR-selected first reading, never added to MUR. */
+  eligibleAlternatives: readonly (WealthNatalMultifactorSection & {
+    unselectedReason: 'already_represented_axis' | 'no_additional_fact_path' |
+      'three_axes_already_selected' | 'independent_evidence_priority';
+    unselectedExplanation: string;
+  })[];
   readingGuide?: WealthNatalReadingGuide;
   /** Original source-checked T5 observations, never a replacement for missing T8 meaning. */
   insufficientEvidence?: WealthInsufficientT5Evidence;
@@ -357,6 +367,8 @@ function toSection(
   const observedChannel = value.channel === 'visible_stems' ? '천간' : '지지 대표 십신';
   const headline = textFor(claim.claimType, 'headline');
   return {
+    claimId: claim.claimId,
+    claimMeaningValue: value,
     claimType: claim.claimType,
     pattern: value.pattern,
     axis: value.axis as Axis,
@@ -366,7 +378,9 @@ function toSection(
     upstreamClaimIds: [...claim.upstreamClaimRefs],
     sourceIds: [...claim.sourceRefs],
     ruleId: rule.ruleId,
+    ruleVersion: rule.version,
     methodologyId: claim.methodologyRef.id,
+    methodologyVersion: claim.methodologyRef.version,
     observedPositions: locations.map(x => x.display),
     observedFactPaths: locations.map(x => x.factPath),
   };
@@ -528,17 +542,27 @@ export function buildWealthNatalMultifactorReport(
     ? 'complete' : result.length ? 'partial' : 'insufficient';
   const sections: readonly WealthNatalMultifactorSection[] = chosen;
   const displayedClaimTypes = new Set(sections.map(section => section.claimType));
+  const chosenAxes = new Set(chosen.map(section => section.axis));
+  const chosenPaths = new Set(chosen.flatMap(section => section.observedFactPaths));
   const eligibleAlternatives = result
     .filter(section => !displayedClaimTypes.has(section.claimType))
-    .map(section => ({
-      claimType: section.claimType,
-      axis: section.axis,
-      channel: section.channel,
-      ruleId: section.ruleId,
-      methodologyId: section.methodologyId,
-      sourceIds: section.sourceIds,
-      observedFactPaths: section.observedFactPaths,
-    }));
+    .map(section => {
+      const unselectedReason = chosenAxes.has(section.axis)
+        ? 'already_represented_axis' as const
+        : section.observedFactPaths.every(path => chosenPaths.has(path))
+          ? 'no_additional_fact_path' as const
+          : chosen.length >= 3
+            ? 'three_axes_already_selected' as const
+            : 'independent_evidence_priority' as const;
+      const unselectedExplanation = unselectedReason === 'already_represented_axis'
+        ? '본문에서 이미 사용한 해석 축과 동일하여 별도 독립 축으로 추가하지 않았습니다.'
+        : unselectedReason === 'no_additional_fact_path'
+          ? '본문에서 사용한 계산 위치 외에 추가되는 독립적인 근거 경로가 없습니다.'
+          : unselectedReason === 'three_axes_already_selected'
+            ? '본문이 중심 관점과 독립 보조 관점 두 개로 구성되어 있어 추가 문단을 합산하지 않습니다.'
+            : '현재 기존 MUR의 독립 근거 선택 우선순위에서 본문 문단으로 선택되지 않았습니다.';
+      return { ...section, unselectedReason, unselectedExplanation };
+    });
   const readingGuide = buildWealthNatalReadingGuide(
     core, core === undefined ? [] : chosen.slice(1), state,
   );

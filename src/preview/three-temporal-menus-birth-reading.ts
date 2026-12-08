@@ -73,7 +73,41 @@ function render(
   const selectedRelation = report.t9EvidenceLinks.referenceEvidenceFocus;
   const selectedLink = selectedRelation.activeLink;
   const referenceInstant = Date.parse(monthlyFocus.referenceDateTime);
-  if (selectedRelation.referenceDateTime !== monthlyFocus.referenceDateTime ||
+  const sourceLinks = report.t9EvidenceLinks.existingT9ClaimLinks;
+  const sourceSlices = report.conditionalComposition.slices;
+  const sourceOwned = sourceLinks.length === sourceSlices.length &&
+    sourceLinks.every((link,index) => {
+      const slice = sourceSlices[index];
+      const themes = report.monthly.sections.filter(section =>
+        section.kind === 'theme' && section.segmentId === link.segmentId &&
+        Date.parse(section.calculatedInterval.startsAt) <= Date.parse(link.startsAt) &&
+        Date.parse(link.endsAtExclusive) <= Date.parse(section.calculatedInterval.endsAt));
+      const theme = themes[0];
+      return slice !== undefined && themes.length <= 1 &&
+        link.segmentId === slice.segmentId && link.startsAt === slice.startsAt &&
+        link.endsAtExclusive === slice.endsAtExclusive &&
+        link.compositionMeaningState === 'not_admitted' &&
+        link.premiseAssessment.natalDayMasterFact ===
+          (report.observedStructuralContext.natalDayStem === null ? 'unavailable' : 'resolved') &&
+        link.premiseAssessment.dayunIntervalFact ===
+          (slice.dayunStatus === 'resolved' ? 'resolved' : 'unavailable') &&
+        link.premiseAssessment.originalMonthlyT9 ===
+          (theme === undefined ? 'missing' : 'matched') &&
+        link.premiseAssessment.methodQualifiedNatalInterpretation === 'not_established' &&
+        link.premiseAssessment.annualDayunMonthlySemanticAuthority === 'not_established' &&
+        link.newlyEmittedT9Claims === 0 && !link.rankOrOutcomeEstablished &&
+        link.existingT9ClaimId === (theme?.claimId ?? null) &&
+        link.existingT9MethodologyId === (theme?.methodologyId ?? null) &&
+        link.existingT9MethodologyVersion === (theme?.methodologyVersion ?? null) &&
+        JSON.stringify(link.existingT9RuleIds) === JSON.stringify(theme?.ruleIds ?? []) &&
+        JSON.stringify(link.existingT9RuleVersions) === JSON.stringify(theme?.ruleVersions ?? []) &&
+        JSON.stringify(link.existingT9SourceIds) === JSON.stringify(theme?.sourceIds ?? []) &&
+        JSON.stringify(link.originalT9EvidencePaths) === JSON.stringify(theme?.factPaths ?? []);
+    });
+  const activeIsFromOriginal = selectedLink === null ||
+    sourceLinks.some(link => link === selectedLink);
+  if (!Number.isFinite(referenceInstant) || !sourceOwned || !activeIsFromOriginal ||
+      selectedRelation.referenceDateTime !== monthlyFocus.referenceDateTime ||
       selectedRelation.state !== monthlyFocus.state ||
       selectedRelation.segmentId !== (monthlyFocus.segmentId ?? null) ||
       (monthlyFocus.state === 'outside_target_month' && selectedLink !== null) ||
@@ -101,7 +135,17 @@ function render(
   const linkedT9 = report.t9EvidenceLinks.existingT9ClaimLinks.map(link =>
     '<article><p>' + e(link.koreanExplanation) + '</p><details><summary>원본 T9 Claim·방법론</summary><p>' +
     e(link.existingT9ClaimId ?? '없음') + ' · ' +
-    e(link.existingT9MethodologyId ?? '없음') + '</p></details></article>'
+    e(link.existingT9MethodologyId === null ? '없음' :
+      link.existingT9MethodologyId + '@' + link.existingT9MethodologyVersion) +
+    '</p><p>규칙: ' +
+    e(link.existingT9RuleIds.map((id,i)=>id+'@'+link.existingT9RuleVersions[i]).join(' · ')) +
+    '</p><p>관측 전제: 원국 일간 ' +
+    e(link.premiseAssessment.natalDayMasterFact === 'resolved' ? '확정' : '미확정') +
+    ' · 대운 구간 ' +
+    e(link.premiseAssessment.dayunIntervalFact === 'resolved' ? '확정' : '미확정') +
+    ' · 월운 T9 ' +
+    e(link.premiseAssessment.originalMonthlyT9 === 'matched' ? '일치' : '없음') +
+    '</p><p>해석 방법론의 추가 전제·결합 의미 권한: 미확립</p></details></article>'
   ).join('');
   const conditionals = conditional.slices.map(slice =>
     '<article><h3>' + (slice.segmentId === 'before_jeol' ? '절입 전' : '절입 후') +
@@ -143,7 +187,9 @@ function render(
       e(theme.calculatedInterval.startsAt) + ' — ' +
       e(theme.calculatedInterval.endsAt) + '</p><p>출처: ' +
       e(theme.sourceIds.join(' · ')) + '</p><p>규칙: ' +
-      e(theme.ruleIds.join(' · ')) + '</p></details></article>';
+      e(theme.ruleIds.map((id,i)=>id+'@'+theme.ruleVersions[i]).join(' · ')) +
+      '</p><p>방법론: ' + e(theme.methodologyId + '@' + theme.methodologyVersion) +
+      '</p></details></article>';
   const monthly = report.monthly.sections.map(section =>
     '<article><h3>' + (section.segmentId === 'before_jeol'
       ? '절입 전 · ' : '절입 이후 · ') + e(section.title) + '</h3><p>' +
@@ -157,7 +203,8 @@ function render(
       e(section.calculatedInterval.endsAt) + '</p><p>Claim: ' +
       e(section.claimId) + '</p><p>계산: ' + e(section.factPaths.join(' · ')) +
       '</p><p>출처: ' + e(section.sourceIds.join(' · ')) +
-      '</p><p>방법론: ' + e(section.methodologyId) +
+      '</p><p>방법론: ' + e(section.methodologyId + '@' + section.methodologyVersion) +
+      '</p><p>규칙: ' + e(section.ruleIds.map((id,i)=>id+'@'+section.ruleVersions[i]).join(' · ')) +
       '</p></details></article>',
   ).join('') || '<p>선택한 월에 읽을 수 있는 출처 연결 풀이가 없습니다.</p>';
   const periods = life.periods.map(period =>

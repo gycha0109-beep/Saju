@@ -15,6 +15,10 @@ type Axis = 'core' | 'expression' | 'response' | 'responsibility' | 'tension';
 type Status = 'complete' | 'partial' | 'insufficient';
 type Channel = 'visible_stems' | 'branches';
 export interface GeneralNatalMultifactorSection {
+  /** Original emitted research T8 Claim ID, not an interpretation signature. */
+  claimId: string;
+  /** Exact registered T8 Claim.value; IDs, dates and observations stay outside meaning. */
+  claimMeaningValue: Readonly<Record<string, unknown>>;
   claimType: string;
   pattern: string;
   axis: Axis;
@@ -24,6 +28,10 @@ export interface GeneralNatalMultifactorSection {
   upstreamClaimIds: readonly string[];
   sourceIds: readonly string[];
   ruleId: string;
+  ruleVersion: string;
+  /** Exact methodology ID of the matched source-owned T8 Claim. */
+  methodologyId: string;
+  methodologyVersion: string;
   observedPositions: readonly string[];
   observedFactPaths: readonly string[];
 }
@@ -193,6 +201,8 @@ function toSection(
   const observedChannel = value.channel === 'visible_stems' ? '천간' : '지지 대표 십신';
   const headline = textFor(claim.claimType, 'headline');
   return {
+    claimId: claim.claimId,
+    claimMeaningValue: value,
     claimType: claim.claimType,
     pattern: value.pattern,
     axis: value.axis as Axis,
@@ -202,6 +212,9 @@ function toSection(
     upstreamClaimIds: [...claim.upstreamClaimRefs],
     sourceIds: [...claim.sourceRefs],
     ruleId: rule.ruleId,
+    ruleVersion: rule.version,
+    methodologyId: claim.methodologyRef.id,
+    methodologyVersion: claim.methodologyRef.version,
     observedPositions: locations.map(x => x.display),
     observedFactPaths: locations.map(x => x.factPath),
   };

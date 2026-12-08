@@ -54,6 +54,54 @@ function reports(snapshot: ReturnType<typeof sample>): NatalFiveDomainMultifacto
 }
 
 describe('same-chart five-domain multifactor Korean research reading', () => {
+  it('shows existing non-selected Wealth T8 alternatives without changing the MUR core', () => {
+    const chart = calculateCanonicalSajuSnapshot({
+      calendarType:'solar', date:{year:1995,month:2,day:28},
+      time:{known:true,hour:22,minute:42},
+      sexForTraditionalCalculation:'male',
+    }, PRODUCTION_DEFAULT_CALCULATION_POLICY,{now:NOW});
+    const r = reports(chart);
+    expect(r.wealth.state).toBe('complete');
+    expect(r.wealth.sections).toHaveLength(3);
+    expect(r.wealth.eligibleAlternatives.length).toBeGreaterThan(0);
+    const html=renderNatalFiveDomainMultifactorResearchHtml(chart,r);
+    const part=html.split('<h2 id="domain-wealth">')[1]!.split('</article>')[0]!;
+    expect(part).toContain('class="wealth-eligible-alternatives"');
+    expect(part).toContain('본문에는 미선택');
+    expect(part).toContain('원본 연구 T8 Claim (본문 미선택): ');
+    expect(part).toContain('완성도·금전 성과·미래 재물운 판단에 사용하지 않습니다');
+    const selected=new Set(r.wealth.sections.map(section=>section.claimId));
+    for(const item of r.wealth.eligibleAlternatives) {
+      expect(selected.has(item.claimId)).toBe(false);
+      expect(part).toContain(item.claimId);
+      expect(part).toContain(item.headline);
+      expect(part).toContain(item.unselectedExplanation);
+      expect(['already_represented_axis','no_additional_fact_path',
+        'three_axes_already_selected','independent_evidence_priority'])
+        .toContain(item.unselectedReason);
+      expect(part).toContain(item.paragraph.replace(/&/gu, '&amp;')
+        .replace(/</gu, '&lt;').replace(/>/gu, '&gt;')
+        .replace(/"/gu, '&quot;').replace(/'/gu, '&#39;'));
+      expect(part).toContain(item.ruleId+'@'+item.ruleVersion);
+      expect(part).toContain(item.methodologyId+'@'+item.methodologyVersion);
+      expect(part).toContain(item.sourceIds[0]!);
+      expect(item.observedFactPaths).toHaveLength(item.observedPositions.length);
+    }
+    expect(() => renderNatalFiveDomainMultifactorResearchHtml(chart,{
+      ...r,wealth:{...r.wealth,
+        eligibleAlternatives:[{...r.wealth.sections[0]!,
+          unselectedReason:'already_represented_axis' as const,
+          unselectedExplanation:'선택된 Claim을 대안으로 위장',
+        },...r.wealth.eligibleAlternatives]},
+    })).toThrow('Wealth alternate Claims cannot replace selected T8');
+    expect(() => renderNatalFiveDomainMultifactorResearchHtml(chart,{
+      ...r,wealth:{...r.wealth,
+        eligibleAlternatives:[r.wealth.eligibleAlternatives[0]!,
+          r.wealth.eligibleAlternatives[0]!,...r.wealth.eligibleAlternatives.slice(1)],
+      },
+    })).toThrow('Wealth alternate Claims cannot replace selected T8');
+  });
+
   it('shows source-owned T5 observations rather than inventing a wealth T8 paragraph', () => {
     const chart = calculateCanonicalSajuSnapshot({
       calendarType: 'solar', date: { year: 1955, month: 10, day: 31 },
@@ -124,6 +172,13 @@ describe('same-chart five-domain multifactor Korean research reading', () => {
         expect(item.upstreamClaimIds.length).toBeGreaterThanOrEqual(2);
         expect(html).toContain(item.sourceIds[0]!);
         expect(html).toContain(item.ruleId);
+        expect(item.claimId.length).toBeGreaterThan(0);
+        expect(html).toContain(item.claimId);
+        expect(item.methodologyId.length).toBeGreaterThan(0);
+        expect(item.methodologyVersion.length).toBeGreaterThan(0);
+        expect(item.ruleVersion.length).toBeGreaterThan(0);
+        expect(html).toContain(item.methodologyId + '@' + item.methodologyVersion);
+        expect(html).toContain(item.ruleId + '@' + item.ruleVersion);
       }
       if (section.state === 'partial') {
         expect(section.missing.length).toBeGreaterThan(0);
