@@ -248,6 +248,24 @@ export function runFiveHundredSajuAudit() {
     sameCalculationHashGroups:sameChart.slice(0,10),
     elapsedMs:Date.now()-startedAt,
     menuResults:Object.fromEntries(DOMAIN_NAMES.map(name=>[name,summarize(rows[name])])),
+    // Opt-in exact case evidence for cross-commit comparisons. Names, dates, and
+    // calculation hashes remain outside the meaning signature: they are identities,
+    // not proof that a governed interpretation changed.
+    ...(process.env.SAJU_500_CASE_RESULTS === '1' ? {
+      caseResults: Object.fromEntries(DOMAIN_NAMES.map(name => [name,
+        rows[name].map(row => ({
+          birth: row.birth,
+          calculationHash: row.calculationHash,
+          state: row.state,
+          sectionCount: row.sectionCount,
+          exactTextHash: row.exactKey,
+          meaningSignature: row.meaningKey,
+          consumedMeaning: row.meaningComponents,
+          text: row.text,
+          ...(row.sourceEvidence ? { sourceEvidence: row.sourceEvidence } : {}),
+        })),
+      ])),
+    } : {}),
     rootCauseDiagnostics: {
       version: ROOT_CAUSE_AUDIT_VERSION,
       wealth: summarizeMissingWealthCauses(wealthMissingCases),
