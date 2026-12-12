@@ -44,6 +44,8 @@ export function createExpertBirthPreparationSession(ownerRef:string,engineCommit
   type Input={ownerRef:string;personRef:string;birthRevisionId:string;birth:BirthInput;referenceDateTime:string;period?:Period;engineCommit:string};
   let cached:{key:string;expires:number;snapshot:BirthSnapshot}|undefined;
   const ttlMs=120000;
+  let expiry:ReturnType<typeof setTimeout>|undefined;
+  function clear(){if(expiry)clearTimeout(expiry);expiry=undefined;cached=undefined;}
   function identity(input:Input){
     if(input.ownerRef!==ownerRef||input.engineCommit!==engineCommit||!input.birthRevisionId.trim())throw Error('BIRTH_REUSE_SCOPE');
     checkPreparationIdentity(input.personRef,input.referenceDateTime);
@@ -51,16 +53,18 @@ export function createExpertBirthPreparationSession(ownerRef:string,engineCommit
   }
   function get(input:Input){
     const key=identity(input);
-    if(cached&&cached.expires<=performance.now())cached=undefined;
+    if(cached&&cached.expires<=performance.now())clear();
     if(cached?.key===key)return {snapshot:structuredClone(cached.snapshot),hit:true};
     const snapshot=calculateAuthorizedMyeonghwaProductionSnapshot(input.birth,{now:new Date(input.referenceDateTime)}).snapshot;
+    clear();
     cached={key,expires:performance.now()+ttlMs,snapshot:structuredClone(snapshot)};
+    expiry=setTimeout(clear,ttlMs);expiry.unref();
     return {snapshot,hit:false};
   }
   return Object.freeze({
     warm(input:Input){return {hit:get(input).hit};},
     prepare(input:Input){const {snapshot,hit}=get(input);return {hit,person:completeExpertPerson(input.personRef,input.birth,input.referenceDateTime,input.period,snapshot)};},
-    clear(){cached=undefined;}
+    clear
   });
 }
 type Person = ReturnType<typeof prepareExpertCompatibilityPerson>;
