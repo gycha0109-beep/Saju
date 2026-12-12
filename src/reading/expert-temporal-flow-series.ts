@@ -141,10 +141,15 @@ function classify(a:FlowRecord[],b:FlowRecord[],before:FlowFrame,after:FlowFrame
   return {state:'condition_changed',certainty:'confirmed',note:'독립 판정의 상태가 변경됐습니다. 세력 크기·우선순위는 추론하지 않습니다.'};
 }
 export function compareFlowFrames(before:FlowFrame,after:FlowFrame,mode:'adjacent'|'overlay'='adjacent'){
+  return compareGroupedFlowFrames(before,after,mode);
+}
+// The groups are exact results of the existing byKey function, local to this
+// series. Reuse them across adjacent comparisons and episode construction.
+function compareGroupedFlowFrames(before:FlowFrame,after:FlowFrame,mode:'adjacent'|'overlay',beforeGrouped?:ReturnType<typeof byKey>,afterGrouped?:ReturnType<typeof byKey>){
   const adjacent=before.endExclusive===after.start;
   if(mode==='adjacent'&&!adjacent)return {status:'gap_or_overlap' as const,boundaries:[] as string[],changes:[] as FlowChange[],holds:['인접하지 않는 범위는 지속·종료·상반 비교를 하지 않습니다.']};
   if(mode==='overlay'&&!(before.start<=after.start&&before.endExclusive>=after.endExclusive))return {status:'gap_or_overlap' as const,boundaries:[] as string[],changes:[] as FlowChange[],holds:['상위 운의 실제 적용 범위가 하위 구간을 포함하지 않습니다.']};
-  const a=byKey(before.records),b=byKey(after.records);
+  const a=beforeGrouped??byKey(before.records),b=afterGrouped??byKey(after.records);
   const boundaries=mode==='adjacent'?boundaryKinds(before,after):[];
   const changes=sortedUnique([...a.keys(),...b.keys()]).map(key=>{
     const left=a.get(key)??[],right=b.get(key)??[],r=(right[0]??left[0])!;
@@ -182,17 +187,20 @@ export function compareFlowFrames(before:FlowFrame,after:FlowFrame,mode:'adjacen
 }
 export function buildFlowSeries(frames:readonly FlowFrame[]){
   const orderedFrames=[...new Map(frames.map(f=>[f.id,f])).values()].sort((a,b)=>a.start.localeCompare(b.start)||a.endExclusive.localeCompare(b.endExclusive)||a.id.localeCompare(b.id));
-  const transitions=orderedFrames.slice(1).map((after,i)=>{
-    const before=orderedFrames[i]!;
-    const c=compareFlowFrames(before,after);
-    const majorChangeIds=c.changes.filter(x=>x.certainty==='confirmed'&&x.state!=='maintained'&&x.state!=='withheld'&&x.state!=='newly_observed').map(x=>x.id);
-    return {id:contentId('temporal_flow_boundary',{before:before.id,after:after.id}),beforeId:before.id,afterId:after.id,at:after.start,...c,majorChangeIds};
-  });
+  const transitions:({id:string;beforeId:string;afterId:string;at:string;majorChangeIds:string[]}&ReturnType<typeof compareFlowFrames>)[]=[];
+  let previousGrouped:ReturnType<typeof byKey>|undefined;
   const episodes:{id:string;key:string;kind:FlowKind;method:string;target:string;role:string;state:string;certainty:FlowCertainty;start:string;endExclusive:string;frameIds:string[];claimIds:string[];sourceOccurrences:readonly string[];conditions:readonly string[];recordRefs:string[];durationMs:number;scope:'observed_only';dayunKnown:boolean;supportKinds:FlowLayerKind[];temporary:'monthly_source'|'annual_source'|'dayun_source'|'not_established'}[]=[];
   const active=new Map<string,typeof episodes[number]>();
-  for(const f of orderedFrames){
+  for(const [i,f] of orderedFrames.entries()){
     const current=new Map<string,typeof episodes[number]>();
     const grouped=byKey(f.records);
+    if(i>0){
+      const before=orderedFrames[i-1]!,after=f;
+      const c=compareGroupedFlowFrames(before,after,'adjacent',previousGrouped,grouped);
+      const majorChangeIds=c.changes.filter(x=>x.certainty==='confirmed'&&x.state!=='maintained'&&x.state!=='withheld'&&x.state!=='newly_observed').map(x=>x.id);
+      transitions.push({id:contentId('temporal_flow_boundary',{before:before.id,after:after.id}),beforeId:before.id,afterId:after.id,at:after.start,...c,majorChangeIds});
+    }
+    previousGrouped=grouped;
     for(const records of grouped.values()){
       if(records.length!==1)continue;
       const r=records[0]!;
