@@ -100,7 +100,9 @@ export function executeSyntheticHandoff(request,{issuer,audience,keyId,engineCom
  return {raw,envelope:{payload,signature,readerSource}};
 }
 // Internal unsigned source construction; not an issuance authority.
-export function executeUnsignedExpertSource(request,{archiveEncoder=encodeNativeGraph,serviceDetails=false,observe=()=>{}}={}){
+export function executeUnsignedExpertSource(request,{archiveEncoder=encodeNativeGraph,serviceDetails=false,observe=()=>{},requestedDomainsOnly=false}={}){
+ // Explicit research candidate only; existing signed delivery callers keep the full-domain contract.
+ if(requestedDomainsOnly&&(!serviceDetails||!Array.isArray(request.domains)||!request.domains.length||request.target||new Set(request.domains).size!==request.domains.length||request.domains.some(id=>!EXPERT_DOMAIN_REGISTRY.some(d=>d.id===id))||!request.chapters.every(id=>request.domains.includes(registry().find(c=>c.id===id)?.domain))))throw Error('Invalid single-person requested domain candidate');
  const started=performance.now();
  const p=prepareExpertReading(request.subject.personRef,request.subject.birth,request.referenceDateTime,request.period);
  observe("subject-prepared");
@@ -108,7 +110,7 @@ export function executeUnsignedExpertSource(request,{archiveEncoder=encodeNative
  const comparison=target?{target,request:{requestId:request.requestId,subjectPersonRef:request.subject.personRef,targetPersonRef:target.personRef,referenceDateTime:request.referenceDateTime,period:request.period,relationshipContext:request.target.relationshipContext}}:undefined;
  observe("target-prepared");
  const prepared=performance.now();
- const r=runExpertReading(p,{chapters:request.chapters,domains:EXPERT_DOMAIN_REGISTRY.map(x=>x.id),includeNatal:true,includeShinsal:true,...(comparison?{comparison}:{}),product:{}});
+ const r=runExpertReading(p,{chapters:request.chapters,domains:requestedDomainsOnly?EXPERT_DOMAIN_REGISTRY.filter(d=>request.domains.includes(d.id)).map(d=>d.id):EXPERT_DOMAIN_REGISTRY.map(x=>x.id),includeNatal:true,includeShinsal:true,...(comparison?{comparison}:{}),product:{}});
  if(!r.researchOnly||r.productReleaseAuthorized||r.maySell||r.product.officialIssueAuthorized)throw new Error('Unexpected product authority');
  observe("interpreted");
  const interpreted=performance.now();
@@ -118,9 +120,11 @@ export function executeUnsignedExpertSource(request,{archiveEncoder=encodeNative
  observe("evidence-projected");
  return {raw,readerSource,engineVersion:r.product.engineVersion,metrics:{prepareMs:prepared-started,interpretMs:interpreted-prepared,archiveMs:performance.now()-interpreted}};
 }
-export function verifySourceStructure(source,request){
+export function verifySourceStructure(source,request,{requestedDomainsOnly=false}={}){
+ if(requestedDomainsOnly&&(!Array.isArray(request.domains)||!request.domains.length||request.target||new Set(request.domains).size!==request.domains.length||request.domains.some(id=>!EXPERT_DOMAIN_REGISTRY.some(d=>d.id===id))||!request.chapters.every(id=>request.domains.includes(registry().find(c=>c.id===id)?.domain))))return false;
+ const expectedDomains=EXPERT_DOMAIN_REGISTRY.filter(d=>!requestedDomainsOnly||request.domains.includes(d.id)).map(d=>d.id);
  const expectedCharts=[request.subject,...(request.target?[request.target]:[])];
- if(source.authorityHash!==authorityHash()||hash(source.registry)!==hash(registry())||source.charts.length!==expectedCharts.length||source.relationshipContext!==(request.target?.relationshipContext??null)||source.domains.map(d=>d.id).join('|')!==EXPERT_DOMAIN_REGISTRY.map(d=>d.id).join('|')||source.chapters.map(c=>c.id).join('|')!==request.chapters.join('|'))return false;
+ if(source.authorityHash!==authorityHash()||hash(source.registry)!==hash(registry())||source.charts.length!==expectedCharts.length||source.relationshipContext!==(request.target?.relationshipContext??null)||source.domains.map(d=>d.id).join('|')!==expectedDomains.join('|')||source.chapters.map(c=>c.id).join('|')!==request.chapters.join('|'))return false;
  const persons=new Map();
  for(const [i,chart] of source.charts.entries()){
   const expected=expectedCharts[i],rows=i===0?source.evidence.subject:source.evidence.target;
