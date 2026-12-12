@@ -21,13 +21,47 @@ export interface ExpertCompatibilityRequest extends CompatibilityTwoBirthResearc
   period?: Period;
 }
 
-export function prepareExpertCompatibilityPerson(personRef:string,birth:BirthInput,referenceDateTime:string,period?:Period) {
+function checkPreparationIdentity(personRef:string,referenceDateTime:string){
   if(!personRef.trim() || personRef!==personRef.trim() || personRef.length>200 || !validInstant(referenceDateTime)) throw new TypeError('Invalid person or reference instant');
+}
+type BirthSnapshot=ReturnType<typeof calculateAuthorizedMyeonghwaProductionSnapshot>['snapshot'];
+function completeExpertPerson(personRef:string,birth:BirthInput,referenceDateTime:string,period:Period|undefined,snapshot:BirthSnapshot){
   const now=new Date(referenceDateTime);
-  const snapshot=calculateAuthorizedMyeonghwaProductionSnapshot(birth,{now}).snapshot;
   const assessment=buildExpertNatalResearchAssessment(snapshot,{now});
   const chronology=period ? buildExpertTemporalChronology({snapshot,assessment,...period,referenceDateTime}) : undefined;
   return {personRef,birth:structuredClone(birth),referenceDateTime,snapshot,assessment,chronology,period:period?structuredClone(period):undefined};
+}
+export function prepareExpertCompatibilityPerson(personRef:string,birth:BirthInput,referenceDateTime:string,period?:Period) {
+  checkPreparationIdentity(personRef,referenceDateTime);
+  const snapshot=calculateAuthorizedMyeonghwaProductionSnapshot(birth,{now:new Date(referenceDateTime)}).snapshot;
+  return completeExpertPerson(personRef,birth,referenceDateTime,period,snapshot);
+}
+/** Isolated candidate only: one owner-bound, short-lived in-memory birth calculation.
+ * No paid interpretation, stored report, signature, or entitlement is created by warm().
+ * The cache is never imported from the client, disk, or another process. */
+export function createExpertBirthPreparationSession(ownerRef:string,engineCommit:string){
+  if(process.env.NODE_ENV==='production'||process.env.MYEONGHA_BIRTH_REUSE_RESEARCH!=='explicit-local-only'||!ownerRef.trim()||!/^\w[\w.-]*$/u.test(ownerRef)||!(/^[a-f0-9]{40}$/u.test(engineCommit)))throw Error('BIRTH_REUSE_ISOLATED_ONLY');
+  type Input={ownerRef:string;personRef:string;birthRevisionId:string;birth:BirthInput;referenceDateTime:string;period?:Period;engineCommit:string};
+  let cached:{key:string;expires:number;snapshot:BirthSnapshot}|undefined;
+  const ttlMs=120000;
+  function identity(input:Input){
+    if(input.ownerRef!==ownerRef||input.engineCommit!==engineCommit||!input.birthRevisionId.trim())throw Error('BIRTH_REUSE_SCOPE');
+    checkPreparationIdentity(input.personRef,input.referenceDateTime);
+    return JSON.stringify([input.ownerRef,input.personRef,input.birthRevisionId,input.birth,input.referenceDateTime,input.period??null,input.engineCommit]);
+  }
+  function get(input:Input){
+    const key=identity(input);
+    if(cached&&cached.expires<=performance.now())cached=undefined;
+    if(cached?.key===key)return {snapshot:structuredClone(cached.snapshot),hit:true};
+    const snapshot=calculateAuthorizedMyeonghwaProductionSnapshot(input.birth,{now:new Date(input.referenceDateTime)}).snapshot;
+    cached={key,expires:performance.now()+ttlMs,snapshot:structuredClone(snapshot)};
+    return {snapshot,hit:false};
+  }
+  return Object.freeze({
+    warm(input:Input){return {hit:get(input).hit};},
+    prepare(input:Input){const {snapshot,hit}=get(input);return {hit,person:completeExpertPerson(input.personRef,input.birth,input.referenceDateTime,input.period,snapshot)};},
+    clear(){cached=undefined;}
+  });
 }
 type Person = ReturnType<typeof prepareExpertCompatibilityPerson>;
 
