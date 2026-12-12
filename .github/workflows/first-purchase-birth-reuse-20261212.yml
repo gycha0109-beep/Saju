@@ -1,0 +1,36 @@
+name: Birth calculation reuse parity
+on:
+  push:
+    branches: [feat/first-purchase-birth-reuse-20261212]
+    paths:
+      - '.github/workflows/first-purchase-birth-reuse-20261212.yml'
+      - 'scripts/first-purchase-birth-reuse-check.mjs'
+      - 'src/reading/expert-compatibility-context.ts'
+permissions:
+  contents: read
+concurrency:
+  group: first-purchase-birth-reuse
+  cancel-in-progress: true
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [known, unknown, lunar]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run build
+      - name: Verify complete result parity and isolation
+        env:
+          NODE_ENV: test
+          MYEONGHA_BIRTH_REUSE_RESEARCH: explicit-local-only
+        run: node --max-old-space-size=4096 scripts/first-purchase-birth-reuse-check.mjs "${{ matrix.profile }}"
