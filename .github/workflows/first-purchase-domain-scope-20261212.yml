@@ -1,0 +1,40 @@
+name: First purchase domain scope comparison
+on:
+  push:
+    branches: [feat/first-purchase-scoped-analysis-20261212]
+    paths:
+      - '.github/workflows/first-purchase-domain-scope-20261212.yml'
+      - 'scripts/first-purchase-domain-scope-candidate.mjs'
+      - 'scripts/expert-v11-service-handoff.mjs'
+      - 'src/reading/**'
+permissions:
+  contents: read
+concurrency:
+  group: first-purchase-domain-scope
+  cancel-in-progress: true
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        domain: [wealth, business, career, academic, romance, marriage, interpersonal, family, health]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run build
+      - name: Compare selected original evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --max-old-space-size=4096 scripts/first-purchase-domain-scope-candidate.mjs full "${{ matrix.domain }}" "$RUNNER_TEMP/full.json"
+          node --max-old-space-size=4096 scripts/first-purchase-domain-scope-candidate.mjs scoped "${{ matrix.domain }}" "$RUNNER_TEMP/scoped.json"
+          node scripts/first-purchase-domain-scope-candidate.mjs compare "$RUNNER_TEMP/full.json" "$RUNNER_TEMP/scoped.json"
