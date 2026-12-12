@@ -1,0 +1,44 @@
+name: First purchase repeated computation parity
+on:
+  push:
+    branches: [feat/first-purchase-repeat-compute-20261212]
+    paths:
+      - '.github/workflows/first-purchase-repeat-compute-20261212.yml'
+      - 'scripts/first-purchase-repeat-compute-parity.mjs'
+      - 'src/reading/**'
+permissions:
+  contents: read
+concurrency:
+  group: first-purchase-repeat-compute
+  cancel-in-progress: true
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        profile: [wealth, career, family, unknown]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run build
+      - name: Compare full source without filtering
+        shell: bash
+        run: |
+          set -euo pipefail
+          baseline="$RUNNER_TEMP/pinned-engine"
+          git worktree add --detach "$baseline" 1645af4aa896337d53aab88da3ff325182b4a9e0
+          test "$(git -C "$baseline" rev-parse HEAD^{tree})" = 3f89fa52677a6fca9317df9f7cdff8ebb62505b4
+          cp scripts/first-purchase-repeat-compute-parity.mjs "$baseline/scripts/"
+          (cd "$baseline" && npm ci --ignore-scripts --no-audit --no-fund && npm run build)
+          (cd "$baseline" && node --max-old-space-size=4096 scripts/first-purchase-repeat-compute-parity.mjs measure "${{ matrix.profile }}" "$RUNNER_TEMP/baseline.json")
+          node --max-old-space-size=4096 scripts/first-purchase-repeat-compute-parity.mjs measure "${{ matrix.profile }}" "$RUNNER_TEMP/candidate.json"
+          node scripts/first-purchase-repeat-compute-parity.mjs compare "$RUNNER_TEMP/baseline.json" "$RUNNER_TEMP/candidate.json"
