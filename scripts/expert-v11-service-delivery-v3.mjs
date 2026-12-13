@@ -8,7 +8,7 @@ import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {dirname,join} from 'node:path';
 import {mkdirSync,writeFileSync,readFileSync,existsSync} from 'node:fs';
-import {encodeStoredArchive,openStoredArchive,archiveParts as archivePartsIterator,openPagedNativeGraph,DiskPacketMap,hashCanonicalJson,nativeArchiveChunks} from './expert-v11-service-storage.mjs';
+import {encodeStoredArchive,openStoredArchive,archiveParts as archivePartsIterator,openPagedNativeGraph,openEphemeralNativeGraph,DiskPacketMap,hashCanonicalJson,nativeArchiveChunks} from './expert-v11-service-storage.mjs';
 import {executeUnsignedExpertSource,verifySourceStructure,buildNativeGraph} from './expert-v11-service-handoff.mjs';
 import {buildPacketSet,createPacketReader,graphFieldToken,selectedRefs,openNativeGraph,MAX_DELIVERY_BYTES} from './expert-v11-service-delivery.mjs';
 import {expertProductChapterRegistry} from '../dist/reading/expert-reading-registry.js';
@@ -217,6 +217,34 @@ async function generate(q,t,a,signingKey,reserveAttempt,directory){
  check(bytes(receipt)<=MAX_DELIVERY_BYTES,'RECEIPT_OVER_LIMIT');
  if(directory){const start=performance.now();built.packets.seal();encodeStoredArchive(source.readerSource,join(directory,'source'),stage=>profile('source-'+stage),{sortKeys:false});writeFileSync(join(directory,'receipt.json'),JSON.stringify(receipt),{flag:'wx',mode:0o600});profile('stored-delivery-sealed');profile('stored-persistence-'+Math.round(performance.now()-start)+'ms')}
  return {archive:{raw:source.raw,readerSource:source.readerSource},delivery:{receipt,packets:built.packets,domainPackets:built.domainPackets,chapterPackets:built.chapterPackets},metrics:{...source.metrics,deliveryMs:performance.now()-start-source.metrics.prepareMs-source.metrics.interpretMs-source.metrics.archiveMs,logicalPacketCount:built.logicalPacketCount}};
+}
+/** Explicit research candidate for a single request. Existing archive and
+ * recovery APIs remain unchanged. Consume the verified reader before releasing
+ * the result; this path has no persistent full analysis archive. */
+export async function generateEphemeralServiceDelivery(q,t,a,signingKey,reserveAttempt){
+ check(process.env.MYEONGHA_EPHEMERAL_TRIAL==='explicit-local-only'&&process.env.NODE_ENV!=='production','EPHEMERAL_RESEARCH_ONLY');
+ q=globalThis.structuredClone(q);a=globalThis.structuredClone(a);t={...t};
+ check(verifyServiceAuthorization(q,t,a),'UNAUTHORIZED_SERVICE_REQUEST');
+ check(privateKey(signingKey)&&createPublicKey(signingKey).equals(t.verificationKey),'WRONG_DELIVERY_KEY');
+ assertRuntime(t);
+ check(typeof reserveAttempt==='function'&&await reserveAttempt({requestId:q.requestId,attemptId:q.attemptId,requestHash:digest(q),requesterRef:q.requesterRef})===true,'ATTEMPT_REPLAY_OR_UNAVAILABLE');
+ const start=performance.now();
+ const source=executeUnsignedExpertSource(q,{archiveEncoder:openEphemeralNativeGraph,serviceDetails:true,observe:profile});
+ check(source.engineVersion===t.engineVersion&&verifySourceStructure(source.readerSource,q),'SOURCE_STRUCTURE_INVALID');
+ const {graph,hash,byteLength,nodeCount}=source.raw;
+ const built=buildDelivery(source,{nativeGraph:graph,archiveDigest:hash});
+ const payload={...sourcePayload(q,t,a,source,hash),directoryRoot:built.directoryRoot,indexRoot:built.indexRoot};
+ const receipt={payload,signature:signature(DOMAIN,payload,signingKey)};
+ check(bytes(receipt)<=MAX_DELIVERY_BYTES&&verifyServiceReceipt(receipt,q,t,a),'UNVERIFIED_SERVICE_RECEIPT');
+ const seen=new Set();
+ const sink={get size(){return seen.size},set(h){if(!seen.has(h)){const v=built.packets.get(h);check(v&&digest(v)===h&&bytes(v)<=MAX_DELIVERY_BYTES,'PACKET_MISSING_OR_TAMPERED');seen.add(h)}return this}};
+ const expected=buildDelivery(source,{packetMap:sink,nativeGraph:graph,archiveDigest:hash});
+ check(expected.directoryRoot===payload.directoryRoot&&expected.indexRoot===payload.indexRoot&&seen.size===built.packets.size,'PACKET_SET_MISMATCH');
+ const r=openInternal(receipt,q,t,a,h=>built.packets.get(h));
+ function resolve(chapterId,ref){r.allowedRef(chapterId,ref);return {metadata:r.reader.resolveMetadata(ref),value:graph.decode(graphFieldToken(graph,ref))}}
+ const verifiedReader={...r.publicReader,resolve,createFieldDelivery(key,chapterId,ref){return signServiceField(receipt,q,t,a,key,chapterId,ref,resolve)},createStoredFieldDelivery(key,chapterId,ref,directory){return signServiceField(receipt,q,t,a,key,chapterId,ref,resolve,directory)}};
+ return {delivery:{receipt,packets:built.packets,domainPackets:built.domainPackets,chapterPackets:built.chapterPackets},verifiedReader,
+  metrics:{...source.metrics,totalMs:performance.now()-start,logicalPacketCount:built.logicalPacketCount,rawEquivalentBytes:byteLength,rawStoredBytes:0,nodeCount}};
 }
 export function verifyServiceReceipt(receipt,q,t,a){
  try{

@@ -13,7 +13,7 @@ const hex=/^[a-f0-9]{64}$/;
 
 // Preorder identity assignment identical to the original native graph encoder.
 // Only references to original objects are retained, not a second graph of token objects.
-export function* nativeGraphLines(value,{sortKeys=true}={}){
+function indexNativeGraph(value,{sortKeys=true}={}){
  const keys=v=>sortKeys?Object.keys(v).sort():Object.keys(v);
  const seen=new WeakMap(),objects=[];
  function visit(v){
@@ -32,14 +32,31 @@ export function* nativeGraphLines(value,{sortKeys=true}={}){
   return ['ref',seen.get(v)];
  }
  visit(value);
- yield JSON.stringify({encoding:ENCODING,version:'native-object-graph-v1',root:token(value),nodeCount:objects.length})+'\n';
- for(const v of objects){
-  let n;
-  if(Array.isArray(v))n=['array',Array.from({length:v.length},(_,i)=>Object.hasOwn(v,i)?token(v[i]):['hole'])];
-  else if(v instanceof Date)n=['date',v.toISOString()];
-  else n=['object',keys(v).map(k=>[k,token(v[k])])];
-  yield JSON.stringify(n)+'\n';
+ const header={encoding:ENCODING,version:'native-object-graph-v1',root:token(value),nodeCount:objects.length};
+ function getNode(i){
+  check(Number.isSafeInteger(i)&&i>=0&&i<objects.length,'INVALID_NODE_ID');
+  const v=objects[i];
+  if(Array.isArray(v))return ['array',Array.from({length:v.length},(_,j)=>Object.hasOwn(v,j)?token(v[j]):['hole'])];
+  if(v instanceof Date)return ['date',v.toISOString()];
+  return ['object',keys(v).map(k=>[k,token(v[k])])];
  }
+ function* lines(){
+  yield JSON.stringify(header)+'\n';
+  for(let i=0;i<objects.length;i++)yield JSON.stringify(getNode(i))+'\n';
+ }
+ return {header,getNode,lines};
+}
+export function* nativeGraphLines(value,options){yield* indexNativeGraph(value,options).lines()}
+
+/** Calculate the existing exact graph digest without materializing the archive.
+ * The original computed values remain request-local, and getNode encodes only
+ * the node being read. No raw archive bytes or compressed files are retained. */
+export function openEphemeralNativeGraph(value){
+ const indexed=indexNativeGraph(value),h=createHash('sha256');
+ let byteLength=0;
+ for(const line of indexed.lines()){h.update(line,'utf8');byteLength+=Buffer.byteLength(line,'utf8')}
+ const graph=openNativeGraph({version:indexed.header.version,root:indexed.header.root,getNode:indexed.getNode});
+ return {graph,hash:h.digest('hex'),byteLength,nodeCount:indexed.header.nodeCount};
 }
 
 export function* nativeArchiveChunks(value){
