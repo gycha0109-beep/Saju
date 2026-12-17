@@ -1,3 +1,5 @@
+import {projectExpertRealityMonths} from './expert-reality-projection.js';
+import {projectRealityEventTiming,selectRealityHighlights} from './expert-reality-event-timing.js';
 import {isDeepStrictEqual} from 'node:util';
 import type {InterpretationClaim,EvidenceIndexEntry} from '../contracts/interpretation.js';
 import {EXPERT_CHAPTER_REGISTRY,runExpertReading,prepareExpertReadingFromPerson,type ExpertChapterId,type ExpertReadingSelection,type ExpertIntegratedReading,type ExpertReadingPanel,type PreparedExpertReading} from './expert-reading-registry.js';
@@ -66,7 +68,7 @@ function aggregate(states:readonly MeaningState[]):MeaningState{
  const positive=states.includes('established')||states.includes('mixed'),negative=states.includes('limited')||states.includes('mixed');
  return positive&&negative?'mixed':negative?'limited':positive?'established':states.length&&states.every(s=>s==='not_established')?'not_established':'withheld';
 }
-const coverage=(state:MeaningState):ExpertReadingPanel['coverage']=>state==='withheld'?'withheld':state==='limited'||state==='mixed'?'partial':'bounded';
+const coverage=(state:MeaningState):ExpertReadingPanel['coverage']=>state==='withheld'?'withheld':state==='limited'||state==='mixed'?'partial':state==='established'?'clear':'bounded';
 const eq=(a:readonly string[],b:readonly string[])=>isDeepStrictEqual(sortedUnique(a),sortedUnique(b));
 
 class Evidence {
@@ -180,6 +182,7 @@ export function runExpertProductReading(prepared:PreparedExpertReading,selection
     }
    }
   }
+  if(!pairSelection.pair&&!pairSelection.relationship)pairSelection={...pairSelection,mode:'singleChart'};
   pair=runExpertProductTrack3(prepared,pairSelection,base);
   if(pair.researchEvidence.subject)e.add(pair.researchEvidence.subject.claim,pair.researchEvidence.subject.index);
   if(pair.partnerOriginal){
@@ -208,15 +211,26 @@ export function runExpertProductReading(prepared:PreparedExpertReading,selection
   if(!upstreamClaimRefs.length)throw new Error('Independent product reading has no original evidence: '+id);
   const factRefs=sortedUnique(upstreamClaimRefs.flatMap(ref=>e.claims.get(ref)!.factRefs));
   const sourceRefs=sortedUnique([...a.sources,...upstreamClaimRefs.flatMap(ref=>e.claims.get(ref)!.sourceRefs)]);
-  const paragraphs=[label[a.state]+'.',...a.paragraphs,'지원 범위 및 해석 한계: '+approval.limit];
-  const value={chapterId:id,track:approval.track,approval:approval.approval,meaningState:a.state,scenarioRef:r.scenarioRef??null,paragraphs,recordRefs:a.recordRefs,sourceRefs,officialIssueAuthorized:false,eventPredictionAuthorized:false};
+  const blocked=p.coverage==='withheld'||a.state==='withheld';
+  const state:MeaningState=blocked?'withheld':a.state;
+  const shownCoverage:ExpertReadingPanel['coverage']=blocked?'withheld':state==='established'&&approval.approval==='bounded'?'bounded':coverage(state);
+  const withinScope=!blocked&&(shownCoverage==='clear'||shownCoverage==='bounded')&&state==='established';
+  const limit='지원 범위 및 해석 한계: '+approval.limit;
+  const paragraphs=blocked?['이 주제는 이 명식과 기간만으로 방향을 짚을 수 없습니다.',limit]:withinScope&&p.paragraphs[0]?.startsWith('[결론] ')?[...p.paragraphs,limit]:[label[state]+'.',...a.paragraphs,limit];
+  const meaning=base.meaningReviews.find(m=>m.chapterId===id);
+  const timedEvidence=!blocked&&confirmed(state)&&!base.originals.comparison&&meaning&&meaning.coverage!=='withheld';
+  const timing=!timedEvidence?[]:selectRealityHighlights(projectRealityEventTiming(prepared,id.split('.')[0]!,meaning));
+  // Carry the existing timing projection in the signed claim as data, never as model copy.
+  const timingMonths=timedEvidence&&prepared.person.period?.monthCount===12
+   ?projectExpertRealityMonths(prepared,[meaning]).map(({month,timing,annualTiming,highlight})=>({month,timing,annualTiming,highlight})):[];
+  const value={chapterId:id,track:approval.track,approval:approval.approval,meaningState:state,scenarioRef:r.scenarioRef??null,paragraphs,timing,timingMonths,recordRefs:a.recordRefs,sourceRefs,officialIssueAuthorized:false,eventPredictionAuthorized:false};
   const claimId=contentId('expert_v11_product_integration',{personRef:base.personRef,snapshotId:base.snapshotId,calculationHash:base.calculationHash,value,upstreamClaimRefs,factRefs});
   const methodologyRef={id:'M-EXPERT-V11-PRODUCT-INTEGRATION',version:'1.1.0-research'};
   const ruleId='expert-v11-product-integration.'+id;
   const claim:InterpretationClaim={claimId,schemaVersion:'1.0.0',snapshotId:base.snapshotId,taxonomy:{tier:'T8',category:'chapter_meaning',subcategory:id},claimType:'EXPERT_V11_PRODUCT_INTEGRATION',subject:id,predicate:'approved_bounded_independent_meaning',value,methodologyRef,ruleRefs:[{ruleId,version:methodologyRef.version,evaluationId:claimId}],sourceRefs,factRefs,upstreamClaimRefs,state:'active'};
   const index:EvidenceIndexEntry={claimId,sourceRefs,factRefs,upstreamClaimRefs,methodologyRef,ruleRefs:[{id:ruleId,version:methodologyRef.version}]};
   e.add(claim,index);
-  return {id,title:p.title,paragraphs,claimIds:[claimId],sourceRefs,support:'implemented' as const,coverage:coverage(a.state),...(a.detail?.length?{detail:a.detail}:{})};
+  return {id,title:p.title,paragraphs,claimIds:[claimId],sourceRefs,support:'implemented' as const,coverage:shownCoverage,...(a.detail?.length?{detail:a.detail}:{})};
  });
  const replacement=new Map(chapters.map(c=>[c.id,c]));
  const panels=base.panels.map(p=>replacement.get(p.id)??p);

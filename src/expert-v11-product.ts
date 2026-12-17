@@ -18,3 +18,5 @@ export type {
 } from './reading/expert-reading-registry.js';
 export {prepareExpertCompatibilityPerson,compareExpertCompatibilityPeople} from './reading/expert-compatibility-context.js';
 export type {ExpertCompatibilityRequest} from './reading/expert-compatibility-context.js';
+
+export {projectExpertRealityMonths,projectRealityEventTiming,selectRealityHighlights} from './reading/expert-reality-projection.js';

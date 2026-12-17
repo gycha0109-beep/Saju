@@ -68,7 +68,7 @@ function project(r,p,target,request,serviceDetails=false){
    const cat=person.personRef===r.personRef&&person.snapshotId===r.snapshotId?own:pe&&person.personRef===pe.personRef&&person.snapshotId===pe.snapshotId?other:null;
    return {personRef:person.personRef,snapshotId:person.snapshotId,factPaths:person.factPaths,claimRefs:person.claimIds.map(id=>cat?.link(id)).filter(Boolean),unresolvedClaimRefs:person.claimIds.filter(id=>!cat?.link(id))};
   })??[];
-  return {id:panel.id,title:panel.title,paragraphs:panel.paragraphs,coverage:panel.coverage,state:unresolvedClaimRefs.length||pair.some(x=>x.unresolvedClaimRefs.length)?'withheld':panel.coverage==='bounded'?'bounded':panel.coverage==='partial'?'conditional_or_conflicted':'withheld',claimRefs,unresolvedClaimRefs,sourceRefs:panel.sourceRefs,pairEvidence:pair,children:(panel.detail??[]).map(unit),officialSupport:'unapproved'};
+  return {id:panel.id,title:panel.title,paragraphs:panel.paragraphs,coverage:panel.coverage,state:unresolvedClaimRefs.length||pair.some(x=>x.unresolvedClaimRefs.length)?'withheld':panel.coverage==='clear'?'established':panel.coverage==='bounded'?'bounded':panel.coverage==='partial'?'conditional_or_conflicted':'withheld',claimRefs,unresolvedClaimRefs,sourceRefs:panel.sourceRefs,pairEvidence:pair,children:(panel.detail??[]).map(unit),officialSupport:'unapproved'};
  };
  const domains=r.domains.map(unit),chapters=r.chapters.map(panel=>({...unit(panel),approval:r.product.approvals.find(x=>x.chapterId===panel.id),meaningState:r.evidenceCatalog.find(c=>c.claimId===panel.claimIds[0]&&c.claimType==='EXPERT_V11_PRODUCT_INTEGRATION')?.value?.meaningState??null}));
  const natal=r.natal?unit(r.natal):null;

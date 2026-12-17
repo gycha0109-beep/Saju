@@ -19,7 +19,7 @@ type Role = 'capital' | 'production' | 'responsibility' | 'coordination';
 type RolePlan = {personRef:string;roles:readonly Role[]};
 type Binding = {personRef:string;snapshotId:string;calculationHash:string;referenceDateTime:string};
 type PairInput = {prepared:PreparedExpertReading;subject:Binding;target:Binding;roles?:readonly RolePlan[];resourceArrangement?:'shared'|'separate'};
-export type Track3Selection = {chapters:readonly Track3Chapter[];relationship?:Relation;pair?:PairInput};
+export type Track3Selection = {chapters:readonly Track3Chapter[];relationship?:Relation;pair?:PairInput;mode?:'singleChart'};
 type Window = {start:string;endExclusive:string};
 type Proof = Binding & {scenarioRef:string|null;claimIds:readonly string[];sourceRefs:readonly string[];factPaths:readonly string[];recordRefs:readonly string[];keys:readonly string[];frameIds:readonly string[];period:Window|null;original:unknown;researchClaimIds?:readonly string[]};
 type Finding = {id:string;state:State;meaning:string;sourceRefs:readonly string[];evidence:readonly Proof[];holdReasons:readonly string[]};
@@ -552,7 +552,10 @@ function chapter(p:PreparedExpertReading,id:Track3Chapter,r:ExpertIntegratedRead
     const required=id==='romance.develop'?'romantic_partner':'married_couple';
     if(id==='romance.develop')results.push(kinFunctionFinding(p,kin(p).palaceFunctions,make,'develop_palace_conditions','친밀한 교류에 응용할 기존 일지 기능'),kinFunctionFinding(p,kin(p).functions,make,'develop_star_conditions','관계성의 기존 기능과 제약'));
     else results.push(...conjugalNatal(p,make));
-    if(relation!==required){need.push('declared_'+required);results.push(finding('relationship_context','withheld','선언된 관계 유형이 없어 기존 관계의 변화 의미를 적용하지 않습니다.',relationshipSources,[],['relationship_context_mismatch']));}
+    if(id==='romance.develop'&&selection.mode==='singleChart'&&!pair){
+      if(!p.person.chronology)need.push('period');
+      results.push(...existingPalace(p,make));
+    }else if(relation!==required){need.push('declared_'+required);results.push(finding('relationship_context','withheld','선언된 관계 유형이 없어 기존 관계의 변화 의미를 적용하지 않습니다.',relationshipSources,[],['relationship_context_mismatch']));}
     else{
       if(!p.person.chronology)need.push('period');
       if(id==='romance.develop')results.push(...existingPalace(p,make));

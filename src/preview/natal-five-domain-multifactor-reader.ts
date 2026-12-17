@@ -716,7 +716,7 @@ function renderExpertResearchSections(sections: readonly ExpertNatalResearchRead
 }
 
 const INTEGRATED_SUPPORT_KO={implemented:'지원',partial:'부분 지원',unsupported:'미지원'} as const;
-const INTEGRATED_COVERAGE_KO={bounded:'지원 범위 내 구조 해석',partial:'부분·조건부 해석',withheld:'판단 유보',unsupported:'미지원'} as const;
+const INTEGRATED_COVERAGE_KO={clear:'근거가 연결된 해석',bounded:'지원 범위 내 구조 해석',partial:'부분·조건부 해석',withheld:'판단 유보',unsupported:'미지원'} as const;
 function renderIntegratedPanel(p:ExpertReadingPanel):string {
   const evidence=[...p.claimIds,...p.sourceRefs];
   const pair=p.pairEvidence;
