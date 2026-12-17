@@ -23,3 +23,11 @@ it('does not project customer prose from withheld or unverified coverage',async(
   expect(projectExpertReality({} as Parameters<typeof projectExpertReality>[0],panel)).toBe(panel);
  }
 });
+
+it('passes officer and orthodox wealth clashes, output combinations, break and harm as distinct observations',async()=>{
+ const {keepEditorialContact}=await import('../src/reading/expert-reality-event-timing.js');
+ for(const role of ['정관','편관','정재'] as const)expect(keepEditorialContact('clash',[role],['정인'])).toBe(true);
+ for(const role of ['식신','상관'] as const)expect(keepEditorialContact('combine',['정인'],[role])).toBe(true);
+ for(const kind of ['harm','break'] as const)expect(keepEditorialContact(kind,[],[])).toBe(true);
+ expect(keepEditorialContact('clash',['비견'],['정인'])).toBe(false);
+});

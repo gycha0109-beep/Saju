@@ -2,19 +2,21 @@ import {getEarthlyBranchElement,getEarthlyBranchYinYang,getHeavenlyStemElement,g
 import {getHiddenStemMembership} from '../calculation/hidden-stems.js';
 import {matchStructuralPillarPair} from '../calculation/structural-relations.js';
 import type {EarthlyBranch,FiveElement,HeavenlyStem,PillarFact,TenGod} from '../contracts/calculation.js';
-import {classicalDirectedPunishmentDirection} from '../research/compatibility-t10-direct-day-comparison.js';
+import {GENERAL_NATAL_SOURCE_SCOPED_BRANCH_BREAK_PAIRS,GENERAL_NATAL_SOURCE_SCOPED_BRANCH_BREAK_SOURCE} from '../research/general-natal-source-scoped-branch-break.js';
+import {classicalDirectedPunishmentDirection,isClassicalStemClashPair,isClassicalSixHarmBranchPair,T10_CLASSICAL_STEM_CLASH_SOURCE,T10_CLASSICAL_SIX_HARM_SOURCE} from '../research/compatibility-t10-direct-day-comparison.js';
 import {seasonalElementPhase} from '../research/i20-relative-force-evidence.js';
 import type {ChapterMeaningReview} from './expert-chapter-meaning.js';
 import type {PreparedExpertReading} from './expert-reading-registry.js';
 import type {FlowLayer} from './expert-temporal-flow-series.js';
 
-type Code='foundation'|'cashflow'|'renegotiate'|'settlement';
+type Code='foundation'|'cashflow'|'renegotiate'|'settlement'|'contact';
 type Domain='wealth'|'business'|'career'|'romance'|'marriage'|'interpersonal'|'academic'|'health'|'family';
-type Contact='combine'|'clash'|'punishment'|'generation';
+type Contact='combine'|'clash'|'punishment'|'generation'|'break'|'harm';
+export type ObservedContact=Readonly<{kind:Contact;component:'stem'|'branch';incoming:string;other:string;incomingRoles:readonly TenGod[];otherRoles:readonly TenGod[];effect:'not_inferred'}>;
 export interface RealityTiming {
  code:Code; month:string; pillar:string; occurrence:string; cycle:'dayun'|'annual'|'monthly'; sourcePillar:string;
  from:string; untilExclusive:string; reason:string; conclusion:string; action:string;
- factRefs:readonly string[]; rank:number;
+ factRefs:readonly string[]; rank:number; contact?:ObservedContact;
 }
 const elements=['목','화','토','금','수'] as const;
 const family={wealth:new Set<TenGod>(['정재','편재']),output:new Set<TenGod>(['식신','상관']),
@@ -25,7 +27,7 @@ const domains=new Set<string>(['wealth','business','career','romance','marriage'
 const calendar=(iso:string)=>new Date(Date.parse(iso)+9*3600000).toISOString().slice(0,10);
 const korean=(date:string)=>date.slice(0,4)+'년 '+Number(date.slice(5,7))+'월 '+Number(date.slice(8,10))+'일';
 const cycleLabel={dayun:'대운',annual:'세운',monthly:'월운'} as const;
-const symbolLabel={combine:'합',clash:'충',punishment:'형',generation:'식상생재'} as const;
+const symbolLabel={combine:'합',clash:'충',punishment:'형',generation:'식상생재',break:'파',harm:'해'} as const;
 const slotLabels={year:'태어난 해',month:'태어난 달',day:'태어난 날',hour:'태어난 시각'} as const;
 const pillarOf=(l:FlowLayer):PillarFact=>{
  const [stem,branch]=Array.from(l.pillar) as [HeavenlyStem,EarthlyBranch];
@@ -62,6 +64,11 @@ function applies(code:Code,domain:Domain){
  return code==='cashflow'?domain==='wealth'||domain==='business':code==='renegotiate'?peerDomains.some(d=>d===domain):code==='settlement'?settleDomains.some(d=>d===domain):true;
 }
 function yes<T>(x:T|undefined):x is T{return x!==undefined}
+export function keepEditorialContact(kind:Contact,left:readonly TenGod[],right:readonly TenGod[]){
+ const roles=[...left,...right];
+ return kind==='break'||kind==='harm'||kind==='clash'&&roles.some(r=>r==='정관'||r==='편관'||r==='정재')
+  ||kind==='combine'&&roles.some(r=>r==='식신'||r==='상관');
+}
 export function projectRealityEventTiming(p:PreparedExpertReading,domainKey:string,review?:ChapterMeaningReview){
  if(!domains.has(domainKey)||!p.person.birth.time.known||p.person.assessment.scenarios.length!==1)return [];
  const domain=domainKey as Domain, snapshot=p.person.snapshot, chart=snapshot.pillars, d=snapshot.derivedFacts.dayMaster;
@@ -87,7 +94,7 @@ export function projectRealityEventTiming(p:PreparedExpertReading,domainKey:stri
   if(!monthly)continue;
   const start=f.start,end=f.endExclusive;
   const month=calendar(monthly.start).slice(0,7);
-  const emit=(code:Code,l:FlowLayer,reason:string,refs:readonly string[],rank:number,override?:[string,string])=>{
+  const emit=(code:Code,l:FlowLayer,reason:string,refs:readonly string[],rank:number,override?:[string,string],contact?:ObservedContact)=>{
    if(!applies(code,domain))return;
    const k=[code,l.kind==='monthly'?monthly.occurrenceKey:l.occurrenceKey,reason].join('|');
    const old=seen.get(k);
@@ -96,8 +103,8 @@ export function projectRealityEventTiming(p:PreparedExpertReading,domainKey:stri
     old.factRefs=[...new Set([...old.factRefs,...refs,f.finalClaimId])];
     return;
    }
-   const [conclusion,action]=override??wording(code,domain);
-   const row={code,month,pillar:monthly.pillar,occurrence:monthly.occurrenceKey,cycle:l.kind,sourcePillar:l.pillar,from:start,untilExclusive:end,reason,conclusion,action,factRefs:[...refs,f.finalClaimId],rank};
+   const [conclusion,action]=code==='contact'?['','']:override??wording(code,domain);
+   const row={code,month,pillar:monthly.pillar,occurrence:monthly.occurrenceKey,cycle:l.kind,sourcePillar:l.pillar,from:start,untilExclusive:end,reason,conclusion,action,factRefs:[...refs,f.finalClaimId],rank,...(contact?{contact}:{})};
    seen.set(k,row);out.push(row);
   };
   const lp=pillarOf(monthly);
@@ -121,14 +128,22 @@ export function projectRealityEventTiming(p:PreparedExpertReading,domainKey:stri
    for(const n of against){
     const matched=matchStructuralPillarPair(incoming,n.pillar).map(m=>({contact:(m.kind==='branch_clash'?'clash':'combine') as Contact,component:m.component,sourceIds:m.sourceIds}));
     const a=incoming.branch.value,b=n.pillar.branch.value;
+    if(isClassicalStemClashPair(incoming.stem.value,n.pillar.stem.value))matched.push({contact:'clash',component:'stem',sourceIds:[T10_CLASSICAL_STEM_CLASH_SOURCE.sourceId]});
+    if(isClassicalSixHarmBranchPair(a,b))matched.push({contact:'harm',component:'branch',sourceIds:[T10_CLASSICAL_SIX_HARM_SOURCE.sourceId]});
+    if(GENERAL_NATAL_SOURCE_SCOPED_BRANCH_BREAK_PAIRS.some(([x,y])=>a===x&&b===y||a===y&&b===x))matched.push({contact:'break',component:'branch',sourceIds:[GENERAL_NATAL_SOURCE_SCOPED_BRANCH_BREAK_SOURCE.sourceId]});
     if(classicalDirectedPunishmentDirection(a,b)!==null||a===b&&['진','오','유','해'].includes(a))matched.push({contact:'punishment',component:'branch',sourceIds:[]});
     for(const m of matched){
      const stem=m.component==='stem',left=stem?[incoming.stem.value]:getHiddenStemMembership(a),right=stem?[n.pillar.stem.value]:getHiddenStemMembership(b);
      const lg=left.map(g=>getTenGod(dm,g)),rg=right.map(g=>getTenGod(dm,g));
+     const leftMark=stem?incoming.stem.value:a,rightMark=stem?n.pillar.stem.value:b;
+     const observation={kind:m.contact,component:m.component,incoming:leftMark,other:rightMark,incomingRoles:lg,otherRoles:rg,effect:'not_inferred' as const};
+     const reason=`${n.label} ${joinWith(stemOf(n.pillar))} ${layer.pillar} ${cycleLabel[layer.kind]} 사이 ${leftMark}·${rightMark} ${symbolLabel[m.contact]}(${[...new Set([...lg,...rg])].join('·')})`;
+     if(keepEditorialContact(m.contact,lg,rg))emit('contact',layer,reason,[n.ref,layer.layerId,...m.sourceIds],0,undefined,observation);
+     // Source matches outside the original rule set never generate a legacy event conclusion.
+     if(m.contact==='clash'&&stem)continue;
      const code=classifyRealityContact(m.contact,lg,rg);
      if(!code)continue;
      if((domain==='romance'||domain==='marriage')&&n.slot!=='day'&&!supports(rg,family.officer))continue;
-     const leftMark=stem?incoming.stem.value:a,rightMark=stem?n.pillar.stem.value:b;
      emit(code,layer,`${n.label} ${joinWith(stemOf(n.pillar))} ${layer.pillar} ${cycleLabel[layer.kind]} 사이 ${leftMark}·${rightMark} ${symbolLabel[m.contact]}(${[...new Set([...lg,...rg])].join('·')})`,[n.ref,layer.layerId,...m.sourceIds],
       (m.contact==='clash'?6:m.contact==='punishment'?5:4)+(n.slot==='day'?2:0)+(stem?1:0)-(layer.kind==='annual'?2:0));
     }
@@ -149,7 +164,7 @@ export function projectRealityEventTiming(p:PreparedExpertReading,domainKey:stri
 }
 export function selectRealityHighlights(events:readonly RealityTiming[]):RealityTiming[]{
  const chosen:RealityTiming[]=[];
- for(const e of [...events.filter(e=>e.cycle==='monthly'),...events.filter(e=>e.cycle!=='monthly')]){
+ for(const e of [...events.filter(e=>e.cycle==='monthly'&&e.code!=='contact'),...events.filter(e=>e.cycle!=='monthly'&&e.code!=='contact')]){
   if(chosen.some(x=>x.occurrence===e.occurrence||x.month===e.month||x.code===e.code&&x.sourcePillar===e.sourcePillar))continue;
   chosen.push(e);
   if(chosen.length===3)break;
