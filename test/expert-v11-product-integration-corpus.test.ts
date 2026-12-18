@@ -7,7 +7,7 @@ describe('V1.1 product corpus',()=>{
   const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/0x100000000;};
   const registry=expertProductChapterRegistry(),ids=registry.map(c=>c.id);
   const sigs=new Set<string>();
-  const metrics=new Map(ids.map(id=>[id,{runs:0,bounded:0,partial:0,withheld:0,unsupported:0,outputs:new Set<string>()}]));
+  const metrics=new Map(ids.map(id=>[id,{runs:0,clear:0,bounded:0,partial:0,withheld:0,unsupported:0,outputs:new Set<string>()}]));
   for(let i=0;i<120&&sigs.size<84;i++){
    const year=1980+Math.floor(random()*10),month=1+Math.floor(random()*12),day=1+Math.floor(random()*new Date(Date.UTC(year,month,0)).getUTCDate());
    const birth:BirthInput={calendarType:'solar',date:{year,month,day},time:{known:true,hour:Math.floor(random()*24),minute:30},sexForTraditionalCalculation:i%2?'male':'female'};

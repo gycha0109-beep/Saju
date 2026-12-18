@@ -143,7 +143,7 @@ describe('심화 챕터 의미 검증',()=>{
   const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/0x100000000;};
   expect(EXPERT_CHAPTER_PREVIOUS_REGISTRY.filter(x=>x.support==='partial')).toHaveLength(20);
   const sigs=new Set<string>();
-  const metrics=new Map(ids.map(id=>[id,{runs:0,bounded:0,partial:0,withheld:0,unsupported:0,temporal:0,structures:new Set<string>(),confirmedFindings:new Set<string>(),limitedAxes:0}]));
+  const metrics=new Map(ids.map(id=>[id,{runs:0,clear:0,bounded:0,partial:0,withheld:0,unsupported:0,temporal:0,structures:new Set<string>(),confirmedFindings:new Set<string>(),limitedAxes:0}]));
   for(let i=0;i<120&&sigs.size<84;i++){
    const year=1980+Math.floor(random()*10),month=1+Math.floor(random()*12),day=1+Math.floor(random()*new Date(Date.UTC(year,month,0)).getUTCDate());
    const birth:BirthInput={calendarType:'solar',date:{year,month,day},time:{known:true,hour:Math.floor(random()*24),minute:30},sexForTraditionalCalculation:i%2?'male':'female'};
@@ -209,7 +209,7 @@ describe('심화 챕터 의미 검증',()=>{
   expect(sigs.size).toBe(84);
   console.info('CHAPTER_MEANING_CORPUS',JSON.stringify(Object.fromEntries([...metrics].map(([id,m])=>[id,{...m,structures:m.structures.size,confirmedFindings:[...m.confirmedFindings]}]))));
 
-  for(const [id,m] of metrics){expect(m.runs).toBe(84);if(id==='romance.reunion'){expect(m.unsupported).toBe(84);}else{expect(m.structures.size,id+" 구조 차이").toBeGreaterThan(1);expect(m.bounded+m.partial,id+" 판독 가능").toBeGreaterThan(0);}}
+  for(const [id,m] of metrics){expect(m.runs).toBe(84);if(id==='romance.reunion'){expect(m.unsupported).toBe(84);}else{expect(m.structures.size,id+" 구조 차이").toBeGreaterThan(1);expect(m.clear+m.bounded+m.partial,id+" 판독 가능").toBeGreaterThan(0);}}
   for(const id of profiles)expect(metrics.get(id as typeof ids[number])!.confirmedFindings.size,id+" 실제 확인 조건").toBeGreaterThan(0);
 
  },900_000);
