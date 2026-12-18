@@ -1,0 +1,1 @@
+{"private":true,"name":"pilot-image-tools","type":"module","dependencies":{"pdfkit":"0.21.0","pg":"8.23.0"},"devDependencies":{"esbuild":"0.25.12"}}

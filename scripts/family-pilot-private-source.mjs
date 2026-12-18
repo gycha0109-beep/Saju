@@ -15,6 +15,17 @@ export const editorialCommit='1916c97dbac81d01f1e82c25ccacb3edcbcedd31';
 export const engineVersion='expert-v11-product-integration.1';
 const sha=b=>createHash('sha256').update(b).digest('hex');
 function pinned(root,commit){
+ // The immutable Linux image contains only the engine runtime and the
+ // question corpus. Check every shipped script and question before import.
+ if(root.href==='file:///saju-native-2831/'||root.href==='file:///myeongha-pilot-3460/'){
+  const isEngine=commit===engineCommit;
+  if(!isEngine&&commit!==editorialCommit)throw Error('IMAGE_PIN');
+  const dir=new URL(isEngine?'scripts/':'docs/architecture/saju-editorial-questions-v1/',root);
+  const hash=createHash('sha256');
+  for(const f of readdirSync(dir).sort())hash.update(f).update(createHash('sha256').update(readFileSync(new URL(f,dir))).digest());
+  if(hash.digest('hex')!==(isEngine?'c90fa35c3a630376cd08a5a64b3737243b169da2e20f0b592ac2f632706869cc':'3fe004939b8e877f7b7043e77afdc5a0e13c1a6e3b2939642bf07d95afbb69dc'))throw Error('IMAGE_PIN');
+  return;
+ }
  const git=(...args)=>execFileSync('git',args,{cwd:root,encoding:'utf8'}).trim();
  if(git('rev-parse','HEAD')!==commit||git('status','--porcelain','--untracked-files=normal'))throw Error('SOURCE_PIN');
 }
