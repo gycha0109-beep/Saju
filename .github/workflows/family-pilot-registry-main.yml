@@ -22,7 +22,7 @@ jobs:
       GCP_DEPLOYER_SERVICE_ACCOUNT: ${{ vars.GCP_DEPLOYER_SERVICE_ACCOUNT }}
       GCP_ARTIFACT_REGISTRY_REPOSITORY: ${{ vars.GCP_ARTIFACT_REGISTRY_REPOSITORY }}
       GCP_REGION: asia-southeast1
-      PILOT_ADAPTER: 756049559e2d26a48c3b80852bb8f246f1fe4882
+      PILOT_ADAPTER: 1992d6971b48741e015d24efaf6dd652c7753bc3
       PILOT_ENGINE: d4b0c449046cad42d1b4b68688f523efd8fe2719
       PILOT_APP: 1916c97dbac81d01f1e82c25ccacb3edcbcedd31
     steps:
@@ -36,7 +36,7 @@ jobs:
           test -n "$GCP_DEPLOYER_SERVICE_ACCOUNT"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: 756049559e2d26a48c3b80852bb8f246f1fe4882
+          ref: 1992d6971b48741e015d24efaf6dd652c7753bc3
           fetch-depth: 0
           persist-credentials: false
           path: adapter
