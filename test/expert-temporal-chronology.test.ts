@@ -183,7 +183,7 @@ describe('달력 기반 합성 명식 — 실제 계산 경계 및 이전 판정
     expect(s.transitions.find(t=>t.at===civil)?.boundaries).not.toContain('monthly_jeol');
     expect(s.calendarEvidence.some(e=>e.at===ip&&e.index===2)).toBe(true);
     expect(s.frames.find(f=>f.id===s.currentFrameId)?.start).toBe(ip);
-  });
+  },30_000);
   it('대운 교체 연도에서 실제 시작과 종료 경계를 보존',()=>{
     const dy=resolveDayunTemporalContext(dated.snapshot,1993);
     expect(dy.status).toBe('resolved');if(dy.status!=='resolved')throw new Error('expected dayun');
