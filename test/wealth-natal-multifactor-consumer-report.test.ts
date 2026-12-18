@@ -370,6 +370,17 @@ describe('actual-source Wealth natal T5→T8→Korean five-domain report', () =>
     expect(report.maySell).toBe(false);
   });
 
+  it('defers a single Wealth reading when unknown birth time spans an actual solar-term boundary', () => {
+    const { snapshot, execution, report } = run(2, 4, false);
+    expect(snapshot.scenarios).toHaveLength(2);
+    expect(execution.claims.some((claim) =>
+      claim.taxonomy.tier === 'T8' && claim.scenarioRef !== undefined,
+    )).toBe(true);
+    expect(report.state).toBe('insufficient');
+    expect(report.sections).toEqual([]);
+    expect(report.missing.join(' ')).toContain('가능한 명식들을 하나의 재물 풀이로 합칠 근거가 부족합니다.');
+  });
+
   it('changes only real Canonical unknown-hour observations for another birth date', () => {
     const first = run(3, 10, false);
     const second = run(4, 12, false);

@@ -245,39 +245,37 @@ function individualRelationshipContext(
  * retention, a compatibility score, marriage outcome or official publication.
  * The host must enforce consent and access control independently.
  */
-export function buildCompatibilityTwoBirthResearchReading(
-  subjectBirth: BirthInput,
-  targetBirth: BirthInput,
-  input: CompatibilityTwoBirthResearchRequest,
-): CompatibilityTwoBirthResearchReading {
-  const requestId = identifier(input.requestId, 'requestId');
-  const subjectRef = identifier(input.subjectPersonRef, 'subjectPersonRef');
-  const targetRef = identifier(input.targetPersonRef, 'targetPersonRef');
-  if (subjectRef === targetRef) {
-    throw new TypeError('Two-birth compatibility requires two distinct person references.');
-  }
-  if (typeof input.referenceDateTime !== 'string' ||
-      !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/u.test(input.referenceDateTime)) {
-    throw new TypeError('Two-birth compatibility requires an explicit canonical UTC timestamp.');
-  }
-  if (input.relationshipContext !== undefined &&
-      input.candidateScope !== 'traditional_marital_palace_comparison') {
-    throw new TypeError('Research relationship context requires explicit private source opt-in.');
-  }
-  const now = new Date(input.referenceDateTime);
-  if (!Number.isFinite(now.getTime()) ||
-      now.toISOString() !== input.referenceDateTime) {
-    throw new RangeError('Two-birth compatibility reference clock must be a real instant.');
-  }
-  // Both people must be calculated separately under the same authorized
-  // policy and reference clock; no merger or implied interpersonal T10 rule.
-  const subject = calculateAuthorizedMyeonghwaProductionSnapshot(
-    subjectBirth, { now },
-  ).snapshot;
-  const target = calculateAuthorizedMyeonghwaProductionSnapshot(
-    targetBirth, { now },
-  ).snapshot;
-  const request: ReadingRequest = {
+function validateCompatibilityResearchRequest(input:CompatibilityTwoBirthResearchRequest){
+  const requestId=identifier(input.requestId,'requestId');
+  const subjectRef=identifier(input.subjectPersonRef,'subjectPersonRef');
+  const targetRef=identifier(input.targetPersonRef,'targetPersonRef');
+  if(subjectRef===targetRef)throw new TypeError('Two-birth compatibility requires two distinct person references.');
+  if(typeof input.referenceDateTime!=='string'||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/u.test(input.referenceDateTime))throw new TypeError('Two-birth compatibility requires an explicit canonical UTC timestamp.');
+  if(input.relationshipContext!==undefined&&input.candidateScope!=='traditional_marital_palace_comparison')throw new TypeError('Research relationship context requires explicit private source opt-in.');
+  const now=new Date(input.referenceDateTime);
+  if(!Number.isFinite(now.getTime())||now.toISOString()!==input.referenceDateTime)throw new RangeError('Two-birth compatibility reference clock must be a real instant.');
+  return {requestId,subjectRef,targetRef,now};
+}
+export function buildCompatibilityTwoBirthResearchReading(subjectBirth:BirthInput,targetBirth:BirthInput,input:CompatibilityTwoBirthResearchRequest):CompatibilityTwoBirthResearchReading{
+  const {subjectRef,targetRef,now}=validateCompatibilityResearchRequest(input);
+  const subject=calculateAuthorizedMyeonghwaProductionSnapshot(subjectBirth,{now}).snapshot;
+  const target=calculateAuthorizedMyeonghwaProductionSnapshot(targetBirth,{now}).snapshot;
+  return buildCompatibilityTwoBirthResearchReadingFromSnapshots(
+    {personRef:subjectRef,snapshot:subject},
+    {personRef:targetRef,snapshot:target},
+    input,
+  );
+}
+/** Reuses two already-authorized independent snapshots; it never recalculates either birth. */
+export function buildCompatibilityTwoBirthResearchReadingFromSnapshots(
+  subjectPerson:{personRef:string;snapshot:CanonicalSajuSnapshot},
+  targetPerson:{personRef:string;snapshot:CanonicalSajuSnapshot},
+  input:CompatibilityTwoBirthResearchRequest,
+):CompatibilityTwoBirthResearchReading{
+  const {requestId,subjectRef,targetRef,now}=validateCompatibilityResearchRequest(input);
+  if(subjectPerson.personRef!==subjectRef||targetPerson.personRef!==targetRef)throw new TypeError('Prepared compatibility person references do not match the request.');
+  const subject=subjectPerson.snapshot;
+  const target=targetPerson.snapshot;  const request: ReadingRequest = {
     requestId,
     intent: { domain: 'compatibility', temporalScope: 'natal' },
     targetPersonRef: targetRef,

@@ -38,6 +38,7 @@ export * from './annual-structural-impact-bundle.js';
 export * from './annual-structural-impact-producer.js';
 export * from './annual-temporal-structure-integration.js';
 export * from './annual-temporal-structure-projection.js';
+export * from './expert-temporal-integrated-yongshin.js';
 export * from './official-reading-annual-temporal-presentation.js';
 
 export * from './official-reading-detailed-presentation-definition.js';

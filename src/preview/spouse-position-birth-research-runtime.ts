@@ -1,4 +1,4 @@
-import type { BirthInput } from '../contracts/calculation.js';
+import type { BirthInput, CanonicalSajuSnapshot } from '../contracts/calculation.js';
 import { calculateAuthorizedMyeonghwaProductionSnapshot } from '../production/production-calculation-runtime.js';
 import { RELATIONSHIP_SPOUSE_NATAL_APPROVED_DETAILED_SOURCE_PROFILES_V1 } from '../reading/official-reading-detailed-presentation-spouse.js';
 
@@ -66,6 +66,11 @@ export function buildSpousePositionBirthResearchReading(
   if (!Number.isFinite(now.getTime()) || now.toISOString() !== referenceDateTime) {
     throw new RangeError('Spouse position reference timestamp must be real.');
   }
+  const { snapshot } = calculateAuthorizedMyeonghwaProductionSnapshot(birth, { now });
+  return buildSpousePositionSnapshotResearchReading(snapshot);
+}
+
+export function buildSpousePositionSnapshotResearchReading(snapshot:CanonicalSajuSnapshot):SpousePositionBirthResearchReading {
   const profiles = RELATIONSHIP_SPOUSE_NATAL_APPROVED_DETAILED_SOURCE_PROFILES_V1;
   if (profiles.length !== 1) {
     throw new TypeError('Spouse position preview requires exactly one approved position-only profile.');
@@ -81,7 +86,6 @@ export function buildSpousePositionBirthResearchReading(
       !profile.approvedTextByRole.boundary.trim()) {
     throw new TypeError('Spouse source is not the exact bounded position-only material.');
   }
-  const { snapshot } = calculateAuthorizedMyeonghwaProductionSnapshot(birth, { now });
   const day = snapshot.pillars.day;
   const resolved = day.status === 'resolved';
   const observation = resolved

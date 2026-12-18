@@ -230,6 +230,14 @@ function setRelation(
   return 'INCOMPARABLE_TRACKED_SUPPORT_SIGNAL_SETS';
 }
 
+/** Compare named observations only, without settling their efficacy. */
+export function compareTrackedClashSupportSignals(
+  first: readonly ClashSupportContextSignal[],
+  second: readonly ClashSupportContextSignal[],
+): I67SupportSignalSetRelation {
+  return setRelation(normalizedSignals(first), normalizedSignals(second));
+}
+
 function seasonalComparison(
   first: SeasonalElementPhase,
   second: SeasonalElementPhase,
