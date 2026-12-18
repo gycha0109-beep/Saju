@@ -28,6 +28,8 @@ export type FamilyPilotNativeRequestV1=Readonly<{
  * The returned value is not an issuance proof. */
 export async function admitFamilyPilotNativeRequestV1(input:Readonly<{
  bytes:Uint8Array;nowMs:number;
+ /** Internal server setting used only after the native-hop caller was authenticated. */
+ authenticatedNativeHop?:true;
  readAuthorizedBirth(lease:FamilyPilotExactLeaseV1):Promise<unknown>;
 }>):Promise<FamilyPilotNativeRequestV1|null>{
  try{
@@ -42,7 +44,7 @@ export async function admitFamilyPilotNativeRequestV1(input:Readonly<{
   if(!matches(subjectId,uuid)||!matches(readingId,uuid)||!matches(attemptId,uuid)||!matches(birthRevisionId,uuid)||
     typeof productId!=='string'||!Object.hasOwn(products,productId))return null;
   const product=productId as FamilyPilotExactLeaseV1['productId'],ref=Date.parse(r.referenceAt);
-  if(!Number.isSafeInteger(ref)||new Date(ref).toISOString()!==r.referenceAt||ref>nowMs+10000||ref<nowMs-60000)return null;
+  if(!Number.isSafeInteger(ref)||new Date(ref).toISOString()!==r.referenceAt||ref>nowMs+10000||ref<nowMs-(input.authenticatedNativeHop===true?180000:60000))return null;
   const civil=new Date(ref+9*3600000),year=civil.getUTCFullYear(),month=civil.getUTCMonth()+1;
   if(year<1900||year>2099||r.period.startMonth.year!==year||r.period.startMonth.month!==month)return null;
   const fields=['calendarType','birthDate','birthTime','timeKnown','isLeapMonth','sex'];
