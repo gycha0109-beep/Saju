@@ -2,7 +2,7 @@ import {describe,it,expect} from 'vitest';
 import {prepareExpertReading} from '../src/reading/expert-reading-registry.js';
 import type {BirthInput} from '../src/contracts/calculation.js';
 import {runExpertV11ProductTrack5} from '../src/reading/expert-v11-product-track5-academic.js';
-import {writeFileSync} from 'node:fs';
+import {mkdirSync,writeFileSync} from 'node:fs';
 import {calculateAuthorizedMyeonghwaProductionSnapshot} from '../src/production/production-calculation-runtime.js';
 import {resolveDomainOccurrence} from '../src/reading/expert-domain-context.js';
 import {runExpertAcademicChapter} from '../src/reading/expert-academic-final.js';
@@ -165,6 +165,7 @@ describe('학업 트랙 5 독립 상품 의미',()=>{
   }
   const contrasts=[...rolePatterns.values()].filter(x=>x.size>1).length;
   const occurrenceContrasts=[...sameOccurrence].filter(([,states])=>states.size>1).map(([key,states])=>({key,states:Object.fromEntries(states)}));
+  mkdirSync('.cache/track5-20261203',{recursive:true});
   writeFileSync('.cache/track5-20261203/corpus-closure.json',JSON.stringify({seed:'0x4d591201',sigs:sigs.size,counts,fixedCorpusContrasts,fixedRolePatternGroups,wholeChartRoleMultisetContrasts:contrasts,targetedCandidates,actualPairs,targetedWitnesses,occurrenceContrasts,withheldReasons,activityDistributions,functionalKinds,examples},null,2));
   console.log('track5 corpus',sigs.size,counts,contrasts,occurrenceContrasts.length);
   expect(sigs.size).toBe(84);
