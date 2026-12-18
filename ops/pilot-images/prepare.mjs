@@ -22,6 +22,6 @@ mkdirSync(join(ctx,'tools'));
 for(const f of ['package.json','package-lock.json'])copyFileSync(resolve('ops/pilot-images',f),join(ctx,'tools',f));
 const adapter='scripts/family-pilot-private-source.mjs';
 const source=readFileSync(adapter,'utf8').replaceAll('\r\n','\n');
-if(createHash('sha256').update(source).digest('hex')!=='1e2ced95939c0fde8d8b12dab9e74ffc80c8063da4db04282aee6a84df0bfa1f')throw Error('ADAPTER_PIN');
+if(createHash('sha256').update(source).digest('hex')!=='4749c2f0d039fd7ff27b95ca9ca2e7cf7a6833eba08dcd379fa5783a66d1f83d')throw Error('ADAPTER_PIN');
 writeFileSync(join(ctx,'adapter',adapter),source);
 console.log(ctx);
