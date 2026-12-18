@@ -236,7 +236,7 @@ export function runExpertReading(prepared:PreparedExpertReading,selection:Expert
      meaningReviews.push(review);bundle.claims.push(review.claim);bundle.index.push(review.index);
      // Use the chapter-specific synthesis as the lead interpretation, not a copied basic-domain paragraph.
      // Native evidence and original claims remain traceable in the structured result.
-     return {...p,coverage:p.coverage==='withheld'||review.coverage==='withheld'?'withheld':review.coverage as PanelCoverage,paragraphs:p.coverage==='withheld'?p.paragraphs:review.paragraphs,support:s.support,
+     return {...p,coverage:p.coverage==='withheld'||review.coverage==='withheld'?'withheld':review.coverage as PanelCoverage,paragraphs:review.paragraphs,support:s.support,
        claimIds:sortedUnique([...p.claimIds,review.claim.claimId]),sourceRefs:sortedUnique([...p.sourceRefs,...review.claim.sourceRefs]),
        detail:[...(p.detail??[]),{id:s.id+'.native',title:'기존 독립 챕터의 적용 조건 및 상세 근거',paragraphs:p.paragraphs,claimIds:p.claimIds,sourceRefs:p.sourceRefs,coverage:p.coverage},...additions]};
    }
