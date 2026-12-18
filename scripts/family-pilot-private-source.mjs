@@ -23,7 +23,7 @@ function pinned(root,commit){
   const dir=new URL(isEngine?'scripts/':'docs/architecture/saju-editorial-questions-v1/',root);
   const hash=createHash('sha256');
   for(const f of readdirSync(dir).sort())hash.update(f).update(createHash('sha256').update(readFileSync(new URL(f,dir))).digest());
-  if(hash.digest('hex')!==(isEngine?'c90fa35c3a630376cd08a5a64b3737243b169da2e20f0b592ac2f632706869cc':'3fe004939b8e877f7b7043e77afdc5a0e13c1a6e3b2939642bf07d95afbb69dc'))throw Error('IMAGE_PIN');
+  if(hash.digest('hex')!==(isEngine?'72a443132f960207cfe5a13cfdfa45c584e9c080b3396da9605129a0e26a18e6':'b30ed80296a00fb00483311f276b6927aad137f43ca5912b1df62638ad0cb776'))throw Error('IMAGE_PIN');
   return;
  }
  const git=(...args)=>execFileSync('git',args,{cwd:root,encoding:'utf8'}).trim();
@@ -105,7 +105,7 @@ export async function loadPinnedProjection(){
  const compiled=createHash('sha256');
  const files=readdirSync(dist,{recursive:true}).filter(p=>p.endsWith('.js')).map(p=>p.replaceAll('\\','/')).sort();
  for(const file of files)compiled.update(file).update(createHash('sha256').update(readFileSync(new URL(file,dist))).digest());
- if(compiled.digest('hex')!=='35c1ec287e1c60b84482ba09f6cc2f664dce3fed067b823def69ce8c62c98803'||
+ if(compiled.digest('hex')!=='ad39ba727bb45f43d395e6fcd01cad289f0296900ef8f1cae15561581ea36fb0'||
     sha(readFileSync(new URL('../dist/pilot-editorial.mjs',import.meta.url)))!=='57afe9e9bdc28dae181457950fd6f4f746fb88c27d9edef6de1bf357414c39be')
    throw Error('ARTIFACT_PIN');
  if(realpathSync(process.cwd())!==realpathSync(fileURLToPath(editor)))throw Error('EDITORIAL_ROOT');
