@@ -11,7 +11,7 @@ import {createFamilyPilotEngineProofProducerV1,familyPilotNativeChapterEvidenceD
 import {familyPilotProofDigestV1,verifyFamilyPilotPreparedSourceV1} from '../dist/production/family-pilot-prepared-source-proof-v1.js';
 
 export const engineCommit='d4b0c449046cad42d1b4b68688f523efd8fe2719';
-export const editorialCommit='b63ad8fe7d64df577ab1bfe0f2f53433f71f85af';
+export const editorialCommit='1916c97dbac81d01f1e82c25ccacb3edcbcedd31';
 export const engineVersion='expert-v11-product-integration.1';
 const sha=b=>createHash('sha256').update(b).digest('hex');
 function pinned(root,commit){
@@ -32,41 +32,22 @@ async function createPrivateSourceServer(ports){
     trust.engineCommit!==engineCommit||trust.engineVersion!==engineVersion||
     ![attest,approveOneRelease,verifyIssuer,readAuthorizedBirth,reserveBuild].every(x=>typeof x==='function'))
    throw Error('SOURCE_CONFIG');
- const engineRoot=new URL('../../saju-native-2831/',import.meta.url);
- const editor=new URL('../../myeongha-pilot-3460/',import.meta.url);
- pinned(engineRoot,engineCommit);
- pinned(editor,editorialCommit);
- const dist=new URL('dist/',engineRoot);
- const compiled=createHash('sha256');
- const files=readdirSync(dist,{recursive:true}).filter(p=>p.endsWith('.js')).map(p=>p.replaceAll('\\','/')).sort();
- for(const file of files)compiled.update(file).update(createHash('sha256').update(readFileSync(new URL(file,dist))).digest());
- if(compiled.digest('hex')!=='35c1ec287e1c60b84482ba09f6cc2f664dce3fed067b823def69ce8c62c98803'||
-    sha(readFileSync(new URL('../dist/pilot-editorial.mjs',import.meta.url)))!=='57afe9e9bdc28dae181457950fd6f4f746fb88c27d9edef6de1bf357414c39be')
-   throw Error('ARTIFACT_PIN');
- if(realpathSync(process.cwd())!==realpathSync(fileURLToPath(editor)))throw Error('EDITORIAL_ROOT');
- const {buildFamilyPilotNativeSourceViewV1:build}=await import(new URL('scripts/expert-v11-service-delivery-v3.mjs',engineRoot));
- const {projectNativeFamilyPilotEditorialV1:project}=await import('../dist/pilot-editorial.mjs');
+ const reconstruct=await loadPinnedProjection();
  const prove=createFamilyPilotEngineProofProducerV1(config);
  const handle=createProductionFamilyPilotSourceHandlerV1({
   verifyIssuer,readAuthorizedBirth,reserveBuild,nowMs:Date.now,
-  async buildAndProve(q){
-   const dir=mkdtempSync(join(tmpdir(),'pilot-'));
-   try{
-    const {lease,domains,chapters,period}=q;
-    const view=build(q,dir);
-    const {nativeSourceHash,chapterProvenance}=view;
-    const chapterEvidenceHash=familyPilotNativeChapterEvidenceDigestV1(lease.productId,chapterProvenance);
-    if(view.engineVersion!==engineVersion||!chapterEvidenceHash||!/^[a-f0-9]{64}$/.test(nativeSourceHash))return null;
-    const preparedSourceBytes=Buffer.from(project({lease,scope:{domains,chapters,period},nativeSourceHash,nativeReader:view.reader}));
+  async buildAndProve(q,wire){
+   const {lease}=q;
+   const {nativeSourceHash,chapterProvenance,chapterEvidenceHash,preparedSourceBytes}=reconstruct(q);
     // Independent authority must independently reconstruct and approve these
     // digests. No native signing key or generic signing API belongs here.
     const productionNativeAttestation=await attest(Object.freeze({engineCommit,editorialCommit,engineVersion,
      bindingHash:familyPilotProofDigestV1(lease),chapterEvidenceHash,nativeSourceHash,
-     preparedSourceHash:sha(preparedSourceBytes)}));
+     preparedSourceHash:sha(preparedSourceBytes)}),wire);
     if(productionNativeAttestation?.payload?.nativeSourceHash!==nativeSourceHash)return null;
     const engineProof=await prove({lease,preparedSourceBytes,chapterProvenance,productionNativeAttestation});
     return engineProof?{engineProof,preparedSourceBytes}:null;
-   }finally{rmSync(dir,{recursive:true,force:true})}
+
   },
   async approveOneRelease(args){
    const releaseProof=await approveOneRelease({...args,preparedSourceBytes:Buffer.from(args.preparedSourceBytes)});
@@ -93,10 +74,42 @@ async function createPrivateSourceServer(ports){
 // Production composition is deliberately closed until separately reviewed public
 // fingerprints exist. Never permit a runtime flag to promote local test keys.
 const approved=new Set();
-export function productionServer(ports){
+export function assertAuthorities(ports){
  const fingerprint=k=>sha(k.export({format:'der',type:'spki'}));
  const id=[ports.config.native.verificationKey,ports.trust.engine.verificationKey,
   ports.trust.release.verificationKey].map(fingerprint).join('.');
- if(!approved.has(id))throw Error('UNAPPROVED_PILOT_AUTHORITIES');
+ if(new Set(id.split('.')).size!==3||!approved.has(id))throw Error('UNAPPROVED_PILOT_AUTHORITIES');
+}
+export function productionServer(ports){
+ assertAuthorities(ports);
  return createPrivateSourceServer(ports);
+}
+
+export async function loadPinnedProjection(){
+ const engineRoot=new URL('../../saju-native-2831/',import.meta.url);
+ const editor=new URL('../../myeongha-pilot-3460/',import.meta.url);
+ pinned(engineRoot,engineCommit);
+ pinned(editor,editorialCommit);
+ const dist=new URL('dist/',engineRoot);
+ const compiled=createHash('sha256');
+ const files=readdirSync(dist,{recursive:true}).filter(p=>p.endsWith('.js')).map(p=>p.replaceAll('\\','/')).sort();
+ for(const file of files)compiled.update(file).update(createHash('sha256').update(readFileSync(new URL(file,dist))).digest());
+ if(compiled.digest('hex')!=='35c1ec287e1c60b84482ba09f6cc2f664dce3fed067b823def69ce8c62c98803'||
+    sha(readFileSync(new URL('../dist/pilot-editorial.mjs',import.meta.url)))!=='57afe9e9bdc28dae181457950fd6f4f746fb88c27d9edef6de1bf357414c39be')
+   throw Error('ARTIFACT_PIN');
+ if(realpathSync(process.cwd())!==realpathSync(fileURLToPath(editor)))throw Error('EDITORIAL_ROOT');
+ const {buildFamilyPilotNativeSourceViewV1:build}=await import(new URL('scripts/expert-v11-service-delivery-v3.mjs',engineRoot));
+ const {projectNativeFamilyPilotEditorialV1:project}=await import('../dist/pilot-editorial.mjs');
+ return q=>{
+   const dir=mkdtempSync(join(tmpdir(),'pilot-'));
+   try{
+    const {lease,domains,chapters,period}=q;
+    const view=build(q,dir);
+    const {nativeSourceHash,chapterProvenance}=view;
+    const chapterEvidenceHash=familyPilotNativeChapterEvidenceDigestV1(lease.productId,chapterProvenance);
+    if(view.engineVersion!==engineVersion||!chapterEvidenceHash||!/^[a-f0-9]{64}$/.test(nativeSourceHash))return null;
+    const preparedSourceBytes=Buffer.from(project({lease,scope:{domains,chapters,period},nativeSourceHash,nativeReader:view.reader}));
+    return {nativeSourceHash,chapterProvenance,chapterEvidenceHash,preparedSourceBytes};
+   }finally{rmSync(dir,{recursive:true,force:true})}
+ };
 }

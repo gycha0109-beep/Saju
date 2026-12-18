@@ -24,7 +24,7 @@ export function createProductionFamilyPilotSourceHandlerV1(ports:Readonly<{
  nowMs():number;
  readAuthorizedBirth(lease:FamilyPilotExactLeaseV1):Promise<unknown>;
  reserveBuild(lease:FamilyPilotExactLeaseV1):Promise<boolean>;
- buildAndProve(q:FamilyPilotNativeRequestV1):Promise<Readonly<{preparedSourceBytes:Uint8Array;engineProof:unknown}>|null>;
+ buildAndProve(q:FamilyPilotNativeRequestV1,wire:Uint8Array):Promise<Readonly<{preparedSourceBytes:Uint8Array;engineProof:unknown}>|null>;
  approveOneRelease(q:Readonly<{lease:FamilyPilotExactLeaseV1;preparedSourceBytes:Uint8Array;engineProof:unknown}>):Promise<unknown>;
 }>){
  return async(request:Request):Promise<Response>=>{
@@ -37,7 +37,7 @@ export function createProductionFamilyPilotSourceHandlerV1(ports:Readonly<{
    const input=await admitFamilyPilotNativeRequestV1({bytes:b,nowMs:ports.nowMs(),readAuthorizedBirth:ports.readAuthorizedBirth});
    if(!input)return errors(404);
    if(!await ports.reserveBuild(input.lease))return errors(409);
-   const out=await ports.buildAndProve(input);
+   const out=await ports.buildAndProve(input,Buffer.from(b));
    if(!out||!(out.preparedSourceBytes instanceof Uint8Array)||!out.preparedSourceBytes.length||
       out.preparedSourceBytes.length>FAMILY_PILOT_PREPARED_SOURCE_MAX_BYTES_V1||!out.engineProof)return errors(503);
    const stable=Buffer.from(out.preparedSourceBytes),releaseProof=await ports.approveOneRelease({
