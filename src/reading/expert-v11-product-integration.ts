@@ -1,4 +1,4 @@
-import {projectExpertRealityMonths} from './expert-reality-projection.js';
+import {projectExpertReality,projectExpertRealityMonths} from './expert-reality-projection.js';
 import {projectRealityEventTiming,selectRealityHighlights} from './expert-reality-event-timing.js';
 import {isDeepStrictEqual} from 'node:util';
 import type {InterpretationClaim,EvidenceIndexEntry} from '../contracts/interpretation.js';
@@ -101,6 +101,7 @@ class Evidence {
  }
 }
 type Adapted={state:MeaningState;paragraphs:readonly string[];claimIds:readonly string[];sources:readonly string[];recordRefs:readonly string[];detail?:readonly ExpertReadingPanel[]};
+const pairSelectionHasDeclaration=(s:ExpertProductContext['track3'])=>!!s&&(!!s.pair||s.relationship!==undefined&&s.relationship!=='unspecified');
 const confirmed=(s:MeaningState)=>s==='established'||s==='limited'||s==='mixed';
 function track1(r:Track1Result,e:Evidence):Adapted{
  const state=aggregate(r.findings.map(f=>f.state));
@@ -168,6 +169,9 @@ export function runExpertProductReading(prepared:PreparedExpertReading,selection
  if(third.length){
   let pairSelection:Track3Selection={...context.track3,chapters:third};
   const comparison=base.originals.comparison;
+  // A request with neither a partner nor a relationship declaration is about
+  // the subject alone; an explicitly requested comparison still needs both charts.
+  if(!comparison&&!pairSelectionHasDeclaration(pairSelection)&&third.includes('romance.develop'))pairSelection={...pairSelection,mode:'singleChart'};
   if(comparison){
    const relation=comparison.relationshipContext;
    if(relation==='romantic_partner'||relation==='married_couple'){
@@ -211,13 +215,20 @@ export function runExpertProductReading(prepared:PreparedExpertReading,selection
   if(!upstreamClaimRefs.length)throw new Error('Independent product reading has no original evidence: '+id);
   const factRefs=sortedUnique(upstreamClaimRefs.flatMap(ref=>e.claims.get(ref)!.factRefs));
   const sourceRefs=sortedUnique([...a.sources,...upstreamClaimRefs.flatMap(ref=>e.claims.get(ref)!.sourceRefs)]);
-  const blocked=p.coverage==='withheld'||a.state==='withheld';
-  const state:MeaningState=blocked?'withheld':a.state;
-  const shownCoverage:ExpertReadingPanel['coverage']=blocked?'withheld':state==='established'&&approval.approval==='bounded'?'bounded':coverage(state);
-  const withinScope=!blocked&&(shownCoverage==='clear'||shownCoverage==='bounded')&&state==='established';
-  const limit='지원 범위 및 해석 한계: '+approval.limit;
-  const paragraphs=blocked?['이 주제는 이 명식과 기간만으로 방향을 짚을 수 없습니다.',limit]:withinScope&&p.paragraphs[0]?.startsWith('[결론] ')?[...p.paragraphs,limit]:[label[state]+'.',...a.paragraphs,limit];
   const meaning=base.meaningReviews.find(m=>m.chapterId===id);
+  const ownChartOnly=id==='romance.develop'&&!base.originals.comparison&&!pairSelectionHasDeclaration(context.track3);
+  const ownProjection=ownChartOnly?projectExpertReality(prepared,p,meaning):p;
+  // A specialist's lack of pair evidence does not erase a source-bound personal reading.
+  const independentPersonal=ownChartOnly&&a.state==='withheld'&&ownProjection!==p;
+  const blocked=p.coverage==='withheld'||a.state==='withheld'&&!independentPersonal;
+  const state:MeaningState=blocked?'withheld':independentPersonal?'limited':a.state;
+  const shownCoverage:ExpertReadingPanel['coverage']=blocked?'withheld':state==='established'&&approval.approval==='bounded'?'bounded':coverage(state);
+  const withinScope=!blocked&&confirmed(state);
+  const limit='지원 범위 및 해석 한계: '+approval.limit;
+  // The research result remains the canonical evidence. Only the product
+  // projection gets the editorial lead; its signed claim links to both sources.
+  const editorial=withinScope&&!base.originals.comparison?(ownChartOnly?ownProjection:projectExpertReality(prepared,p,meaning)):p;
+  const paragraphs=blocked?['이 주제는 이 명식과 기간만으로 방향을 짚을 수 없습니다.',limit]:editorial!==p?[...editorial.paragraphs,limit]:[label[state]+'.',...a.paragraphs,limit];
   const timedEvidence=!blocked&&confirmed(state)&&!base.originals.comparison&&meaning&&meaning.coverage!=='withheld';
   const timing=!timedEvidence?[]:selectRealityHighlights(projectRealityEventTiming(prepared,id.split('.')[0]!,meaning));
   // Carry the existing timing projection in the signed claim as data, never as model copy.

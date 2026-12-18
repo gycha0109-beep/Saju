@@ -27,11 +27,11 @@ const roleText:Record<string,string>={
 const upward=new Set(['formed','strengthened','recovered']);
 const downward=new Set(['limited','damaged','weakened','ended']);
 const koreanMonth=(s:string)=>{const d=new Date(Date.parse(s)+9*3600000);return d.getUTCFullYear()+'년 '+(d.getUTCMonth()+1)+'월';};
-const resultTags=['결론','왜','시기'] as const;
+const resultTags=['결론','왜','시기','행동','주의'] as const;
 /** Output-only projection. Rule meanings are traditional applications, not observed human events. */
 export function projectExpertReality(prepared:PreparedExpertReading,p:ExpertReadingPanel,review?:ChapterMeaningReview,mode:'singleChart'|'pair'='singleChart'):ExpertReadingPanel{
  const domain=p.id.split('.')[0]!,rule=rules[domain];
- if(!rule||mode==='pair'||!['bounded','clear'].includes(p.coverage)||!review||review.coverage==='withheld'||!p.claimIds.length)return p;
+ if(!rule||mode==='pair'||!['partial','bounded','clear'].includes(p.coverage)||!review||review.coverage==='withheld'||!p.claimIds.length)return p;
  const allowed=new Set(review?.claim.upstreamClaimRefs??p.claimIds);
  const paths=(review?.axes??[]).flatMap(a=>a.paths).filter(x=>x.claimIds.some(id=>allowed.has(id)));
  const c=prepared.person.chronology;
@@ -54,7 +54,7 @@ export function projectExpertReality(prepared:PreparedExpertReading,p:ExpertRead
  const timing=timingPicks.length?timingPicks.map(describeRealityTiming).join(' '):moments.length?moments.join('·')+'에 이 주제에 연결되는 작용이 바뀝니다.':watch.length?(prepared.person.period?.monthCount===watch.length?'요청한 기간 내내':watch.join('·')+'에는')+' 같은 제약을 점검할 단서가 있습니다.':c?'이 해에는 위 기준을 기간 전체에 적용하세요.':'특정 달보다 타고난 구조를 기준으로 봅니다.';
  const investOpposition=p.id==='wealth.invest'&&review?.edges.some(e=>e.confirmedPressure.length);
  const why=investOpposition?'돈을 굴릴 기회와 그만큼 준비해 둘 여유가 같은 방향으로 움직이지 않습니다. 들어오는 기회가 커도 감당할 자금까지 늘었다는 뜻은 아닙니다.':evidence.length?'이 명식에서는 '+evidence.join(', ')+'을 함께 보는 주제입니다.':p.id==='romance.develop'?'배우자와 관련해 보는 요소와 본인의 친밀한 관계 자리를 상대방의 마음과 별개로 풉니다.':'명식에서 직접 연결되는 부분만 쓰고 상황이 필요한 판단은 행동 제안으로 분리했습니다.';
- const text=[(grade==='thread'?'이 풀이에서는 ':'')+conclusion,why,timing+(uncertain?' 출생 시간에 따라 시기가 달라질 수 있습니다.':'')];
+ const text=[(grade==='thread'?'이 풀이에서는 ':'')+conclusion,why,timing+(uncertain?' 출생 시간에 따라 시기가 달라질 수 있습니다.':''),selected?.[1]??rule[3],rule[4]];
  return {...p,paragraphs:text.map((s,i)=>'['+resultTags[i]+'] '+s)};
 }
 

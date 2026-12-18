@@ -1,4 +1,3 @@
-import {projectExpertReality} from './expert-reality-projection.js';
 
 import type {BirthInput} from '../contracts/calculation.js';
 import type {InterpretationClaim,EvidenceIndexEntry} from '../contracts/interpretation.js';
@@ -237,8 +236,7 @@ export function runExpertReading(prepared:PreparedExpertReading,selection:Expert
      meaningReviews.push(review);bundle.claims.push(review.claim);bundle.index.push(review.index);
      // Use the chapter-specific synthesis as the lead interpretation, not a copied basic-domain paragraph.
      // Native evidence and original claims remain traceable in the structured result.
-     const presented=projectExpertReality(prepared,{...p,coverage:p.coverage==='withheld'||review.coverage==='withheld'?'withheld':review.coverage as PanelCoverage,paragraphs:p.coverage==='withheld'?p.paragraphs:review.paragraphs,claimIds:[review.claim.claimId]},review,comparison?'pair':'singleChart');
-      return {...presented,support:s.support,
+     return {...p,coverage:p.coverage==='withheld'||review.coverage==='withheld'?'withheld':review.coverage as PanelCoverage,paragraphs:p.coverage==='withheld'?p.paragraphs:review.paragraphs,support:s.support,
        claimIds:sortedUnique([...p.claimIds,review.claim.claimId]),sourceRefs:sortedUnique([...p.sourceRefs,...review.claim.sourceRefs]),
        detail:[...(p.detail??[]),{id:s.id+'.native',title:'기존 독립 챕터의 적용 조건 및 상세 근거',paragraphs:p.paragraphs,claimIds:p.claimIds,sourceRefs:p.sourceRefs,coverage:p.coverage},...additions]};
    }
@@ -280,15 +278,13 @@ export function runExpertReading(prepared:PreparedExpertReading,selection:Expert
    emit('school',academicStars.school,academicStars.school.hits.flatMap(h=>h.claimIds),[academicStars.school.sourceId]);
  }
  const shinsal=selection.includeShinsal?{id:'shinsal',title:'신살 · 문헌 한정 연구',paragraphs:['역마·화개는 원국 조건과 연결한 보조 관찰, 함지·문창·학당은 계산 후보에 한정합니다. 기존 원국 판정이나 공식 권한을 변경하지 않습니다.',...context.researchShinsal.paragraphs,...context.xianchiWitness.paragraphs,...(academicStars?.paragraphs??[])],claimIds:sortedUnique([...context.researchShinsal.rules.map(r=>r.claim.claimId),context.xianchiWitness.claim.claimId,...starClaims.map(c=>c.claimId)]),sourceRefs:sortedUnique([...context.researchShinsal.rules.flatMap(r=>r.claim.sourceRefs),...context.xianchiWitness.claim.sourceRefs,...(academicStars?.wenchang.map(w=>w.sourceId)??[]),...(academicStars?[academicStars.school.sourceId]:[])]),coverage:'partial' as const}:undefined;
- const present=(p:ExpertReadingPanel)=>p.paragraphs[0]?.startsWith('[결론] ')?p:projectExpertReality(prepared,p,undefined,comparison?'pair':'singleChart');
- const shownDomains=domains.map(present),shownChapters=chapters.map(present);
- const panels=[...(natal?[natal]:[]),...shownDomains,...shownChapters,...(shinsal?[shinsal]:[]),...(comparison?[comparisonPanel(comparison,'compatibility')]:[])];
+ const panels=[...(natal?[natal]:[]),...domains,...chapters,...(shinsal?[shinsal]:[]),...(comparison?[comparisonPanel(comparison,'compatibility')]:[])];
  const claims=new Map(bundle.claims.map(c=>[c.claimId,c])),index=new Map(bundle.index.map(e=>[e.claimId,e]));
  const panelIds=(p:ExpertReadingPanel):string[]=>[...p.claimIds,...(p.detail??[]).flatMap(panelIds)];
  const referenced=sortedUnique(panels.flatMap(panelIds));
  const unresolved=referenced.filter(id=>!claims.has(id)||!index.has(id));
  if(unresolved.length)throw new Error('Integrated panel evidence missing: '+unresolved.join(','));
- const result:ExpertIntegratedReading={version:'expert-reading-integration-v1' as const,personRef:person.personRef,snapshotId:snapshot.snapshotId,calculationHash:snapshot.calculationHash,domains:shownDomains,chapters:shownChapters,natal,shinsal,panels,
+ const result:ExpertIntegratedReading={version:'expert-reading-integration-v1' as const,personRef:person.personRef,snapshotId:snapshot.snapshotId,calculationHash:snapshot.calculationHash,domains,chapters,natal,shinsal,panels,
    originals:{seven,health,academic,comparison,academicStars},meaningReviews,reunionBoundary,evidenceCatalog:[...claims.values()],evidenceIndex:[...index.values()],
    researchOnly:true as const,productReleaseAuthorized:false as const,maySell:false as const,compatibilityEvidenceSeparated:true as const};
  legacyOwners.set(result,prepared);
