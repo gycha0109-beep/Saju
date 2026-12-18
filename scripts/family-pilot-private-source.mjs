@@ -1,4 +1,5 @@
 import {createServer} from 'node:http';
+import {memberZeroAudience} from './pilot-runtime/member-zero-authority.mjs';
 import {Readable} from 'node:stream';
 import {createHash} from 'node:crypto';
 import {readFileSync,readdirSync,mkdtempSync,rmSync,realpathSync} from 'node:fs';
@@ -44,11 +45,15 @@ async function createPrivateSourceServer(ports){
     ![attest,approveOneRelease,verifyIssuer,readAuthorizedBirth,reserveBuild].every(x=>typeof x==='function'))
    throw Error('SOURCE_CONFIG');
  const reconstruct=await loadPinnedProjection();
- const prove=createFamilyPilotEngineProofProducerV1(config);
+ const readAuthority=ports.readOrderAuthority;
+ const prove=readAuthority?null:createFamilyPilotEngineProofProducerV1(config);
  const handle=createProductionFamilyPilotSourceHandlerV1({
   verifyIssuer,readAuthorizedBirth,reserveBuild,nowMs:Date.now,
   async buildAndProve(q,wire){
    const {lease}=q;
+   const order=readAuthority?await readAuthority(lease):null;
+   if(readAuthority&&!order)return null;
+   const proofWriter=order?createFamilyPilotEngineProofProducerV1({...config,releaseRef:order.releaseRef}):prove;
    const {nativeSourceHash,chapterProvenance,chapterEvidenceHash,preparedSourceBytes}=reconstruct(q);
     // Independent authority must independently reconstruct and approve these
     // digests. No native signing key or generic signing API belongs here.
@@ -56,13 +61,17 @@ async function createPrivateSourceServer(ports){
      bindingHash:familyPilotProofDigestV1(lease),chapterEvidenceHash,nativeSourceHash,
      preparedSourceHash:sha(preparedSourceBytes)}),wire);
     if(productionNativeAttestation?.payload?.nativeSourceHash!==nativeSourceHash)return null;
-    const engineProof=await prove({lease,preparedSourceBytes,chapterProvenance,productionNativeAttestation});
+    if(readAuthority&&(await readAuthority(lease))?.releaseRef!==order?.releaseRef)return null;
+    const engineProof=await proofWriter({lease,preparedSourceBytes,chapterProvenance,productionNativeAttestation});
     return engineProof?{engineProof,preparedSourceBytes}:null;
 
   },
   async approveOneRelease(args){
+   const order=readAuthority?await readAuthority(args.lease):null;
+   if(readAuthority&&!order)return null;
+   const effectiveTrust=order?{...trust,releaseRef:order.releaseRef}:trust;
    const releaseProof=await approveOneRelease({...args,preparedSourceBytes:Buffer.from(args.preparedSourceBytes)});
-   return verifyFamilyPilotPreparedSourceV1({...args,trust,releaseProof,nowMs:Date.now()})?.amountKrw===0?releaseProof:null;
+   return verifyFamilyPilotPreparedSourceV1({...args,trust:effectiveTrust,releaseProof,nowMs:Date.now()})?.amountKrw===0?releaseProof:null;
   }
  });
  let busy=false;
@@ -85,14 +94,18 @@ async function createPrivateSourceServer(ports){
 // Production composition is deliberately closed until separately reviewed public
 // fingerprints exist. Never permit a runtime flag to promote local test keys.
 const approved=new Set(['d755d2651be737827effbf778693b94490f4fab2eaae7b5a1ab219bcc1ab4305.d6e1c325ef17c593bcf06fc64f7d99a9a5eca96abf699955170ddea9c6fd19f6.e369927d51f7a0d2b26dd39df8e1c9579b6f546cf2cb8285793d3f5055b5f725']);
+// Live public authority is intentionally empty until the new purpose-scoped
+// keys are registered and this allowlist is separately reviewed.
+const approvedMemberZero=new Set();
 export function assertAuthorities(ports){
  const fingerprint=k=>sha(k.export({format:'der',type:'spki'}));
  const id=[ports.config.native.verificationKey,ports.trust.engine.verificationKey,
   ports.trust.release.verificationKey].map(fingerprint).join('.');
- if(new Set(id.split('.')).size!==3||!approved.has(id))throw Error('UNAPPROVED_PILOT_AUTHORITIES');
+ if(new Set(id.split('.')).size!==3||!(ports.trust.audience===memberZeroAudience?approvedMemberZero:approved).has(id))throw Error('UNAPPROVED_PILOT_AUTHORITIES');
 }
 export function productionServer(ports){
  assertAuthorities(ports);
+ if((ports.trust.audience===memberZeroAudience)!==(typeof ports.readOrderAuthority==='function'))throw Error('SOURCE_SCOPE');
  return createPrivateSourceServer(ports);
 }
 
