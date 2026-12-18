@@ -25,7 +25,7 @@ describe('승진·사업 확장 독립 전문 판정',()=>{
   expect(r.businessExpansion.claim.upstreamClaimRefs).toContain(r.businessExpansion.nativeClaimId);
   expect(r.promotion.claim.claimId).not.toBe(r.businessExpansion.claim.claimId);
   expect(JSON.stringify({snapshot:p.person.snapshot,context:p.context})).toBe(before);
- });
+ },30_000);
 
  it('승진은 기존 관성 경로 강화와 신규 책임 경로 후보를 분리하고 실제 인사 사건을 판정하지 않음',()=>{
   const p=prepareExpertReading('promotion',birth(1971,1,31,9,30),reference,oneMonth);

@@ -31,3 +31,18 @@ it('passes officer and orthodox wealth clashes, output combinations, break and h
  for(const kind of ['harm','break'] as const)expect(keepEditorialContact(kind,[],[])).toBe(true);
  expect(keepEditorialContact('clash',['비견'],['정인'])).toBe(false);
 });
+
+it('keeps confirmed details even in a partial panel and produces a complete editorial outline without mutating the source',async()=>{
+ const {projectExpertReality}=await import('../src/reading/expert-reality-projection.js');
+ type Inputs=Parameters<typeof projectExpertReality>;
+ const panel={id:'wealth.invest',title:'투자',coverage:'partial' as const,claimIds:['review'],sourceRefs:[],paragraphs:['보존할 원래 근거']};
+ const prepared={person:{birth:{time:{known:false}},assessment:{scenarios:[]}}} as unknown as Inputs[0];
+ const review={coverage:'partial',claim:{upstreamClaimRefs:['source']},axes:[{paths:[{claimIds:['source'],active:true,tenGod:'정재'}],records:[],changes:[],pendingRecords:[]}],edges:[]} as unknown as NonNullable<Inputs[2]>;
+ const result=projectExpertReality(prepared,panel,review);
+ expect(result.paragraphs.map(p=>p.match(/^\[([^\]]+)\]/u)?.[1])).toEqual(['결론','왜','시기','행동','주의']);
+ expect(result.paragraphs[1]).toContain('쌓고 관리하는 자원');
+ expect(panel.paragraphs).toEqual(['보존할 원래 근거']);
+ expect(result.claimIds).toEqual(panel.claimIds);
+ expect(projectExpertReality(prepared,panel,review,'pair')).toBe(panel);
+ expect(projectExpertReality(prepared,{...panel,coverage:'withheld'},review).paragraphs).toEqual(panel.paragraphs);
+});

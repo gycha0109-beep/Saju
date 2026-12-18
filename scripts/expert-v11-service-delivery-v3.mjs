@@ -232,6 +232,9 @@ function openInternal(receipt,q,t,a,read){
  const directory=store.logical(p.directoryRoot),index=store.index(p.indexRoot);
  check(directory.archiveHash===p.nativeGraphHash&&directory.engineVersion===t.engineVersion&&directory.chapters.map(c=>c.id).join('|')===q.chapters.join('|')&&directory.charts.length===(q.target?2:1)&&directory.charts.every((c,i)=>c.personRef===(i?q.target:q.subject).personRef&&c.birthRevisionId===(i?q.target:q.subject).birthRevisionId&&c.role===(i?'target':'subject')&&c.referenceDateTime===q.referenceDateTime)&&directory.relationshipContext===(q.target?.relationshipContext??null)&&directory.constraints.researchOnly===true&&directory.constraints.officialIssueAuthorized===false&&directory.constraints.productReleaseAuthorized===false&&directory.constraints.maySell===false&&directory.constraints.mayGenerateNewMeaning===false,'DIRECTORY_SCOPE_MISMATCH');
  function packet(h){check(index.has(h),'UNAUTHORIZED_LOGICAL_PACKET');const v=store.logical(index.get(h));check(digest(v)===h,'LOGICAL_HASH_MISMATCH');return v}
+ return {...makeScopedNativeReader(directory,packet,q),store,directory,index};
+}
+function makeScopedNativeReader(directory,packet,q){
  const reader=createPacketReader(directory,packet);
  const allowed=new Map();
  function allowedRef(chapterId,ref){if(!allowed.has(chapterId))allowed.set(chapterId,new Set(selectedRefs(reader,chapterId).map(digest)));check(allowed.get(chapterId).has(digest(ref)),'FIELD_OUTSIDE_SELECTED_CHAPTER')}
@@ -256,7 +259,51 @@ function openInternal(receipt,q,t,a,read){
   return {...s,frames,primaryFrames:primary,parentFrames:parents,fullCoverage,series:seriesValue};
  })};
 }
- return {store,directory,index,reader,allowedRef,publicReader:{selectChapter,resolveMetadata,periodFrames}};
+ return {reader,allowedRef,publicReader:{selectChapter,resolveMetadata,periodFrames}};
+}
+/** Private native projection from an admitted single account request. This does
+ * not use the isolated receipt generator or issue/relabel a commercial product.
+ * The caller owns prior workload/lease admission, pinned commit review and
+ * cleanup of this fresh 0700 temp directory. Nothing here signs or releases. */
+export function buildFamilyPilotNativeSourceViewV1(admitted,directory){
+ check(admitted&&admitted.lease&&admitted.period?.monthCount===12&&
+  admitted.subject?.personRef===admitted.lease.subjectId&&
+  admitted.subject.birthRevisionId===admitted.lease.birthRevisionId&&
+  /^[a-f0-9]{64}$/.test(admitted.lease.sourceRequestHash)&&
+  admitted.domains?.length===1&&typeof directory==='string'&&directory.length>0,
+  'FAMILY_PILOT_NATIVE_SCOPE');
+ const chapterOrder={
+  'wealth.base':['wealth.acquire','wealth.accumulate','wealth.manage','wealth.invest'],
+  'business.base':['business.aptitude','business.start','business.manage','business.partner','business.expand'],
+  'romance.base':['romance.new','romance.develop'],
+ };
+ const kind=admitted.lease.productId;
+ check(Object.hasOwn(chapterOrder,kind)&&admitted.domains[0]===kind.split('.')[0]&&
+    digest(admitted.chapters)===digest(chapterOrder[kind]),'FAMILY_PILOT_NATIVE_CHAPTERS');
+ const q={requestId:admitted.lease.readingId,referenceDateTime:admitted.referenceDateTime,
+  period:admitted.period,subject:admitted.subject,domains:admitted.domains,chapters:admitted.chapters};
+ const archivePath=join(directory,'native');
+ const source=executeUnsignedExpertSource(q,{archiveEncoder:v=>encodeStoredArchive(v,archivePath,()=>{}),serviceDetails:true});
+ check(verifySourceStructure(source.readerSource,q),'FAMILY_PILOT_NATIVE_GRAPH');
+ const opened=openPagedNativeGraph(source.raw,source.raw.manifest.sha256);
+ const packets=new DiskPacketMap(join(directory,'packets'),{create:true});
+ const built=buildDelivery(source,{packetMap:packets,nativeGraph:opened.graph,archiveDigest:opened.hash});
+ packets.seal();
+ const store=openTransport(h=>packets.get(h));
+ const dir=store.logical(built.directoryRoot),index=store.index(built.indexRoot);
+ check(dir.archiveHash===opened.hash&&dir.engineVersion===source.engineVersion&&
+  dir.charts.length===1&&dir.charts[0].personRef===q.subject.personRef&&
+  dir.charts[0].birthRevisionId===q.subject.birthRevisionId&&dir.charts[0].referenceDateTime===q.referenceDateTime&&
+  digest(dir.chapters.map(x=>x.id))===digest(q.chapters),'FAMILY_PILOT_NATIVE_BINDING');
+ const read=h=>{check(index.has(h),'FAMILY_PILOT_NATIVE_FIELD');const v=store.logical(index.get(h));check(digest(v)===h,'FAMILY_PILOT_NATIVE_HASH');return v};
+ const r=makeScopedNativeReader(dir,read,q);
+ const frames=r.publicReader.periodFrames('subject');
+ check(frames.scenarios.length>0&&frames.scenarios.every(x=>x.fullCoverage),'FAMILY_PILOT_NATIVE_TIMING');
+ const chapterProvenance=q.chapters.map(chapterId=>({chapterId,nativeEvidenceHash:dir.chapters.find(x=>x.id===chapterId).hash}));
+ const reader={...r.publicReader,resolve(chapterId,ref){
+  r.allowedRef(chapterId,ref);return {metadata:r.reader.resolveMetadata(ref),value:opened.graph.decode(graphFieldToken(opened.graph,ref))};
+ }};
+ return {nativeSourceHash:opened.hash,engineVersion:source.engineVersion,chapterProvenance,reader};
 }
 export function openServiceDeliveryReader(receipt,q,t,a,read){return openInternal(receipt,q,t,a,read).publicReader}
 export function openStoredServiceDelivery(directory){const receipt=JSON.parse(readFileSync(join(directory,'receipt.json'),'utf8'));return {receipt,packets:new DiskPacketMap(join(directory,'packets'))}}
