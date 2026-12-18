@@ -11,7 +11,7 @@ async function main(){
  const check=process.argv[2]==='--check';
  requireSafe(check||process.argv[2]==='--serve');
  const root='/var/run/pilot/';
- const policy=JSON.parse(readFileSync(root+'policy.json','utf8'));
+ const policy=JSON.parse(readFileSync(root+'policy/config.json','utf8'));
  const {mode,caller,origin,product,subjectDigest,releaseRef,audience,db}=policy;
  requireSafe(['native','source','release'].includes(mode)&&
   ['wealth.base','business.base','romance.base'].includes(product)&&/^[a-f0-9]{64}$/.test(subjectDigest)&&
@@ -31,12 +31,12 @@ async function main(){
   requireSafe(new Set(group).size===3&&[...group,releaseRef,audience].every(v=>typeof v==='string'&&/^[A-Za-z0-9][A-Za-z0-9._:/-]{0,127}$/.test(v)));
  }
  const trust={engine,release,engineCommit,engineVersion,releaseRef,audience};
- const key=createPrivateKey(readFileSync(root+'signing.pem'));
+ const key=createPrivateKey(readFileSync(root+'signer/signing.pem'));
  const own=mode==='source'?engine:mode==='release'?release:native;
  requireSafe(key.asymmetricKeyType==='ed25519'&&createPublicKey(key).equals(own.verificationKey));
  assertAuthorities({config:{native},trust});
  if(mode!=='release')process.chdir(fileURLToPath(new URL('../../../myeongha-pilot-3460/',import.meta.url)));
- const pool=await connect(mode,{...db,password:readFileSync(root+'db-password','utf8')});
+ const pool=await connect(mode,{...db,password:readFileSync(root+'database/password','utf8')});
  try{
   const sql=database(pool);
   function authorized(l){

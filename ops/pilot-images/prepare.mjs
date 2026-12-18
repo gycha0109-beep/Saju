@@ -28,4 +28,8 @@ const db='scripts/pilot-runtime/database.mjs';
 const dbSource=readFileSync(db,'utf8').replaceAll('\r\n','\n');
 if(createHash('sha256').update(dbSource).digest('hex')!=='2a98269c686f2ef07147d9720bcadc95331ae1ac5996099f6d1a568c84903aa1')throw Error('DB_ADAPTER_PIN');
 writeFileSync(join(ctx,'adapter',db),dbSource);
+const main='scripts/pilot-runtime/main.mjs';
+const mainSource=readFileSync(main,'utf8').replaceAll('\r\n','\n');
+if(createHash('sha256').update(mainSource).digest('hex')!=='cca27b4e3e94d49308654d8a2b752e1e930d1b5dd4e340745ad501deb4aa2c0c')throw Error('CLOUD_RUN_MOUNT_ADAPTER_PIN');
+writeFileSync(join(ctx,'adapter',main),mainSource);
 console.log(ctx);
