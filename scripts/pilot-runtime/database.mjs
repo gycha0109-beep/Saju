@@ -55,7 +55,10 @@ export async function preflight(db,mode,role){
 }
 export async function connect(mode,{host,user,password,database:name}){
  requireSafe(/^[a-z0-9.-]+\.[a-z]+$/.test(host)&&/^[a-z][a-z0-9_]+$/.test(user)&&name&&password);
- const db=new Pool({host,user,database:name,password,port:5432,ssl:{rejectUnauthorized:true},max:1,
+ const pooled=host==='aws-0-ap-southeast-1.pooler.supabase.com';
+ if(host.endsWith('.pooler.supabase.com'))requireSafe(pooled);
+ const loginUser=pooled?user+'.cnsfpcdiyofqvhpcegfc':user;
+ const db=new Pool({host,user:loginUser,database:name,password,port:5432,ssl:{rejectUnauthorized:true},max:1,
   connectionTimeoutMillis:5000,statement_timeout:5000,query_timeout:7000,application_name:'pilot-'+mode});
  db.on('error',()=>{process.exitCode=1});
  try{await preflight(db,mode,user);return db}catch{await db.end();throw Error('DATABASE_NOT_READY')}

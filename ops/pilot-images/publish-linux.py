@@ -3,7 +3,7 @@
 import json, re, subprocess
 
 BASE = "asia-southeast1-docker.pkg.dev/myeongha/myeongha"
-TAG = "linux-signer-v1"
+TAG = "linux-pooler-v1"
 DIGEST = re.compile(r"^sha256:[a-f0-9]{64}$")
 
 def run(*args):

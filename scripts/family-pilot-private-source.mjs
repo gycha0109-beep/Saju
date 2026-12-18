@@ -11,7 +11,7 @@ import {createFamilyPilotEngineProofProducerV1,familyPilotNativeChapterEvidenceD
 import {familyPilotProofDigestV1,verifyFamilyPilotPreparedSourceV1} from '../dist/production/family-pilot-prepared-source-proof-v1.js';
 
 export const engineCommit='d4b0c449046cad42d1b4b68688f523efd8fe2719';
-export const editorialCommit='1916c97dbac81d01f1e82c25ccacb3edcbcedd31';
+export const editorialCommit='1a85aa8b29df60399a91d2af65160994d55d50bc';
 export const engineVersion='expert-v11-product-integration.1';
 const sha=b=>createHash('sha256').update(b).digest('hex');
 function pinned(root,commit){
