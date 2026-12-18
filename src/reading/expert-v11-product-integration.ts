@@ -222,7 +222,9 @@ export function runExpertProductReading(prepared:PreparedExpertReading,selection
   const independentPersonal=ownChartOnly&&a.state==='withheld'&&ownProjection!==p;
   const blocked=p.coverage==='withheld'||a.state==='withheld'&&!independentPersonal;
   const state:MeaningState=blocked?'withheld':independentPersonal?'limited':a.state;
-  const shownCoverage:ExpertReadingPanel['coverage']=blocked?'withheld':state==='established'&&approval.approval==='bounded'?'bounded':coverage(state);
+  // Approval scope and the strength of a verified finding are independent.
+  // Keep the approval and its limits in the signed value without downgrading evidence.
+  const shownCoverage:ExpertReadingPanel['coverage']=coverage(state);
   const withinScope=!blocked&&confirmed(state);
   const limit='지원 범위 및 해석 한계: '+approval.limit;
   // The research result remains the canonical evidence. Only the product
