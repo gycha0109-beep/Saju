@@ -22,9 +22,9 @@ jobs:
       GCP_DEPLOYER_SERVICE_ACCOUNT: ${{ vars.GCP_DEPLOYER_SERVICE_ACCOUNT }}
       GCP_ARTIFACT_REGISTRY_REPOSITORY: ${{ vars.GCP_ARTIFACT_REGISTRY_REPOSITORY }}
       GCP_REGION: asia-southeast1
-      PILOT_ADAPTER: 1992d6971b48741e015d24efaf6dd652c7753bc3
+      PILOT_ADAPTER: 9b89ec888c8953858bef5ab794511f2449d02627
       PILOT_ENGINE: d4b0c449046cad42d1b4b68688f523efd8fe2719
-      PILOT_APP: 1916c97dbac81d01f1e82c25ccacb3edcbcedd31
+      PILOT_APP: 1a85aa8b29df60399a91d2af65160994d55d50bc
     steps:
       - name: Check registry scope
         shell: bash
@@ -36,7 +36,7 @@ jobs:
           test -n "$GCP_DEPLOYER_SERVICE_ACCOUNT"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: 1992d6971b48741e015d24efaf6dd652c7753bc3
+          ref: 9b89ec888c8953858bef5ab794511f2449d02627
           fetch-depth: 0
           persist-credentials: false
           path: adapter
@@ -49,7 +49,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: gycha0109-beep/MyeongHa
-          ref: 1916c97dbac81d01f1e82c25ccacb3edcbcedd31
+          ref: 1a85aa8b29df60399a91d2af65160994d55d50bc
           fetch-depth: 1
           persist-credentials: false
           path: myeongha-pilot-3460
