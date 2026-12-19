@@ -1,0 +1,64 @@
+name: Publish exact ordinary-member issuer images
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: myeongha-existing-registry-member-zero
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'gycha0109-beep/Saju' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    environment: production-saju
+    env:
+      GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+      GCP_ARTIFACT_REGISTRY_REPOSITORY: ${{ vars.GCP_ARTIFACT_REGISTRY_REPOSITORY }}
+      ADAPTER: d7016ecd18e90298a1290db4b3f11bb689906479
+      APP: a94ffcf55b52fe3087db19a3a6a3de7ce2902369
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: d7016ecd18e90298a1290db4b3f11bb689906479
+          path: engine
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: gycha0109-beep/MyeongHa
+          ref: a94ffcf55b52fe3087db19a3a6a3de7ce2902369
+          path: app
+          persist-credentials: false
+      - name: Verify source and build the ordinary member app image
+        run: |
+          set -euo pipefail
+          test "$GCP_PROJECT_ID/$GCP_ARTIFACT_REGISTRY_REPOSITORY" = myeongha/myeongha
+          test "$(git -C engine rev-parse HEAD)" = "$ADAPTER"
+          test "$(git -C app rev-parse HEAD)" = "$APP"
+          node --test engine/scripts/pilot-runtime/member-zero-authority.test.mjs
+          docker build --platform linux/amd64 --file app/ops/member-zero-issuer/Dockerfile --tag local/member-zero-issuer:exact app
+          mkdir -p "$RUNNER_TEMP/member-zero-context/adapter"
+          git -C engine archive "$ADAPTER" | tar -x -C "$RUNNER_TEMP/member-zero-context/adapter"
+      - name: Use existing Google registry writer
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093
+        with:
+          project_id: ${{ env.GCP_PROJECT_ID }}
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOYER_SERVICE_ACCOUNT }}
+      - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db
+        with:
+          project_id: ${{ env.GCP_PROJECT_ID }}
+          version: '583.0.0'
+      - name: Build and publish two immutable candidates; do not deploy
+        run: |
+          set -euo pipefail
+          export DOCKER_CONFIG="$(mktemp -d)"
+          trap 'rm -rf -- "$DOCKER_CONFIG"' EXIT
+          gcloud auth configure-docker asia-southeast1-docker.pkg.dev --quiet
+          docker build --platform linux/amd64 --file engine/ops/pilot-images/Dockerfile.member-zero-verified-base --tag local/member-zero-worker:exact "$RUNNER_TEMP/member-zero-context"
+          for role in issuer worker; do
+            target="asia-southeast1-docker.pkg.dev/myeongha/myeongha/family-pilot-$role:member-zero-${APP:0:8}-${ADAPTER:0:8}"
+            docker tag "local/member-zero-$role:exact" "$target"
+            docker push "$target"
+          done
