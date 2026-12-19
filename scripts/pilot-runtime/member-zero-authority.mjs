@@ -3,9 +3,9 @@ const products=new Set(['wealth.base','business.base','romance.base']);
 const sha=/^[0-9a-f]{64}$/u;
 export const memberZeroAudience='myeongha-member-zero-live-v1';
 export const memberZeroRoles=Object.freeze({
- source:'myeongha_member_zero_source_v1',
- native:'myeongha_member_zero_native_v1',
- release:'myeongha_member_zero_release_v1',
+ source:'myeongha_family_pilot_source_v1',
+ native:'myeongha_family_pilot_native_v1',
+ release:'myeongha_family_pilot_release_v1',
 });
 export const memberZeroScope='explicit-member-zero-order-v1';
 

@@ -1,7 +1,8 @@
 # Saju: source authority for ordinary 0 KRW orders
 
-This candidate does not promote the previous single-member QA key or loosen
-its account pin. The new audience is `myeongha-member-zero-live-v1`. Source,
+The updated runtime reuses the existing Cloud Run services and their existing
+DB logins. It checks a signed-in member's exact database order instead of
+using a fixed QA-user policy for this path. The new audience is `myeongha-member-zero-live-v1`. Source,
 native verifier and release roles must independently query the active
 reservation with the same subject, reading, attempt, birth revision and
 product. Only the database's release reference is trusted; each request's
@@ -20,8 +21,7 @@ issuer image does not process ordinary orders. This build generates no keys,
 registers no image and deploys nothing.
 
 Live starts remain refused. Add the independently reviewed production public
-fingerprints for this audience, give each purpose-specific DB principal only
-its mode's expected routines, use the independently scoped workload identities
-for each role, and verify TLS, identity, expired/mismatched attempts and no
+fingerprints for this audience, give each existing DB principal only its mode's expected routines, retain its
+existing workload identity, and verify TLS, identity, expired/mismatched attempts and no
 duplicate release. Production app checkout, funding and paid dispatch are
 outside this engine candidate. See the corresponding MyeongHa checkout PR.
