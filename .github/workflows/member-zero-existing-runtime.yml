@@ -1,0 +1,77 @@
+name: Update existing ordinary-member issuer runtime
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/member-zero-existing-runtime.yml']
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: member-zero-existing-runtime
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.repository == 'gycha0109-beep/Saju' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    environment: production-saju
+    timeout-minutes: 15
+    env:
+      PROJECT: myeongha
+      REGION: asia-southeast1
+      WORKER_IMAGE: asia-southeast1-docker.pkg.dev/myeongha/myeongha/family-pilot-worker@sha256:2d1ec1e2038d5375faded15a2a93f7cc845e89c8ae990550eeb8625ac7ed419d
+      ISSUER_IMAGE: asia-southeast1-docker.pkg.dev/myeongha/myeongha/family-pilot-issuer@sha256:d40b84f9d87aec7f691a59c85c5bf5bdd06b21a5be4390efe8883f55ea366046
+    steps:
+      - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093
+        with:
+          project_id: ${{ env.PROJECT }}
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOYER_SERVICE_ACCOUNT }}
+      - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db
+        with:
+          project_id: ${{ env.PROJECT }}
+          version: '583.0.0'
+      - name: Inspect and update existing Cloud Run resources
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir="$(mktemp -d)"
+          trap 'rm -rf "$dir"' EXIT
+          job=myeongha-family-pilot-issuer
+          for mode in native release source; do
+            name="myeongha-family-pilot-$mode"
+            gcloud run services describe "$name" --project "$PROJECT" --region "$REGION" --format=json > "$dir/$mode.json"
+            jq '{name:.metadata.name,revision:.status.latestReadyRevisionName,image:.spec.template.spec.containers[0].image,envNames:[.spec.template.spec.containers[0].env[]?.name],volumePaths:[.spec.template.spec.containers[0].volumeMounts[]?.mountPath],volumeRefs:[.spec.template.spec.volumes[]?|{name,secret:.secret.secretName}],serviceAccount:.spec.template.spec.serviceAccountName}' "$dir/$mode.json"
+          done
+          gcloud run jobs describe "$job" --project "$PROJECT" --region "$REGION" --format=json > "$dir/job.json"
+          jq '{name:.metadata.name,container:(.spec.template.spec.template.spec.containers[0]|{image,envNames:[.env[]?.name],volumePaths:[.volumeMounts[]?.mountPath]}),volumeRefs:[.spec.template.spec.template.spec.volumes[]?|{name,secret:.secret.secretName}],serviceAccount:.spec.template.spec.template.spec.serviceAccountName}' "$dir/job.json"
+          # Do not replace the old issuer with an image that cannot start.
+          python3 - "$dir/job.json" <<'PY'
+          import json,sys
+          j=json.load(open(sys.argv[1]))
+          c=j['spec']['template']['spec']['template']['spec']['containers'][0]
+          e={x['name']:x for x in c.get('env',[])}
+          keys='SOURCE_URL ENGINE_COMMIT ENGINE_VERSION ENGINE_ISSUER ENGINE_KEY_ID ENGINE_PUBLIC_KEY RELEASE_ISSUER RELEASE_KEY_ID RELEASE_PUBLIC_KEY ARTIFACT_KEY ARTIFACT_KEY_ID MODEL_KEY DB_HOST DB_NAME DB_PASSWORD'.split()
+          missing=['MYEONGHA_MEMBER_ZERO_'+k for k in keys if 'MYEONGHA_MEMBER_ZERO_'+k not in e]
+          if missing:
+              print('Missing issuer configuration names: '+','.join(missing))
+              sys.exit(1)
+          PY
+          # Validate existing source policies privately. No key or policy values enter logs.
+          for mode in native release source; do
+            file="$dir/$mode.json"
+            secret="$(jq -r '.spec.template.spec as $s|($s.containers[0].volumeMounts[]|select(.mountPath=="/var/run/pilot/policy")|.name) as $n|$s.volumes[]|select(.name==$n)|.secret.secretName' "$file")"
+            version="$(jq -r '.spec.template.spec as $s|($s.containers[0].volumeMounts[]|select(.mountPath=="/var/run/pilot/policy")|.name) as $n|$s.volumes[]|select(.name==$n)|.secret.items[]|select(.path=="config.json")|.key' "$file")"
+            test -n "$secret" && test -n "$version"
+            gcloud secrets versions access "$version" --secret "$secret" --project "$PROJECT" > "$dir/policy-$mode.json"
+            jq -e --arg mode "$mode" '.scope=="explicit-member-zero-order-v1" and .audience=="myeongha-member-zero-live-v1" and .mode==$mode and (has("subjectDigest")|not) and (has("product")|not) and (has("releaseRef")|not)' "$dir/policy-$mode.json" >/dev/null
+          done
+          # Candidate revisions receive no public traffic until every service is ready.
+          for mode in native release source; do
+            gcloud run deploy "myeongha-family-pilot-$mode" --project "$PROJECT" --region "$REGION" --image "$WORKER_IMAGE" --no-traffic --tag member-zero-ready --quiet
+          done
+          gcloud run jobs update "$job" --project "$PROJECT" --region "$REGION" --image "$ISSUER_IMAGE" --update-env-vars MYEONGHA_MEMBER_ZERO_ISSUER_MODE=private-ordinary-checkout-v1 --tasks 1 --parallelism 1 --max-retries 0 --quiet
+          for mode in native release source; do
+            gcloud run services update-traffic "myeongha-family-pilot-$mode" --project "$PROJECT" --region "$REGION" --to-tags member-zero-ready=100 --quiet
+          done
+          echo "EXISTING_RUNTIME_UPDATED"
