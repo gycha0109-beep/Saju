@@ -94,9 +94,8 @@ async function createPrivateSourceServer(ports){
 // Production composition is deliberately closed until separately reviewed public
 // fingerprints exist. Never permit a runtime flag to promote local test keys.
 const approved=new Set(['d755d2651be737827effbf778693b94490f4fab2eaae7b5a1ab219bcc1ab4305.d6e1c325ef17c593bcf06fc64f7d99a9a5eca96abf699955170ddea9c6fd19f6.e369927d51f7a0d2b26dd39df8e1c9579b6f546cf2cb8285793d3f5055b5f725']);
-// Live public authority is intentionally empty until the new purpose-scoped
-// keys are registered and this allowlist is separately reviewed.
-const approvedMemberZero=new Set();
+// Exact purpose-scoped public fingerprints registered for ordinary member issuance.
+const approvedMemberZero=new Set(['be17bc94ffbfc049a84d1853be2f090b9a009a860f7c6bf9c4c7b1b0ad73be86.411e8703ba593ff661145d960f737eb79443d5b5b599feb6d7a2812ca4b5371f.1637a29a1fd8cc45707d2becc100c89b307ec288540dd1f98e4bb9db578bfbca']);
 export function assertAuthorities(ports){
  const fingerprint=k=>sha(k.export({format:'der',type:'spki'}));
  const id=[ports.config.native.verificationKey,ports.trust.engine.verificationKey,
