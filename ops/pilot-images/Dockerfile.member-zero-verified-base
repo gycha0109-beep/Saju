@@ -1,0 +1,10 @@
+FROM node:24.14.0-bookworm-slim@sha256:d8e448a56fc63242f70026718378bd4b00f8c82e78d20eefb199224a4d8e33d8 AS adapter
+WORKDIR /app
+COPY adapter/ ./
+RUN npm ci --ignore-scripts --no-audit --no-fund && npm run build && npm ci --prefix scripts/pilot-runtime --ignore-scripts --omit=dev --no-audit --no-fund
+FROM asia-southeast1-docker.pkg.dev/myeongha/myeongha/family-pilot-worker@sha256:fd66fede8f365f3af138f8225067f269dc065146e753133470d2a758f5a72fe8
+COPY --from=adapter /app/dist/production/family-pilot-*.js ./dist/production/
+COPY --from=adapter /app/package.json ./
+COPY --from=adapter /app/scripts ./scripts
+RUN cd /myeongha-pilot-3460 && node --input-type=module -e "import {loadPinnedProjection} from '/app/scripts/family-pilot-private-source.mjs'; await loadPinnedProjection()"
+ENTRYPOINT ["node","--max-old-space-size=6144","scripts/pilot-runtime/main.mjs","--serve"]
