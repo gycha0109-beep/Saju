@@ -1,6 +1,9 @@
 name: Publish exact ordinary-member issuer images
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/member-zero-existing-registry.yml']
 permissions:
   contents: read
   id-token: write
@@ -16,18 +19,18 @@ jobs:
     env:
       GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
       GCP_ARTIFACT_REGISTRY_REPOSITORY: ${{ vars.GCP_ARTIFACT_REGISTRY_REPOSITORY }}
-      ADAPTER: d7016ecd18e90298a1290db4b3f11bb689906479
-      APP: a94ffcf55b52fe3087db19a3a6a3de7ce2902369
+      ADAPTER: e2f985a34b368ebdda2a64eea5243b2153676ff1
+      APP: 71ef38fae7c4d23f93862b64b3f31421728e425c
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: d7016ecd18e90298a1290db4b3f11bb689906479
+          ref: e2f985a34b368ebdda2a64eea5243b2153676ff1
           path: engine
           persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: gycha0109-beep/MyeongHa
-          ref: a94ffcf55b52fe3087db19a3a6a3de7ce2902369
+          ref: 71ef38fae7c4d23f93862b64b3f31421728e425c
           path: app
           persist-credentials: false
       - name: Verify source and build the ordinary member app image
