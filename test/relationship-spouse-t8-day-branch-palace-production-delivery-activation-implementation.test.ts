@@ -3,9 +3,6 @@ import {
   PRODUCTION_SPOUSE_OFFICIAL_READING_DELIVERY_AUTHORITY_VERSION,
 } from '../src/production/production-spouse-official-reading-delivery-authority.js';
 import {
-  PRODUCT_READING_PREVIEW_LIFECYCLE,
-} from '../src/production-calculation-host.js';
-import {
   RELATIONSHIP_SPOUSE_T8_DAY_BRANCH_PALACE_PRODUCTION_DELIVERY_ACTIVATION_IMPLEMENTATION_VERSION,
   buildRelationshipSpouseT8DayBranchPalaceProductionDeliveryActivationImplementation,
 } from '../src/research/relationship-spouse-t8-day-branch-palace-production-delivery-activation-implementation.js';
@@ -52,12 +49,11 @@ describe('SA-5AB spouse position-only Production delivery activation', () => {
     expect(result.httpEvidence.productionLifecycleHeader).toBeNull();
   });
 
-  test('preserves Preview and calculation routes in the same deployed process', () => {
-    expect(result.checks.previewLanePreserved).toBe(true);
-    expect(result.httpEvidence.previewStatus).toBe(200);
-    expect(result.httpEvidence.previewLifecycleHeader).toBe(
-      PRODUCT_READING_PREVIEW_LIFECYCLE,
-    );
+  test('retires Preview while preserving the calculation route in the same deployed process', () => {
+    expect(result.checks.previewLaneRetired).toBe(true);
+    expect(result.httpEvidence.previewStatus).toBe(404);
+    expect(result.httpEvidence.previewLifecycleHeader).toBeNull();
+    expect(result.httpEvidence.previewAdmissionHeader).toBeNull();
     expect(result.checks.calculationLanePreserved).toBe(true);
     expect(result.httpEvidence.calculationStatus).toBe(400);
     expect(result.httpEvidence.calculationCode).toBe('HOST_INVALID_JSON');

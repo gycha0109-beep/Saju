@@ -3,7 +3,6 @@ import { deterministicContentHash } from '../interpretation/rule-registry.js';
 import {
   PRODUCT_PREVIEW_READING_HTTP_PATH,
   PRODUCT_READING_LIFECYCLE_HEADER,
-  PRODUCT_READING_PREVIEW_LIFECYCLE,
   PRODUCT_READING_RESPONSE_ADMISSION_HEADER,
 } from '../production-calculation-host.js';
 import {
@@ -340,12 +339,11 @@ export async function buildRelationshipSpouseT8DayBranchPalaceProductionDelivery
     http.productionPayload.reading.readingId.startsWith('official_reading_') &&
     http.productionLifecycleHeader === null;
 
-  const previewLanePreserved =
-    http.previewStatus === 200 &&
-    http.previewAdmissionHeader === PRODUCT_READING_RESPONSE_VERSION &&
-    http.previewPayload.responseVersion === PRODUCT_READING_RESPONSE_VERSION &&
-    http.previewPayload.state === 'delivered' &&
-    http.previewLifecycleHeader === PRODUCT_READING_PREVIEW_LIFECYCLE;
+  const previewLaneRetired =
+    http.previewStatus === 404 &&
+    http.previewAdmissionHeader === null &&
+    http.previewPayload.error?.code === 'HOST_ROUTE_NOT_FOUND' &&
+    http.previewLifecycleHeader === null;
 
   const calculationLanePreserved =
     http.calculationStatus === 400 &&
@@ -423,7 +421,7 @@ export async function buildRelationshipSpouseT8DayBranchPalaceProductionDelivery
     activeAuthorityExact,
     serviceBearerBoundaryExact,
     productionHttpDeliveryActive,
-    previewLanePreserved,
+    previewLaneRetired,
     calculationLanePreserved,
     nonAllowlistedProductionFailClosed,
     exactPositionOnlyMeaningPreserved,

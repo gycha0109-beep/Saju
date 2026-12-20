@@ -102,9 +102,11 @@ describe('prepared general relationship Official Reading', () => {
   it('keeps general issuance private and holds missing evidence, wrong release, and another person', async () => {
     expect((await post(request, prepared(), '')).status).toBe(401);
     expect((await post(request)).status).toBe(400);
+    const retired = await post(request, prepared(), bearer, '/api/preview/readings');
+    expect(retired.status).toBe(404);
+    expect(retired.headers.has('x-myeonghwa-production-issue-proof')).toBe(false);
     for (const reply of [
       await post(request, { ...prepared(), 'x-myeongha-reading-release': 'different-release' }),
-      await post(request, prepared(), bearer, '/api/preview/readings'),
       await post({ ...request, birth: { ...firstBirth, time: null } }, prepared()),
       await post({ ...request, reading: { ...request.reading, targetPersonRef: randomUUID() } }, prepared()),
     ]) {
