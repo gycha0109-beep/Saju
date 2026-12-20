@@ -1,3 +1,4 @@
+import { createConfiguredMemberZeroControlV1 } from './host/member-zero-control-v1.js';
 import { createPrivateKey } from 'node:crypto';
 import type { Server } from 'node:http';
 import {
@@ -201,6 +202,7 @@ export function createMyeonghwaProductionCalculationProcessV1(
   const config = readMyeonghwaProductionCalculationProcessConfigV1(env);
   const compatibilityProductionIssue = readPairIssuerOptions(env);
   const relationshipProductionIssue = readRelationshipIssuer(env);
+  const memberZeroControl = createConfiguredMemberZeroControlV1(env);
   const server = createMyeonghwaProductionReadingHostServer(
     createBoundedProductionSpouseOfficialReadingHostV1(),
     createApprovedPreviewE2eProductHost(),
@@ -208,6 +210,7 @@ export function createMyeonghwaProductionCalculationProcessV1(
       ...readingServerOptions(config),
       ...(compatibilityProductionIssue === undefined ? {} : { compatibilityProductionIssue }),
       ...(relationshipProductionIssue === undefined ? {} : { relationshipProductionIssue }),
+      ...(memberZeroControl === undefined ? {} : { memberZeroControl }),
     },
   );
 
