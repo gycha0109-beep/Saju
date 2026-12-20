@@ -1,3 +1,4 @@
+import type { MemberZeroControlHandlerV1 } from './member-zero-control-v1.js';
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
 import { sign, type KeyObject } from 'node:crypto';
 import { calculateAuthorizedMyeonghwaProductionSnapshot } from '../production/production-calculation-runtime.js';
@@ -79,6 +80,7 @@ const PAIR_REVIEW_VERSION = 'myeonghwa-held-pair-review-v1';
 export const PRODUCT_READING_PREVIEW_LIFECYCLE = 'preview' as const;
 
 export interface MyeonghwaProductHostServerOptions {
+  memberZeroControl?: MemberZeroControlHandlerV1;
   maxRequestBytes?: number;
   characterGroundingMaxRequestBytes?: number;
   /** Internal Preview host option for structured cross-chart facts. */
@@ -325,6 +327,14 @@ function createMyeonghwaHttpServer(
     const method = request.method ?? 'GET';
     const path = new URL(request.url ?? '/', 'http://myeonghwa.local').pathname;
 
+    if (path.startsWith('/internal/member-zero/v1/')) {
+      if (options.memberZeroControl === undefined || authorizeReadingRequest === undefined) {
+        sendJson(response, 404, { error: 'NOT_FOUND' });
+        return;
+      }
+      await options.memberZeroControl(request, response, authorizeReadingRequest(request));
+      return;
+    }
     if (path === '/' && method === 'GET') {
       sendText(response, 200, 'text/html; charset=utf-8', PRODUCT_HOST_PAGE, {
         'content-security-policy': PAGE_CSP,
