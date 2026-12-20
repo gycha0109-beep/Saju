@@ -1,3 +1,5 @@
+import process from 'node:process';
+import console from 'node:console';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {resolve,join} from 'node:path';
 import {calculateCanonicalSajuSnapshot} from '../dist/calculation/calculation-engine.js';
