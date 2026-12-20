@@ -81,6 +81,7 @@ export const PRODUCT_READING_PREVIEW_LIFECYCLE = 'preview' as const;
 
 export interface MyeonghwaProductHostServerOptions {
   memberZeroControl?: MemberZeroControlHandlerV1;
+  retirePreviewRoutes?: boolean;
   maxRequestBytes?: number;
   characterGroundingMaxRequestBytes?: number;
   /** Internal Preview host option for structured cross-chart facts. */
@@ -327,6 +328,10 @@ function createMyeonghwaHttpServer(
     const method = request.method ?? 'GET';
     const path = new URL(request.url ?? '/', 'http://myeonghwa.local').pathname;
 
+    if (options.retirePreviewRoutes === true && (path === '/api/preview' || path.startsWith('/api/preview/'))) {
+      sendJson(response, 404, { error: { code: 'HOST_ROUTE_NOT_FOUND', message: 'Route not found.' } });
+      return;
+    }
     if (path.startsWith('/internal/member-zero/v1/')) {
       if (options.memberZeroControl === undefined || authorizeReadingRequest === undefined) {
         sendJson(response, 404, { error: 'NOT_FOUND' });

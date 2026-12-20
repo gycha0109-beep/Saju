@@ -208,6 +208,7 @@ export function createMyeonghwaProductionCalculationProcessV1(
     createApprovedPreviewE2eProductHost(),
     {
       ...readingServerOptions(config),
+      retirePreviewRoutes: true,
       ...(compatibilityProductionIssue === undefined ? {} : { compatibilityProductionIssue }),
       ...(relationshipProductionIssue === undefined ? {} : { relationshipProductionIssue }),
       ...(memberZeroControl === undefined ? {} : { memberZeroControl }),
