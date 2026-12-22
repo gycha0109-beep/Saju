@@ -20,7 +20,7 @@ jobs:
       GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
       GCP_ARTIFACT_REGISTRY_REPOSITORY: ${{ vars.GCP_ARTIFACT_REGISTRY_REPOSITORY }}
       ADAPTER: e2f985a34b368ebdda2a64eea5243b2153676ff1
-      APP: 3de0a10882d75f6a5ddfbf0f4b68cad021b009ce
+      APP: 24fa94238d2f6b40b57fd32cb738344c74cd2cd0
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -30,7 +30,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: gycha0109-beep/MyeongHa
-          ref: 3de0a10882d75f6a5ddfbf0f4b68cad021b009ce
+          ref: 24fa94238d2f6b40b57fd32cb738344c74cd2cd0
           path: app
           persist-credentials: false
       - name: Verify source and build the ordinary member app image
