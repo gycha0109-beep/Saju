@@ -1,0 +1,50 @@
+name: Build existing official trial issuer only
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/official-trial-issuer-pinned.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    if: github.repository == 'gycha0109-beep/Saju' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    environment: production-saju
+    timeout-minutes: 10
+    env:
+      GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+      GCP_ARTIFACT_REGISTRY_REPOSITORY: ${{ vars.GCP_ARTIFACT_REGISTRY_REPOSITORY }}
+      APP: 24fa94238d2f6b40b57fd32cb738344c74cd2cd0
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: gycha0109-beep/MyeongHa
+          ref: 24fa94238d2f6b40b57fd32cb738344c74cd2cd0
+          path: app
+          persist-credentials: false
+      - name: Build exact existing issuer
+        run: |
+          set -euo pipefail
+          test "$GCP_PROJECT_ID/$GCP_ARTIFACT_REGISTRY_REPOSITORY" = myeongha/myeongha
+          test "$(git -C app rev-parse HEAD)" = "$APP"
+          docker build --platform linux/amd64 --file app/ops/member-zero-issuer/Dockerfile --tag local/official-trial-issuer:exact app
+      - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093
+        with:
+          project_id: ${{ env.GCP_PROJECT_ID }}
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOYER_SERVICE_ACCOUNT }}
+      - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db
+        with:
+          project_id: ${{ env.GCP_PROJECT_ID }}
+          version: '583.0.0'
+      - name: Publish issuer image only to existing registry
+        run: |
+          set -euo pipefail
+          export DOCKER_CONFIG="$(mktemp -d)"
+          trap 'rm -rf -- "$DOCKER_CONFIG"' EXIT
+          gcloud auth configure-docker asia-southeast1-docker.pkg.dev --quiet
+          target="asia-southeast1-docker.pkg.dev/myeongha/myeongha/family-pilot-issuer:official-trial-${APP:0:8}"
+          docker tag local/official-trial-issuer:exact "$target"
+          docker push "$target"
