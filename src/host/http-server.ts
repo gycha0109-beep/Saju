@@ -326,9 +326,13 @@ function createMyeonghwaHttpServer(
 
   return createServer(async (request, response) => {
     const method = request.method ?? 'GET';
-    const path = new URL(request.url ?? '/', 'http://myeonghwa.local').pathname;
+    const requestedPath = new URL(request.url ?? '/', 'http://myeonghwa.local').pathname;
+    // Temporary direct-access experience reuses the existing bearer-protected reading host.
+    // Retired preview URLs remain closed; this alias is not an official issuance route.
+    const path = options.retirePreviewRoutes === true && requestedPath === '/internal/trial/readings'
+      ? PRODUCT_PREVIEW_READING_HTTP_PATH : requestedPath;
 
-    if (options.retirePreviewRoutes === true && (path === '/api/preview' || path.startsWith('/api/preview/'))) {
+    if (options.retirePreviewRoutes === true && (requestedPath === '/api/preview' || requestedPath.startsWith('/api/preview/'))) {
       sendJson(response, 404, { error: { code: 'HOST_ROUTE_NOT_FOUND', message: 'Route not found.' } });
       return;
     }

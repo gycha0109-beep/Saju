@@ -14,6 +14,15 @@ it('removes all production preview endpoints while preserving calculation and of
     expect(response.headers.get('cache-control')).toContain('no-store');
    }
   }
+  const trialUrl=origin+'/internal/trial/readings';
+  const trialBody=JSON.stringify({birth:{calendarType:'solar',date:'1988-04-13',time:'09:20',sex:'male'},reading:{text:'재물운'}});
+  expect((await fetch(trialUrl,{method:'POST',headers:{'content-type':'application/json'},body:trialBody})).status).toBe(401);
+  const trial=await fetch(trialUrl,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+bearer},body:trialBody});
+  expect(trial.status).toBe(200);
+  expect(trial.headers.get('x-myeonghwa-reading-lifecycle')).toBe('preview');
+  expect(trial.headers.has('x-myeonghwa-production-issue-proof')).toBe(false);
+  const result=await trial.json() as {reading:{sections:unknown[]}};
+  expect(result.reading.sections.length).toBeGreaterThan(0);
   expect((await fetch(origin+'/health')).status).toBe(200);
   for(const path of ['/api/readings','/api/calculations'])expect((await fetch(origin+path,{method:'POST',body:'{}',headers:{'content-type':'application/json'}})).status).toBe(401);
  }finally{await new Promise<void>(resolve=>server.close(()=>resolve()));}
