@@ -14,13 +14,13 @@ jobs:
   publish:
     if: github.repository == 'gycha0109-beep/Saju' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 18
+    timeout-minutes: 22
     environment: production-saju
     env:
       GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
       GCP_ARTIFACT_REGISTRY_REPOSITORY: ${{ vars.GCP_ARTIFACT_REGISTRY_REPOSITORY }}
       ADAPTER: e2f985a34b368ebdda2a64eea5243b2153676ff1
-      APP: 24fa94238d2f6b40b57fd32cb738344c74cd2cd0
+      APP: a4f7c9ccc7365da1dd16c31428a3006e1bd4277b
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -30,7 +30,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: gycha0109-beep/MyeongHa
-          ref: 24fa94238d2f6b40b57fd32cb738344c74cd2cd0
+          ref: a4f7c9ccc7365da1dd16c31428a3006e1bd4277b
           path: app
           persist-credentials: false
       - name: Verify source and build the ordinary member app image
@@ -59,7 +59,25 @@ jobs:
           export DOCKER_CONFIG="$(mktemp -d)"
           trap 'rm -rf -- "$DOCKER_CONFIG"' EXIT
           gcloud auth configure-docker asia-southeast1-docker.pkg.dev --quiet
-          docker build --platform linux/amd64 --file engine/ops/pilot-images/Dockerfile.member-zero-verified-base --tag local/member-zero-worker:exact "$RUNNER_TEMP/member-zero-context"
+          # Same verified source/native runtime; rebuild only the reviewed editorial
+          # projection using the exact app checkout and record its new bundle digest.
+          cat > "$RUNNER_TEMP/reading-trial-writer.Dockerfile" <<'DOCKERFILE'
+          FROM node:24.14.0-bookworm-slim@sha256:d8e448a56fc63242f70026718378bd4b00f8c82e78d20eefb199224a4d8e33d8 AS editor
+          WORKDIR /tools
+          COPY engine/ops/pilot-images/package*.json ./
+          RUN npm ci --ignore-scripts --no-audit --no-fund
+          COPY app/ /editor/
+          RUN ./node_modules/.bin/esbuild /editor/apps/api/src/saju-family-pilot-native-editorial-projection-v1.ts --bundle --platform=node --format=esm --outfile=/tools/pilot-editorial.mjs
+          FROM asia-southeast1-docker.pkg.dev/myeongha/myeongha/family-pilot-worker@sha256:56b39948de8c052a2f4469dbb5b16142463a99b13a09820ad430366ff164370b
+          USER root
+          ARG APP
+          COPY --from=editor /tools/pilot-editorial.mjs /app/dist/pilot-editorial.mjs
+          COPY app/docs/architecture/saju-editorial-questions-v1/ /myeongha-pilot-3460/docs/architecture/saju-editorial-questions-v1/
+          RUN node --input-type=module -e 'import{readFileSync,writeFileSync}from"node:fs";import{createHash}from"node:crypto";const f="/app/scripts/family-pilot-private-source.mjs",s=readFileSync(f,"utf8"),app=process.env.APP,h=createHash("sha256").update(readFileSync("/app/dist/pilot-editorial.mjs")).digest("hex");if(!/^[a-f0-9]{40}$/.test(app)||!s.includes("1a85aa8b29df60399a91d2af65160994d55d50bc")||!s.includes("57afe9e9bdc28dae181457950fd6f4f746fb88c27d9edef6de1bf357414c39be"))throw Error("BASE_PIN");writeFileSync(f,s.replaceAll("1a85aa8b29df60399a91d2af65160994d55d50bc",app).replaceAll("57afe9e9bdc28dae181457950fd6f4f746fb88c27d9edef6de1bf357414c39be",h));console.log("EDITORIAL_APP",app,"PROJECTION_SHA256",h)'
+          USER node
+          RUN cd /myeongha-pilot-3460 && node --input-type=module -e "import {loadPinnedProjection} from '/app/scripts/family-pilot-private-source.mjs'; await loadPinnedProjection()"
+          DOCKERFILE
+          docker build --platform linux/amd64 --build-arg APP="$APP" --file "$RUNNER_TEMP/reading-trial-writer.Dockerfile" --tag local/member-zero-worker:exact "$GITHUB_WORKSPACE"
           for role in issuer worker; do
             target="asia-southeast1-docker.pkg.dev/myeongha/myeongha/family-pilot-$role:member-zero-${APP:0:8}-${ADAPTER:0:8}"
             docker tag "local/member-zero-$role:exact" "$target"
