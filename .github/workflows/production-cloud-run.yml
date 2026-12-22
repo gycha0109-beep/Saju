@@ -1,9 +1,6 @@
 name: Production Cloud Run
 
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/production-cloud-run.yml']
   workflow_dispatch:
     inputs:
       source_branch:
@@ -39,7 +36,6 @@ concurrency:
 
 jobs:
   deploy:
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[one-shot-direct-trial-a0730c99]')
     name: Verify, deploy candidate, and optionally promote
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -59,11 +55,11 @@ jobs:
       GCP_CLOUD_RUN_MEMORY: ${{ vars.GCP_CLOUD_RUN_MEMORY }}
       GCP_CLOUD_RUN_CONCURRENCY: ${{ vars.GCP_CLOUD_RUN_CONCURRENCY }}
       GCP_CLOUD_RUN_MAX_INSTANCES: ${{ vars.GCP_CLOUD_RUN_MAX_INSTANCES }}
-      SOURCE_BRANCH: ${{ inputs.source_branch || 'ops/prod-snapshot-direct-trial-20261222' }}
-      SOURCE_SHA: ${{ inputs.source_sha || 'a0730c9924d123e8b790a96dad4822d0900beafc' }}
-      ACTIVE_BEARER_VERSION: ${{ inputs.active_bearer_secret_version || '1' }}
+      SOURCE_BRANCH: ${{ inputs.source_branch }}
+      SOURCE_SHA: ${{ inputs.source_sha }}
+      ACTIVE_BEARER_VERSION: ${{ inputs.active_bearer_secret_version }}
       PREVIOUS_BEARER_VERSION: ${{ inputs.previous_bearer_secret_version }}
-      PROMOTE: ${{ inputs.promote || false }}
+      PROMOTE: ${{ inputs.promote }}
 
     steps:
       - name: Preflight workflow inputs and repository variables
@@ -144,7 +140,7 @@ jobs:
       - name: Checkout exact source SHA
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          ref: ${{ env.SOURCE_SHA }}
+          ref: ${{ inputs.source_sha }}
           fetch-depth: 0
 
       - name: Verify pinned production source provenance
